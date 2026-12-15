@@ -1,49 +1,41 @@
 # Protected Vegetation Buffer Areas
 
+[Open in data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/east-hampton-catalog/conservation/protected-vegetation-buffers/collection.json) · [Source repository](https://github.com/nlebovits/east-hampton-catalog) · [Report a problem](https://github.com/nlebovits/east-hampton-catalog/issues) · [Hosting repository](https://source.coop/portolan-mirrors/east-hampton-catalog)
+
 Protected vegetation buffer areas that the Town digitized, 23 polygons. The layer has no attributes. Read [AGENTS.md](AGENTS.md) for the column meanings and tested queries.
 
-![East Hampton](https://img.shields.io/badge/East_Hampton-blue) ![conservation](https://img.shields.io/badge/conservation-blue) ![trails](https://img.shields.io/badge/trails-blue) ![soils](https://img.shields.io/badge/soils-blue) ![Peconic Estuary](https://img.shields.io/badge/Peconic_Estuary-blue)
+![East Hampton](https://img.shields.io/badge/East_Hampton-blue) ![Conservation and Recreation](https://img.shields.io/badge/Conservation_and_Recreation-blue)
 
 ## Spatial Coverage
 
-- **Bounding Box**: [-72.27370022856103, 40.939073, -71.917529, 41.0507499]
-
-## Temporal Coverage
-
-- **Start**: open
-- **End**: ongoing
+- **Bounding Box**: `[-72.2736999, 40.939073, -71.917529, 41.0507499]`
 
 ## Schema
 
 | Column | Type | Description |
 |--------|------|-------------|
+| geometry | binary | Feature geometry in EPSG:2263 (US survey feet). |
 | OBJECTID | int64 | ArcGIS object ID in the source layer. |
 | bbox | struct<xmin: double, ymin: double, xmax: double, ymax: double> | Bounding box of the geometry, for spatial filters. |
-| geometry | binary | Feature geometry in EPSG:2263 (US survey feet). |
 
 ## Files
 
-| File | Size | Checksum |
-|------|------|----------|
-| ./protected-vegetation-buffers.parquet | 7.7 KB | 1220381ccede... |
-| ./README.md | 2.8 KB | 12203a5640f2... |
-| ./protected-vegetation-buffers.pmtiles | 5.2 KB | 1220a207e8bf... |
-| ./styles/default.json | 763 B | 12202cd0db72... |
-| ./protected-vegetation-buffers.thumb.jpg | 30.6 KB | 12208ef02682... |
+| File | Size |
+|---|---|
+| [protected-vegetation-buffers.parquet](https://data.source.coop/portolan-mirrors/east-hampton-catalog/conservation/protected-vegetation-buffers/protected-vegetation-buffers.parquet) | 7.6 KB |
+| [protected-vegetation-buffers.pmtiles](https://data.source.coop/portolan-mirrors/east-hampton-catalog/conservation/protected-vegetation-buffers/protected-vegetation-buffers.pmtiles) | 5.2 KB |
+| [styles/default.json](https://data.source.coop/portolan-mirrors/east-hampton-catalog/conservation/protected-vegetation-buffers/styles/default.json) | 763 B |
+| [protected-vegetation-buffers.thumb.jpg](https://data.source.coop/portolan-mirrors/east-hampton-catalog/conservation/protected-vegetation-buffers/protected-vegetation-buffers.thumb.jpg) | 34.6 KB |
 
 ## Quick Start
 
 ```python
-import geopandas as gpd
+import duckdb
 
-gdf = gpd.read_parquet("./protected-vegetation-buffers.parquet")
-print(gdf.head())
+con = duckdb.connect()
+con.sql("INSTALL spatial; LOAD spatial;")
+print(con.sql("SELECT * FROM read_parquet('https://data.source.coop/portolan-mirrors/east-hampton-catalog/conservation/protected-vegetation-buffers/protected-vegetation-buffers.parquet') LIMIT 5"))
 ```
-
-## STAC Metadata
-
-- **root**: `../../catalog.json`
-- **parent**: `../catalog.json`
 
 ## Source
 
@@ -51,7 +43,7 @@ print(gdf.head())
 
 ## Processing Notes
 
-Extracted from [ArcGIS layer 55](https://eh-gis.ehamptonny.gov/arcgis/rest/services/MapServiceForOpenGov/MapServer/55) of the Town's MapServiceForOpenGov service on 2026-10-15 with `portolan extract arcgis`. Kept in the source CRS, EPSG:2263. Removed columns that hold no data or that ArcGIS computes from the geometry: Shape. Rows sorted on a Hilbert curve with gpio. Built by `tools/build_catalog.py` in [nlebovits/east-hampton-catalog](https://github.com/nlebovits/east-hampton-catalog).
+Extracted from [ArcGIS layer 55](https://eh-gis.ehamptonny.gov/arcgis/rest/services/MapServiceForOpenGov/MapServer/55) of the Town's MapServiceForOpenGov service on 2026-12-15 with `portolan extract arcgis`. Kept in the source CRS, EPSG:2263. Removed columns that hold no data or that ArcGIS computes from the geometry: Shape. Rows sorted on a Hilbert curve with gpio. Built by `tools/build_catalog.py` in [nlebovits/east-hampton-catalog](https://github.com/nlebovits/east-hampton-catalog).
 
 ## Attribution
 
@@ -67,7 +59,7 @@ Nissim Lebovits <nissim@radiant.earth>
 
 ## Known Issues
 
-The Town publishes no license for the service. See [LICENSE.md](LICENSE.md). The service description states that it "contains draft data that may be incomplete". Text columns hold a single space where the source has no value.
+The catalog-wide caveats apply. Read the [terms](../../LICENSE.md) and the [catalog quirks](../../AGENTS.md#quirks-that-produce-silently-wrong-answers).
 
 ---
 

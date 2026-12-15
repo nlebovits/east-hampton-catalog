@@ -1,0 +1,51 @@
+{
+  "version": 8,
+  "name": "Soils: slope class",
+  "metadata": {
+    "description": "Color shows the `MUSYM` column. The third letter of MUSYM: A is 0 to 2 percent slopes, B is 3 to 8 percent. Other symbols carry no slope class."
+  },
+  "sources": {
+    "data": {
+      "type": "vector"
+    }
+  },
+  "layers": [
+    {
+      "id": "soils-fill",
+      "type": "fill",
+      "source": "data",
+      "source-layer": "soils",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "slice",
+            [
+              "get",
+              "MUSYM"
+            ],
+            2,
+            3
+          ],
+          "A",
+          "#c7e9c0",
+          "B",
+          "#41ab5d",
+          "#bdbdbd"
+        ],
+        "fill-opacity": 0.75
+      }
+    },
+    {
+      "id": "soils-outline",
+      "type": "line",
+      "source": "data",
+      "source-layer": "soils",
+      "paint": {
+        "line-color": "#ffffff",
+        "line-width": 0.6,
+        "line-opacity": 0.8
+      }
+    }
+  ]
+}

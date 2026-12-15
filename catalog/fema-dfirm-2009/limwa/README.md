@@ -1,52 +1,44 @@
 # Limit of Moderate Wave Action, 2009
 
-The Limit of Moderate Wave Action (LiMWA) from the 2009 Suffolk County flood map. FEMA describes the LiMWA as "the approximate landward limit of the 1.5 foot breaking wave" ([FEMA IS-727](https://emilms.fema.gov/is_0727/groups/48.html)). The layer covers all of Suffolk County. Read [AGENTS.md](AGENTS.md) for the column meanings and tested queries.
+[Open in data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/east-hampton-catalog/fema-dfirm-2009/limwa/collection.json) · [Source repository](https://github.com/nlebovits/east-hampton-catalog) · [Report a problem](https://github.com/nlebovits/east-hampton-catalog/issues) · [Hosting repository](https://source.coop/portolan-mirrors/east-hampton-catalog)
 
-![Suffolk County](https://img.shields.io/badge/Suffolk_County-blue) ![flood zones](https://img.shields.io/badge/flood_zones-blue) ![FEMA](https://img.shields.io/badge/FEMA-blue) ![DFIRM](https://img.shields.io/badge/DFIRM-blue)
+The Limit of Moderate Wave Action (LiMWA) from the 2009 Suffolk County flood map. FEMA describes the LiMWA as "the approximate landward limit of the 1.5 foot breaking wave" ([FEMA IS-727](https://emilms.fema.gov/is_0727/groups/48.html)). The layer extends across Suffolk County, beyond the Town. Read [AGENTS.md](AGENTS.md) for the column meanings and tested queries.
+
+![East Hampton](https://img.shields.io/badge/East_Hampton-blue) ![FEMA Flood Insurance Rate Map, 2009](https://img.shields.io/badge/FEMA_Flood_Insurance_Rate_Map%2C_2009-blue)
 
 ## Spatial Coverage
 
-- **Bounding Box**: [-73.49544940985385, 40.610781, -71.8623757419538, 41.1604809]
-
-## Temporal Coverage
-
-- **Start**: open
-- **End**: ongoing
+- **Bounding Box**: `[-73.495449, 40.610781, -71.862376, 41.1604809]`
 
 ## Schema
 
 | Column | Type | Description |
 |--------|------|-------------|
+| geometry | binary | Feature geometry in EPSG:2263 (US survey feet). |
 | OBJECTID | int64 | ArcGIS object ID in the source layer. |
 | LIMWA_ID | string | FEMA feature identifier. |
 | SOURCE_CIT | string | FEMA source citation code, STUDY5 or a single space. |
 | Shape_Length | double | Line length in feet, as ArcGIS computed it. |
 | bbox | struct<xmin: double, ymin: double, xmax: double, ymax: double> | Bounding box of the geometry, for spatial filters. |
-| geometry | binary | Feature geometry in EPSG:2263 (US survey feet). |
 
 ## Files
 
-| File | Size | Checksum |
-|------|------|----------|
-| ./limwa.parquet | 1.7 MB | 1220b85db710... |
-| ./README.md | 3.0 KB | 1220894b2bd3... |
-| ./limwa.pmtiles | 760.6 KB | 1220db89601c... |
-| ./styles/default.json | 526 B | 122052eb30c1... |
-| ./limwa.thumb.jpg | 51.9 KB | 1220ec5f683b... |
+| File | Size |
+|---|---|
+| [limwa.parquet](https://data.source.coop/portolan-mirrors/east-hampton-catalog/fema-dfirm-2009/limwa/limwa.parquet) | 1.6 MB |
+| [limwa.pmtiles](https://data.source.coop/portolan-mirrors/east-hampton-catalog/fema-dfirm-2009/limwa/limwa.pmtiles) | 760.6 KB |
+| [styles/default.json](https://data.source.coop/portolan-mirrors/east-hampton-catalog/fema-dfirm-2009/limwa/styles/default.json) | 526 B |
+| [limwa.thumb.jpg](https://data.source.coop/portolan-mirrors/east-hampton-catalog/fema-dfirm-2009/limwa/limwa.thumb.jpg) | 56.7 KB |
 
 ## Quick Start
 
 ```python
-import geopandas as gpd
+import duckdb
 
-gdf = gpd.read_parquet("./limwa.parquet")
-print(gdf.head())
+con = duckdb.connect()
+con.sql("INSTALL spatial; LOAD spatial;")
+print(con.sql("SELECT * FROM read_parquet('https://data.source.coop/portolan-mirrors/east-hampton-catalog/fema-dfirm-2009/limwa/limwa.parquet') LIMIT 5"))
 ```
-
-## STAC Metadata
-
-- **root**: `../../catalog.json`
-- **parent**: `../catalog.json`
 
 ## Source
 
@@ -54,7 +46,7 @@ print(gdf.head())
 
 ## Processing Notes
 
-Extracted from [ArcGIS layer 33](https://eh-gis.ehamptonny.gov/arcgis/rest/services/MapServiceForOpenGov/MapServer/33) of the Town's MapServiceForOpenGov service on 2026-10-15 with `portolan extract arcgis`. Kept in the source CRS, EPSG:2263. Removed columns that hold no data or that ArcGIS computes from the geometry: Shape. Rows sorted on a Hilbert curve with gpio. Built by `tools/build_catalog.py` in [nlebovits/east-hampton-catalog](https://github.com/nlebovits/east-hampton-catalog).
+Extracted from [ArcGIS layer 33](https://eh-gis.ehamptonny.gov/arcgis/rest/services/MapServiceForOpenGov/MapServer/33) of the Town's MapServiceForOpenGov service on 2026-12-15 with `portolan extract arcgis`. Kept in the source CRS, EPSG:2263. Removed columns that hold no data or that ArcGIS computes from the geometry: Shape. Rows sorted on a Hilbert curve with gpio. Built by `tools/build_catalog.py` in [nlebovits/east-hampton-catalog](https://github.com/nlebovits/east-hampton-catalog).
 
 ## Attribution
 
@@ -70,7 +62,7 @@ Nissim Lebovits <nissim@radiant.earth>
 
 ## Known Issues
 
-The Town publishes no license for the service. See [LICENSE.md](LICENSE.md). The service description states that it "contains draft data that may be incomplete". Text columns hold a single space where the source has no value.
+The catalog-wide caveats apply. Read the [terms](../../LICENSE.md) and the [catalog quirks](../../AGENTS.md#quirks-that-produce-silently-wrong-answers).
 
 ---
 

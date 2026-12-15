@@ -2,13 +2,17 @@
   "type": "Collection",
   "id": "base-layers/historic-districts",
   "stac_version": "1.1.0",
-  "description": "Four historic districts: Amagansett, Bluff Road, Montauk, and Springs. The Town Code designates historic districts under [Article VII of Chapter 255](https://ecode360.com/10413761). The [Amagansett Historic District guidelines](https://ecode360.com/10416540) are Zoning Appendix A. Read [AGENTS.md](AGENTS.md) for the column meanings and tested queries.",
+  "description": "The Amagansett, Bluff Road, Montauk, and Springs historic districts. The Town Code designates historic districts under [Article VII of Chapter 255](https://ecode360.com/10413761). The [Amagansett Historic District guidelines](https://ecode360.com/10416540) are Zoning Appendix A. Read [AGENTS.md](AGENTS.md) for the column meanings and tested queries.",
   "links": [
     {
       "rel": "root",
       "href": "../../catalog.json",
-      "type": "application/json",
-      "title": "Town of East Hampton, NY GIS Layers"
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
     },
     {
       "rel": "license",
@@ -20,12 +24,6 @@
       "href": "https://eh-gis.ehamptonny.gov/arcgis/rest/services/MapServiceForOpenGov/MapServer/11",
       "type": "text/html",
       "title": "Original source"
-    },
-    {
-      "rel": "parent",
-      "href": "../catalog.json",
-      "type": "application/json",
-      "title": "Boundaries and Districts"
     },
     {
       "rel": "agents",
@@ -46,21 +44,53 @@
       "pmtiles:layers": [
         "historic-districts"
       ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/east-hampton-catalog/base-layers/historic-districts/collection.json",
+      "type": "text/html",
+      "title": "Open in the Portolan browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/nlebovits/east-hampton-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/nlebovits/east-hampton-catalog/issues",
+      "type": "text/html",
+      "title": "Report a problem"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/east-hampton-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
     }
   ],
   "stac_extensions": [
     "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
     "https://stac-extensions.github.io/table/v1.2.0/schema.json",
     "https://stac-extensions.github.io/file/v2.1.0/schema.json",
-    "https://schemas.portolan-sdi.org/portolan/v0.2.0/schema.json",
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
     "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
   ],
-  "updated": "2026-10-15T11:43:49Z",
-  "geoparquet:geometry_type": "MultiPolygon",
+  "updated": "2026-12-15T10:19:03Z",
+  "geoparquet:geometry_type": [
+    "MultiPolygon",
+    "Polygon"
+  ],
   "geoparquet:feature_count": 4,
   "table:row_count": 4,
   "table:primary_geometry": "geometry",
   "table:columns": [
+    {
+      "name": "geometry",
+      "type": "binary",
+      "description": "Feature geometry in EPSG:2263 (US survey feet)."
+    },
     {
       "name": "OBJECTID",
       "type": "int64",
@@ -85,11 +115,6 @@
       "name": "bbox",
       "type": "struct<xmin: double, ymin: double, xmax: double, ymax: double>",
       "description": "Bounding box of the geometry, for spatial filters."
-    },
-    {
-      "name": "geometry",
-      "type": "binary",
-      "description": "Feature geometry in EPSG:2263 (US survey feet)."
     }
   ],
   "pmtiles:min_zoom": 0,
@@ -109,7 +134,7 @@
       "bbox": [
         [
           -72.159984,
-          40.96457282108256,
+          40.964573,
           -71.900831,
           41.046954
         ]
@@ -146,28 +171,21 @@
     "historic-districts": {
       "href": "./historic-districts.parquet",
       "type": "application/vnd.apache.parquet",
-      "file:size": 12519,
-      "file:checksum": "1220b9b2fa70859374e33f378611c44421ac8586b8c3776a612dc43f5b8e9700f545",
-      "proj:code": "EPSG:2263",
+      "title": "Historic Districts (GeoParquet)",
+      "description": "Every feature of ArcGIS layer 11, in EPSG:2263. `table:columns` describes each column.",
+      "file:size": 12168,
+      "file:checksum": "122057a16bb8d15784dff110aec0f79ab3b2e908cce39ceaf736a223fd95f07da012",
       "roles": [
         "data"
-      ]
-    },
-    "documentation": {
-      "href": "./README.md",
-      "type": "text/markdown",
-      "file:size": 3017,
-      "file:checksum": "12209b4fe22397bfc21ff6dfd3791d3894433cca848e0a5a4320d261b3c0965dc534",
-      "roles": [
-        "documentation"
       ]
     },
     "historic-districts-tiles": {
       "href": "./historic-districts.pmtiles",
       "type": "application/vnd.pmtiles",
-      "title": "historic-districts (vector tiles)",
-      "file:size": 10124,
-      "file:checksum": "122059a66481acdeca5a7481a3919c6dc67f0396affc73b63da3dfe74fc39cbe937d",
+      "title": "Historic Districts (vector tiles)",
+      "description": "PMTiles vector tiles of the same features, in Web Mercator, for web maps.",
+      "file:size": 10135,
+      "file:checksum": "12201c09c2a460cb68831225ecefe8383b3065024eef0d2ea6cb4e6ee813f4d19587",
       "roles": [
         "visual"
       ]
@@ -176,6 +194,7 @@
       "href": "./styles/default.json",
       "type": "application/vnd.mapbox.style+json",
       "title": "Historic Districts by historic district",
+      "description": "Fill color shows the `Historic_District` column. See the column description for the meaning of each code.",
       "file:size": 1079,
       "file:checksum": "1220246337bd25d62c17d041dabdf156ae6375a371bc7d6da7dc5e95c6ba7d76c618",
       "roles": [
@@ -186,11 +205,24 @@
     "thumbnail": {
       "href": "./historic-districts.thumb.jpg",
       "type": "image/jpeg",
-      "file:size": 46192,
-      "file:checksum": "12201f59bf81d5b6da911266131dbfaba34f2f5889bf3fb03c45274c140bb9b90438",
+      "title": "Historic Districts thumbnail",
+      "description": "Preview of the default style over the Esri World Light Gray Canvas basemap, rendered with chiitiler.",
+      "file:size": 25305,
+      "file:checksum": "1220f1fcdf674aa6695248b30076bb34adb11ac8e8bfb289f28ad0d273560619db33",
       "roles": [
         "thumbnail"
       ]
+    },
+    "documentation": {
+      "href": "./README.md",
+      "type": "text/markdown",
+      "roles": [
+        "documentation"
+      ],
+      "title": "Historic Districts README",
+      "description": "Description, schema, quick start, and provenance of this collection.",
+      "file:size": 3742,
+      "file:checksum": "1220a80bf41df32d6f39ada0e5f0454ae33495ebf9fb823c83a9ead6d3b2329b0054"
     }
   }
 }

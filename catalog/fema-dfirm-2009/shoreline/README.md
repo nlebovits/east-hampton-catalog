@@ -1,51 +1,43 @@
 # FIRM Shoreline, 2009
 
-The shoreline from the 2009 Suffolk County flood map. The layer covers all of Suffolk County. Read [AGENTS.md](AGENTS.md) for the column meanings and tested queries.
+[Open in data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/east-hampton-catalog/fema-dfirm-2009/shoreline/collection.json) · [Source repository](https://github.com/nlebovits/east-hampton-catalog) · [Report a problem](https://github.com/nlebovits/east-hampton-catalog/issues) · [Hosting repository](https://source.coop/portolan-mirrors/east-hampton-catalog)
 
-![Suffolk County](https://img.shields.io/badge/Suffolk_County-blue) ![flood zones](https://img.shields.io/badge/flood_zones-blue) ![FEMA](https://img.shields.io/badge/FEMA-blue) ![DFIRM](https://img.shields.io/badge/DFIRM-blue)
+The shoreline from the 2009 Suffolk County flood map. The layer extends across Suffolk County, beyond the Town. Read [AGENTS.md](AGENTS.md) for the column meanings and tested queries.
+
+![East Hampton](https://img.shields.io/badge/East_Hampton-blue) ![FEMA Flood Insurance Rate Map, 2009](https://img.shields.io/badge/FEMA_Flood_Insurance_Rate_Map%2C_2009-blue)
 
 ## Spatial Coverage
 
-- **Bounding Box**: [-73.4970259, 40.6096969, -71.85619674809033, 41.2923879]
-
-## Temporal Coverage
-
-- **Start**: open
-- **End**: ongoing
+- **Bounding Box**: `[-73.4970259, 40.6096969, -71.856197, 41.2923879]`
 
 ## Schema
 
 | Column | Type | Description |
 |--------|------|-------------|
+| geometry | binary | Feature geometry in EPSG:2263 (US survey feet). |
 | OBJECTID | int64 | ArcGIS object ID in the source layer. |
 | V_DATM_LID | string | Vertical datum, NAVD88 or a single space. |
 | SOURCE_CIT | string | FEMA source citation code, STUDY5 or a single space. |
 | bbox | struct<xmin: double, ymin: double, xmax: double, ymax: double> | Bounding box of the geometry, for spatial filters. |
-| geometry | binary | Feature geometry in EPSG:2263 (US survey feet). |
 
 ## Files
 
-| File | Size | Checksum |
-|------|------|----------|
-| ./shoreline.parquet | 20.3 MB | 1220662a2fc1... |
-| ./README.md | 2.8 KB | 12201504e6e1... |
-| ./shoreline.pmtiles | 5.6 MB | 12205bff6533... |
-| ./styles/default.json | 504 B | 1220a124455d... |
-| ./shoreline.thumb.jpg | 61.7 KB | 12208a04bec9... |
+| File | Size |
+|---|---|
+| [shoreline.parquet](https://data.source.coop/portolan-mirrors/east-hampton-catalog/fema-dfirm-2009/shoreline/shoreline.parquet) | 19.6 MB |
+| [shoreline.pmtiles](https://data.source.coop/portolan-mirrors/east-hampton-catalog/fema-dfirm-2009/shoreline/shoreline.pmtiles) | 5.6 MB |
+| [styles/default.json](https://data.source.coop/portolan-mirrors/east-hampton-catalog/fema-dfirm-2009/shoreline/styles/default.json) | 504 B |
+| [shoreline.thumb.jpg](https://data.source.coop/portolan-mirrors/east-hampton-catalog/fema-dfirm-2009/shoreline/shoreline.thumb.jpg) | 67.3 KB |
 
 ## Quick Start
 
 ```python
-import geopandas as gpd
+import duckdb
 
-gdf = gpd.read_parquet("./shoreline.parquet")
-print(gdf.head())
+con = duckdb.connect()
+con.sql("INSTALL spatial; LOAD spatial;")
+print(con.sql("SELECT * FROM read_parquet('https://data.source.coop/portolan-mirrors/east-hampton-catalog/fema-dfirm-2009/shoreline/shoreline.parquet') LIMIT 5"))
 ```
-
-## STAC Metadata
-
-- **root**: `../../catalog.json`
-- **parent**: `../catalog.json`
 
 ## Source
 
@@ -53,7 +45,7 @@ print(gdf.head())
 
 ## Processing Notes
 
-Extracted from [ArcGIS layer 35](https://eh-gis.ehamptonny.gov/arcgis/rest/services/MapServiceForOpenGov/MapServer/35) of the Town's MapServiceForOpenGov service on 2026-10-15 with `portolan extract arcgis`. Kept in the source CRS, EPSG:2263. Removed columns that hold no data or that ArcGIS computes from the geometry: Shape. Rows sorted on a Hilbert curve with gpio. Built by `tools/build_catalog.py` in [nlebovits/east-hampton-catalog](https://github.com/nlebovits/east-hampton-catalog).
+Extracted from [ArcGIS layer 35](https://eh-gis.ehamptonny.gov/arcgis/rest/services/MapServiceForOpenGov/MapServer/35) of the Town's MapServiceForOpenGov service on 2026-12-15 with `portolan extract arcgis`. Kept in the source CRS, EPSG:2263. Removed columns that hold no data or that ArcGIS computes from the geometry: Shape. Rows sorted on a Hilbert curve with gpio. Built by `tools/build_catalog.py` in [nlebovits/east-hampton-catalog](https://github.com/nlebovits/east-hampton-catalog).
 
 ## Attribution
 
@@ -69,7 +61,7 @@ Nissim Lebovits <nissim@radiant.earth>
 
 ## Known Issues
 
-The Town publishes no license for the service. See [LICENSE.md](LICENSE.md). The service description states that it "contains draft data that may be incomplete". Text columns hold a single space where the source has no value.
+The catalog-wide caveats apply. Read the [terms](../../LICENSE.md) and the [catalog quirks](../../AGENTS.md#quirks-that-produce-silently-wrong-answers).
 
 ---
 

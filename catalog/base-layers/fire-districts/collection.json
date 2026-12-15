@@ -2,13 +2,17 @@
   "type": "Collection",
   "id": "base-layers/fire-districts",
   "stac_version": "1.1.0",
-  "description": "Fire districts and fire protection districts in the Town. Nine districts appear in 11 polygons. Read [AGENTS.md](AGENTS.md) for the column meanings and tested queries.",
+  "description": "Fire districts and fire protection districts in the Town. 9 districts appear in 11 polygons. Read [AGENTS.md](AGENTS.md) for the column meanings and tested queries.",
   "links": [
     {
       "rel": "root",
       "href": "../../catalog.json",
-      "type": "application/json",
-      "title": "Town of East Hampton, NY GIS Layers"
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
     },
     {
       "rel": "license",
@@ -20,12 +24,6 @@
       "href": "https://eh-gis.ehamptonny.gov/arcgis/rest/services/MapServiceForOpenGov/MapServer/9",
       "type": "text/html",
       "title": "Original source"
-    },
-    {
-      "rel": "parent",
-      "href": "../catalog.json",
-      "type": "application/json",
-      "title": "Boundaries and Districts"
     },
     {
       "rel": "agents",
@@ -46,21 +44,53 @@
       "pmtiles:layers": [
         "fire-districts"
       ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/east-hampton-catalog/base-layers/fire-districts/collection.json",
+      "type": "text/html",
+      "title": "Open in the Portolan browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/nlebovits/east-hampton-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/nlebovits/east-hampton-catalog/issues",
+      "type": "text/html",
+      "title": "Report a problem"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/east-hampton-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
     }
   ],
   "stac_extensions": [
     "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
     "https://stac-extensions.github.io/table/v1.2.0/schema.json",
     "https://stac-extensions.github.io/file/v2.1.0/schema.json",
-    "https://schemas.portolan-sdi.org/portolan/v0.2.0/schema.json",
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
     "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
   ],
-  "updated": "2026-10-15T11:43:49Z",
-  "geoparquet:geometry_type": "MultiPolygon",
+  "updated": "2026-12-15T10:19:03Z",
+  "geoparquet:geometry_type": [
+    "MultiPolygon",
+    "Polygon"
+  ],
   "geoparquet:feature_count": 11,
   "table:row_count": 11,
   "table:primary_geometry": "geometry",
   "table:columns": [
+    {
+      "name": "geometry",
+      "type": "binary",
+      "description": "Feature geometry in EPSG:2263 (US survey feet)."
+    },
     {
       "name": "OBJECTID",
       "type": "int64",
@@ -90,11 +120,6 @@
       "name": "bbox",
       "type": "struct<xmin: double, ymin: double, xmax: double, ymax: double>",
       "description": "Bounding box of the geometry, for spatial filters."
-    },
-    {
-      "name": "geometry",
-      "type": "binary",
-      "description": "Feature geometry in EPSG:2263 (US survey feet)."
     }
   ],
   "pmtiles:min_zoom": 0,
@@ -113,9 +138,9 @@
     "spatial": {
       "bbox": [
         [
-          -72.28516390791891,
+          -72.2851639,
           40.923766,
-          -71.85610661518452,
+          -71.856107,
           41.124776
         ]
       ]
@@ -151,36 +176,30 @@
     "fire-districts": {
       "href": "./fire-districts.parquet",
       "type": "application/vnd.apache.parquet",
-      "file:size": 164734,
-      "file:checksum": "122031172db7e6757dc25835e3eeb5f65636f313e0d9250580f8e52f92647b782bba",
-      "proj:code": "EPSG:2263",
+      "title": "Fire Districts (GeoParquet)",
+      "description": "Every feature of ArcGIS layer 9, in EPSG:2263. `table:columns` describes each column.",
+      "file:size": 148169,
+      "file:checksum": "1220ff1407bf6a65fd7c108c374005fdb4bdb316e136d733a04d44935468c5bb15ba",
       "roles": [
         "data"
-      ]
-    },
-    "documentation": {
-      "href": "./README.md",
-      "type": "text/markdown",
-      "file:size": 2959,
-      "file:checksum": "1220b77455b919d640054b5797320e030f53b87512e0b39ce493670f7c9d37cabb85",
-      "roles": [
-        "documentation"
       ]
     },
     "fire-districts-tiles": {
       "href": "./fire-districts.pmtiles",
       "type": "application/vnd.pmtiles",
-      "title": "fire-districts (vector tiles)",
-      "file:size": 57390,
-      "file:checksum": "122071985e60ee434530dddf77209ac38a82fe80ab096dc173800467b25b1971d18d",
+      "title": "Fire Districts (vector tiles)",
+      "description": "PMTiles vector tiles of the same features, in Web Mercator, for web maps.",
+      "file:size": 57400,
+      "file:checksum": "12203ded0336ed4173ca285e45e9287de9b462a82c574d6f53dedae45fd2ad7b9782",
       "roles": [
-        "data"
+        "visual"
       ]
     },
     "styles/default": {
       "href": "./styles/default.json",
       "type": "application/vnd.mapbox.style+json",
       "title": "Fire Districts by fire district",
+      "description": "Fill color shows the `Fire_Dist_Name` column. See the column description for the meaning of each code.",
       "file:size": 1382,
       "file:checksum": "1220e85f2fca9a892088b2520f869fbd6162d2ef372cb2671bbc58676311a6ab521a",
       "roles": [
@@ -191,11 +210,24 @@
     "thumbnail": {
       "href": "./fire-districts.thumb.jpg",
       "type": "image/jpeg",
-      "file:size": 38222,
-      "file:checksum": "12202f2f300c94fdcdff4955ea884c728a836c389f98517be217b9d5411407d504fb",
+      "title": "Fire Districts thumbnail",
+      "description": "Preview of the default style over the Esri World Light Gray Canvas basemap, rendered with chiitiler.",
+      "file:size": 42681,
+      "file:checksum": "12200b7f92285048f4b5e4f1a88834839c431d91e92e937dbfc85834d9596514807f",
       "roles": [
         "thumbnail"
       ]
+    },
+    "documentation": {
+      "href": "./README.md",
+      "type": "text/markdown",
+      "roles": [
+        "documentation"
+      ],
+      "title": "Fire Districts README",
+      "description": "Description, schema, quick start, and provenance of this collection.",
+      "file:size": 3567,
+      "file:checksum": "122053227eb21d23b35d3b1efde0f5b26cb956b564cc309a8abe548f2b55c63513ba"
     }
   }
 }

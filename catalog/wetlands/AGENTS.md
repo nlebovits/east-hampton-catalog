@@ -1,19 +1,20 @@
-# AGENTS.md — Wetlands
+# Agent guide for `wetlands`
 
-Guidance for AI agents and LLMs working with this catalog. This file supplements the README with practical, agent-oriented notes. Replace the prompts below with real content; delete anything that does not apply.
-
-## Overview
-
-<!-- What this catalog publishes and how it is organized. -->
+Town-mapped wetlands from surveys, and the State and federal wetland inventories clipped to the Town.
 
 ## Collections
 
-<!-- Brief description of each collection, with pointers to their AGENTS.md. -->
+| Collection | Title | Geometry | Agent guide |
+|---|---|---|---|
+| `town-wetlands` | Town Surveyed Wetlands | MultiPolygon, Polygon | [AGENTS.md](town-wetlands/AGENTS.md) |
+| `watercourses` | Watercourses | LineString | [AGENTS.md](watercourses/AGENTS.md) |
+| `upland-areas` | Upland Areas | MultiPolygon, Polygon | [AGENTS.md](upland-areas/AGENTS.md) |
+| `dec-tidal-wetlands` | NYSDEC Tidal Wetlands | Polygon | [AGENTS.md](dec-tidal-wetlands/AGENTS.md) |
+| `dec-freshwater-wetlands` | NYSDEC Freshwater Wetlands | Polygon | [AGENTS.md](dec-freshwater-wetlands/AGENTS.md) |
+| `nwi-wetlands` | National Wetlands Inventory | Polygon | [AGENTS.md](nwi-wetlands/AGENTS.md) |
 
-## Data access patterns
+## Read the data
 
-<!-- Base URLs / object-store paths, CRS conventions, and code examples. -->
-
-## License
-
-<!-- License information for the catalog's data. -->
+Each collection stores its rows in one GeoParquet file at `https://data.source.coop/portolan-mirrors/east-hampton-catalog/wetlands/<collection>/<collection>.parquet`.
+The [catalog guide](../AGENTS.md) explains the CRS, blank text, join rules,
+and the [terms](../LICENSE.md).

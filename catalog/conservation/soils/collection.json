@@ -7,8 +7,12 @@
     {
       "rel": "root",
       "href": "../../catalog.json",
-      "type": "application/json",
-      "title": "Town of East Hampton, NY GIS Layers"
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
     },
     {
       "rel": "license",
@@ -20,12 +24,6 @@
       "href": "https://eh-gis.ehamptonny.gov/arcgis/rest/services/MapServiceForOpenGov/MapServer/31",
       "type": "text/html",
       "title": "Original source"
-    },
-    {
-      "rel": "parent",
-      "href": "../catalog.json",
-      "type": "application/json",
-      "title": "Conservation and Recreation"
     },
     {
       "rel": "agents",
@@ -46,21 +44,52 @@
       "pmtiles:layers": [
         "soils"
       ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/east-hampton-catalog/conservation/soils/collection.json",
+      "type": "text/html",
+      "title": "Open in the Portolan browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/nlebovits/east-hampton-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/nlebovits/east-hampton-catalog/issues",
+      "type": "text/html",
+      "title": "Report a problem"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/east-hampton-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
     }
   ],
   "stac_extensions": [
     "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
     "https://stac-extensions.github.io/table/v1.2.0/schema.json",
     "https://stac-extensions.github.io/file/v2.1.0/schema.json",
-    "https://schemas.portolan-sdi.org/portolan/v0.2.0/schema.json",
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
     "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
   ],
-  "updated": "2026-10-15T11:43:49Z",
-  "geoparquet:geometry_type": "Polygon",
+  "updated": "2026-12-15T10:19:03Z",
+  "geoparquet:geometry_type": [
+    "Polygon"
+  ],
   "geoparquet:feature_count": 545,
   "table:row_count": 545,
   "table:primary_geometry": "geometry",
   "table:columns": [
+    {
+      "name": "geometry",
+      "type": "binary",
+      "description": "Feature geometry in EPSG:2263 (US survey feet)."
+    },
     {
       "name": "OBJECTID",
       "type": "int64",
@@ -80,11 +109,6 @@
       "name": "bbox",
       "type": "struct<xmin: double, ymin: double, xmax: double, ymax: double>",
       "description": "Bounding box of the geometry, for spatial filters."
-    },
-    {
-      "name": "geometry",
-      "type": "binary",
-      "description": "Feature geometry in EPSG:2263 (US survey feet)."
     }
   ],
   "pmtiles:min_zoom": 0,
@@ -103,7 +127,7 @@
     "spatial": {
       "bbox": [
         [
-          -72.28066334727366,
+          -72.2806629,
           40.9225469,
           -71.8595409,
           41.1070389
@@ -147,28 +171,21 @@
     "soils": {
       "href": "./soils.parquet",
       "type": "application/vnd.apache.parquet",
-      "file:size": 669159,
-      "file:checksum": "1220485faa54a493851e76134dd509fece422d19231444093c85b2fb91ef4525576f",
-      "proj:code": "EPSG:2263",
+      "title": "Soils (GeoParquet)",
+      "description": "Every feature of ArcGIS layer 31, in EPSG:2263. `table:columns` describes each column.",
+      "file:size": 658935,
+      "file:checksum": "12204e3e3b89b823887845b7d31aaa6799339e6304ca5a485f30006de3e7c65495b8",
       "roles": [
         "data"
-      ]
-    },
-    "documentation": {
-      "href": "./README.md",
-      "type": "text/markdown",
-      "file:size": 3032,
-      "file:checksum": "1220020a554c469ed0a2aa6b24c2df8fb24c9acb7ba25b005b4757724fef2b9c1e55",
-      "roles": [
-        "documentation"
       ]
     },
     "soils-tiles": {
       "href": "./soils.pmtiles",
       "type": "application/vnd.pmtiles",
-      "title": "soils (vector tiles)",
-      "file:size": 273124,
-      "file:checksum": "1220e2d51e02cbe94e2d03170c8e54f40d808b37b59be5144438b773818d1b06117c",
+      "title": "Soils (vector tiles)",
+      "description": "PMTiles vector tiles of the same features, in Web Mercator, for web maps.",
+      "file:size": 273134,
+      "file:checksum": "12207244845b4fa22c58bfacca98a9a882920600d45d754ccbd3655d2eb889fcacb1",
       "roles": [
         "visual"
       ]
@@ -177,6 +194,7 @@
       "href": "./styles/default.json",
       "type": "application/vnd.mapbox.style+json",
       "title": "Soils by soil map unit",
+      "description": "Fill color shows the `MUSYM` column. See the column description for the meaning of each code.",
       "file:size": 1456,
       "file:checksum": "12203486b35f25d71e571995afeb28bc770f9319fc7453dff65646f2f6ff40d71386",
       "roles": [
@@ -187,10 +205,34 @@
     "thumbnail": {
       "href": "./soils.thumb.jpg",
       "type": "image/jpeg",
-      "file:size": 50640,
-      "file:checksum": "122028ebcc6c8fb12efe2a50485a0929d49b5ffbee16d7ca2ac27fb3be40e7471957",
+      "title": "Soils thumbnail",
+      "description": "Preview of the default style over the Esri World Light Gray Canvas basemap, rendered with chiitiler.",
+      "file:size": 54901,
+      "file:checksum": "12206bfd28c8a95ee1de2f22b6cfb58320f334b6acb062e6be2ab255b58d186df492",
       "roles": [
         "thumbnail"
+      ]
+    },
+    "documentation": {
+      "href": "./README.md",
+      "type": "text/markdown",
+      "roles": [
+        "documentation"
+      ],
+      "title": "Soils README",
+      "description": "Description, schema, quick start, and provenance of this collection.",
+      "file:size": 3671,
+      "file:checksum": "122029f46b102de9486e932f2972eed0359567d036e9fc745ff07881961b52590b6c"
+    },
+    "styles/slope": {
+      "href": "./styles/slope.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Soils: slope class",
+      "description": "Color shows the `MUSYM` column. The third letter of MUSYM: A is 0 to 2 percent slopes, B is 3 to 8 percent. Other symbols carry no slope class.",
+      "file:size": 1013,
+      "file:checksum": "12200f18d077ffea8cdbb1fb1e72f922903a2d09f3b74e1e35535ab84c30adb427ec",
+      "roles": [
+        "style"
       ]
     }
   }

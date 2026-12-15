@@ -1,57 +1,49 @@
 # Trails
 
-Trails, dirt roads, and paths in the Town, 1,108 segments. The Town states that it collected the data from 2012 and that the data "is thus considered DRAFT and constantly evolving". The Town's [Trail Maps](https://www.ehamptonny.gov/532/Trail-Maps) page has the printed trail guides. Read [AGENTS.md](AGENTS.md) for the column meanings and tested queries.
+[Open in data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/east-hampton-catalog/conservation/trails/collection.json) · [Source repository](https://github.com/nlebovits/east-hampton-catalog) · [Report a problem](https://github.com/nlebovits/east-hampton-catalog/issues) · [Hosting repository](https://source.coop/portolan-mirrors/east-hampton-catalog)
 
-![East Hampton](https://img.shields.io/badge/East_Hampton-blue) ![conservation](https://img.shields.io/badge/conservation-blue) ![trails](https://img.shields.io/badge/trails-blue) ![soils](https://img.shields.io/badge/soils-blue) ![Peconic Estuary](https://img.shields.io/badge/Peconic_Estuary-blue)
+Trails, dirt roads, and paths in the Town, 1,112 segments. The Town states that it collected the data from 2012. It calls the data "DRAFT" and says the data keeps changing. The Town's [Trail Maps](https://www.ehamptonny.gov/532/Trail-Maps) page has the printed trail guides. Read [AGENTS.md](AGENTS.md) for the column meanings and tested queries.
+
+![East Hampton](https://img.shields.io/badge/East_Hampton-blue) ![Conservation and Recreation](https://img.shields.io/badge/Conservation_and_Recreation-blue)
 
 ## Spatial Coverage
 
-- **Bounding Box**: [-72.28508046945872, 40.9512199, -71.856304647794, 41.082235]
-
-## Temporal Coverage
-
-- **Start**: open
-- **End**: ongoing
+- **Bounding Box**: `[-72.2850799, 40.9512199, -71.8563049, 41.082235]`
 
 ## Schema
 
 | Column | Type | Description |
 |--------|------|-------------|
+| geometry | binary | Feature geometry in EPSG:2263 (US survey feet). |
 | OBJECTID | int64 | ArcGIS object ID in the source layer. |
-| Trail_Name | string | Trail name. Null for 230 segments. |
+| Trail_Name | string | Trail name. Null for 234 segments. |
 | Trail_Loca | string | Trail location or area name. |
-| Trail_Type | string | Trail type, for example Hiking Trail or Dirt Road. |
+| Trail_Type | string | Trail type, for example Hiking Trail or Dirt Road. Null for 13 segments and blank text for 8. |
 | Trail_Blaz | string | Blaze color and shape, as free text. |
 | Trail_Stat | string | Status. Open, Closed, NotPublic, Proposed, Trial, or Other. |
 | Miles | double | Segment length in miles. |
 | Feet | double | Segment length in feet. |
 | bbox | struct<xmin: double, ymin: double, xmax: double, ymax: double> | Bounding box of the geometry, for spatial filters. |
-| geometry | binary | Feature geometry in EPSG:2263 (US survey feet). |
 
 ## Files
 
-| File | Size | Checksum |
-|------|------|----------|
-| ./trails.parquet | 1.9 MB | 12203b183766... |
-| ./README.md | 3.3 KB | 122053330e72... |
-| ./trails.pmtiles | 1.1 MB | 1220ea8d73b0... |
-| ./styles/default.json | 1018 B | 1220edf46bb7... |
-| ./styles/status.json | 871 B | 1220356ae209... |
-| ./trails.thumb.jpg | 60.5 KB | 12200043fc01... |
+| File | Size |
+|---|---|
+| [trails.parquet](https://data.source.coop/portolan-mirrors/east-hampton-catalog/conservation/trails/trails.parquet) | 1.9 MB |
+| [trails.pmtiles](https://data.source.coop/portolan-mirrors/east-hampton-catalog/conservation/trails/trails.pmtiles) | 1.1 MB |
+| [styles/default.json](https://data.source.coop/portolan-mirrors/east-hampton-catalog/conservation/trails/styles/default.json) | 1018 B |
+| [styles/status.json](https://data.source.coop/portolan-mirrors/east-hampton-catalog/conservation/trails/styles/status.json) | 871 B |
+| [trails.thumb.jpg](https://data.source.coop/portolan-mirrors/east-hampton-catalog/conservation/trails/trails.thumb.jpg) | 65.1 KB |
 
 ## Quick Start
 
 ```python
-import geopandas as gpd
+import duckdb
 
-gdf = gpd.read_parquet("./trails.parquet")
-print(gdf.head())
+con = duckdb.connect()
+con.sql("INSTALL spatial; LOAD spatial;")
+print(con.sql("SELECT * FROM read_parquet('https://data.source.coop/portolan-mirrors/east-hampton-catalog/conservation/trails/trails.parquet') LIMIT 5"))
 ```
-
-## STAC Metadata
-
-- **root**: `../../catalog.json`
-- **parent**: `../catalog.json`
 
 ## Source
 
@@ -59,7 +51,7 @@ print(gdf.head())
 
 ## Processing Notes
 
-Extracted from [ArcGIS layer 43](https://eh-gis.ehamptonny.gov/arcgis/rest/services/MapServiceForOpenGov/MapServer/43) of the Town's MapServiceForOpenGov service on 2026-10-15 with `portolan extract arcgis`. Kept in the source CRS, EPSG:2263. Removed columns that hold no data or that ArcGIS computes from the geometry: Shape. Rows sorted on a Hilbert curve with gpio. Built by `tools/build_catalog.py` in [nlebovits/east-hampton-catalog](https://github.com/nlebovits/east-hampton-catalog).
+Extracted from [ArcGIS layer 43](https://eh-gis.ehamptonny.gov/arcgis/rest/services/MapServiceForOpenGov/MapServer/43) of the Town's MapServiceForOpenGov service on 2026-12-15 with `portolan extract arcgis`. Kept in the source CRS, EPSG:2263. Removed columns that hold no data or that ArcGIS computes from the geometry: Shape. Rows sorted on a Hilbert curve with gpio. Built by `tools/build_catalog.py` in [nlebovits/east-hampton-catalog](https://github.com/nlebovits/east-hampton-catalog).
 
 ## Attribution
 

@@ -7,8 +7,12 @@
     {
       "rel": "root",
       "href": "../../catalog.json",
-      "type": "application/json",
-      "title": "Town of East Hampton, NY GIS Layers"
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
     },
     {
       "rel": "license",
@@ -20,12 +24,6 @@
       "href": "https://eh-gis.ehamptonny.gov/arcgis/rest/services/MapServiceForOpenGov/MapServer/52",
       "type": "text/html",
       "title": "Original source"
-    },
-    {
-      "rel": "parent",
-      "href": "../catalog.json",
-      "type": "application/json",
-      "title": "Wetlands and Watercourses"
     },
     {
       "rel": "agents",
@@ -46,21 +44,53 @@
       "pmtiles:layers": [
         "upland-areas"
       ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/east-hampton-catalog/wetlands/upland-areas/collection.json",
+      "type": "text/html",
+      "title": "Open in the Portolan browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/nlebovits/east-hampton-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/nlebovits/east-hampton-catalog/issues",
+      "type": "text/html",
+      "title": "Report a problem"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/east-hampton-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
     }
   ],
   "stac_extensions": [
     "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
     "https://stac-extensions.github.io/table/v1.2.0/schema.json",
     "https://stac-extensions.github.io/file/v2.1.0/schema.json",
-    "https://schemas.portolan-sdi.org/portolan/v0.2.0/schema.json",
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
     "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
   ],
-  "updated": "2026-10-15T11:43:49Z",
-  "geoparquet:geometry_type": "MultiPolygon",
+  "updated": "2026-12-15T10:19:03Z",
+  "geoparquet:geometry_type": [
+    "MultiPolygon",
+    "Polygon"
+  ],
   "geoparquet:feature_count": 58,
   "table:row_count": 58,
   "table:primary_geometry": "geometry",
   "table:columns": [
+    {
+      "name": "geometry",
+      "type": "binary",
+      "description": "Feature geometry in EPSG:2263 (US survey feet)."
+    },
     {
       "name": "OBJECTID",
       "type": "int64",
@@ -70,11 +100,6 @@
       "name": "bbox",
       "type": "struct<xmin: double, ymin: double, xmax: double, ymax: double>",
       "description": "Bounding box of the geometry, for spatial filters."
-    },
-    {
-      "name": "geometry",
-      "type": "binary",
-      "description": "Feature geometry in EPSG:2263 (US survey feet)."
     }
   ],
   "pmtiles:min_zoom": 0,
@@ -94,9 +119,9 @@
       "bbox": [
         [
           -72.241119,
-          40.989070595340614,
+          40.989071,
           -71.9071279,
-          41.04526742991645
+          41.045267
         ]
       ]
     },
@@ -131,36 +156,30 @@
     "upland-areas": {
       "href": "./upland-areas.parquet",
       "type": "application/vnd.apache.parquet",
-      "file:size": 18132,
-      "file:checksum": "1220c3ce28465cfece8b0f4b5c65c685388b47f160138a33917ebac07c9aaed0de8e",
-      "proj:code": "EPSG:2263",
+      "title": "Upland Areas (GeoParquet)",
+      "description": "Every feature of ArcGIS layer 52, in EPSG:2263. `table:columns` describes each column.",
+      "file:size": 15752,
+      "file:checksum": "1220e9e164d19870ed0b6f405bff94b14fcf0a0c367e4b0b12b5e231fc7b3624ccd6",
       "roles": [
         "data"
-      ]
-    },
-    "documentation": {
-      "href": "./README.md",
-      "type": "text/markdown",
-      "file:size": 2562,
-      "file:checksum": "1220a30544eed53293c1684b8d2463aabc7922286b900475681dc2bbbe262dea025b",
-      "roles": [
-        "documentation"
       ]
     },
     "upland-areas-tiles": {
       "href": "./upland-areas.pmtiles",
       "type": "application/vnd.pmtiles",
-      "title": "upland-areas (vector tiles)",
-      "file:size": 9640,
-      "file:checksum": "122013970274b46d0be738986d68f5eb27e21ab4a408e1404a37ef84b2e9f3e5ff7c",
+      "title": "Upland Areas (vector tiles)",
+      "description": "PMTiles vector tiles of the same features, in Web Mercator, for web maps.",
+      "file:size": 9648,
+      "file:checksum": "1220e69335b50d44dcf2482f515abd236f90a34bb755b55ae164dde8d1f1b83e5e0d",
       "roles": [
-        "data"
+        "visual"
       ]
     },
     "styles/default": {
       "href": "./styles/default.json",
       "type": "application/vnd.mapbox.style+json",
       "title": "Upland Areas",
+      "description": "Upland Areas in one color.",
       "file:size": 658,
       "file:checksum": "1220788b545adc91a0e72147f99d00c259787cbd3bc8ed3ffa52b8919161f33c5d7e",
       "roles": [
@@ -171,11 +190,24 @@
     "thumbnail": {
       "href": "./upland-areas.thumb.jpg",
       "type": "image/jpeg",
-      "file:size": 40417,
-      "file:checksum": "1220a34368a05eacd8bf02145c52928092e6383612d096d58cd9802713d3d8aee0f6",
+      "title": "Upland Areas thumbnail",
+      "description": "Preview of the default style over the Esri World Light Gray Canvas basemap, rendered with chiitiler.",
+      "file:size": 43899,
+      "file:checksum": "122005394b6f605a093de5fe41d84e449d527aee59964d71d075049fe69561b333f0",
       "roles": [
         "thumbnail"
       ]
+    },
+    "documentation": {
+      "href": "./README.md",
+      "type": "text/markdown",
+      "roles": [
+        "documentation"
+      ],
+      "title": "Upland Areas README",
+      "description": "Description, schema, quick start, and provenance of this collection.",
+      "file:size": 3174,
+      "file:checksum": "12208597738e1f73a6a7679c4ae718cc0ae0d00a42e6f9ea89e6ab3053023c03cdb1"
     }
   }
 }

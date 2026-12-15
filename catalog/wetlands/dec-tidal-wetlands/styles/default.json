@@ -2,7 +2,7 @@
   "version": 8,
   "name": "NYSDEC Tidal Wetlands by tidal wetland category",
   "metadata": {
-    "description": "Fill color shows the `TWCAT74` column. See the column description for the meaning of each code."
+    "description": "Fill color shows the `TWCAT74` column. See the column description for the meaning of each code. LZ, AA, HL are drawn faint."
   },
   "sources": {
     "data": {
@@ -42,7 +42,20 @@
           "#f7f7f7",
           "#bdbdbd"
         ],
-        "fill-opacity": 0.75
+        "fill-opacity": [
+          "match",
+          [
+            "get",
+            "TWCAT74"
+          ],
+          [
+            "LZ",
+            "AA",
+            "HL"
+          ],
+          0.15,
+          0.75
+        ]
       }
     },
     {
@@ -53,7 +66,20 @@
       "paint": {
         "line-color": "#ffffff",
         "line-width": 0.6,
-        "line-opacity": 0.8
+        "line-opacity": [
+          "match",
+          [
+            "get",
+            "TWCAT74"
+          ],
+          [
+            "LZ",
+            "AA",
+            "HL"
+          ],
+          0,
+          0.8
+        ]
       }
     }
   ]

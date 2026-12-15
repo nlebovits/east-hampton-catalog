@@ -6,6 +6,7 @@ place and adding one is a deliberate edit. Run from anywhere:
 
     python3 tests/run_all.py
 """
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -18,7 +19,13 @@ TESTS = [
     "test_upload_data.py",
     "test_stac_valid.py",
     "test_conformance.py",
+    "test_doc_queries.py",  # network; .github/workflows/docs.yml runs it
 ]
+
+# CI_LIGHT runs have no network budget for the documented queries. The Docs
+# workflow runs them on a schedule and on pull requests that touch catalog/.
+if os.environ.get("CI_LIGHT"):
+    TESTS.remove("test_doc_queries.py")
 
 failed = []
 for name in TESTS:

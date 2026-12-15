@@ -16,7 +16,7 @@
       "source": "data",
       "source-layer": "protected-vegetation-buffers",
       "paint": {
-        "fill-color": "#31a354",
+        "fill-color": "#807dba",
         "fill-opacity": 0.9
       }
     },
@@ -26,7 +26,7 @@
       "source": "data",
       "source-layer": "protected-vegetation-buffers",
       "paint": {
-        "line-color": "#00441b",
+        "line-color": "#3f007d",
         "line-width": 0.6,
         "line-opacity": 0.8
       }

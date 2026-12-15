@@ -1,26 +1,23 @@
 # Boundaries and Districts
 
+[Open in data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/east-hampton-catalog/base-layers/catalog.json) · [Source repository](https://github.com/nlebovits/east-hampton-catalog) · [Report a problem](https://github.com/nlebovits/east-hampton-catalog/issues) · [Hosting repository](https://source.coop/portolan-mirrors/east-hampton-catalog)
+
 ![East Hampton](https://img.shields.io/badge/East_Hampton-blue) ![boundaries](https://img.shields.io/badge/boundaries-blue) ![districts](https://img.shields.io/badge/districts-blue)
 
 Town, village, and service district boundaries from the Town's "EH Base Layers" group and the related top-level layers.
 
 ## Collections
 
-### [base-layers/fire-districts](base-layers/base-layers/fire-districts/)
-
-### [base-layers/gardiners-island](base-layers/base-layers/gardiners-island/)
-
-### [base-layers/historic-districts](base-layers/base-layers/historic-districts/)
-
-### [base-layers/municipal-boundary-lines](base-layers/base-layers/municipal-boundary-lines/)
-
-### [base-layers/school-districts](base-layers/base-layers/school-districts/)
-
-### [base-layers/town-boundary](base-layers/base-layers/town-boundary/)
-
-### [base-layers/villages](base-layers/base-layers/villages/)
-
-### [base-layers/waterbodies](base-layers/base-layers/waterbodies/)
+| Collection | Holds | Docs |
+|---|---|---|
+| [Town Boundary](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/east-hampton-catalog/base-layers/town-boundary/collection.json) | The boundary of the Town of East Hampton. | [README](town-boundary/README.md) · [AGENTS](town-boundary/AGENTS.md) |
+| [Villages](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/east-hampton-catalog/base-layers/villages/collection.json) | East Hampton Village and Sag Harbor Village, the incorporated villages that lie partly or fully in the Town. | [README](villages/README.md) · [AGENTS](villages/AGENTS.md) |
+| [Gardiners Island Boundary](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/east-hampton-catalog/base-layers/gardiners-island/collection.json) | The outline of Gardiners Island, in Gardiners Bay. | [README](gardiners-island/README.md) · [AGENTS](gardiners-island/AGENTS.md) |
+| [Municipal Boundary Lines](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/east-hampton-catalog/base-layers/municipal-boundary-lines/collection.json) | Town boundary lines at the west end of the Town. | [README](municipal-boundary-lines/README.md) · [AGENTS](municipal-boundary-lines/AGENTS.md) |
+| [Fire Districts](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/east-hampton-catalog/base-layers/fire-districts/collection.json) | Fire districts and fire protection districts in the Town. | [README](fire-districts/README.md) · [AGENTS](fire-districts/AGENTS.md) |
+| [School Districts](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/east-hampton-catalog/base-layers/school-districts/collection.json) | School district boundaries in the Town, for the Amagansett, East Hampton, Montauk, Springs, and Wainscott districts. | [README](school-districts/README.md) · [AGENTS](school-districts/AGENTS.md) |
+| [Historic Districts](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/east-hampton-catalog/base-layers/historic-districts/collection.json) | The Amagansett, Bluff Road, Montauk, and Springs historic districts. | [README](historic-districts/README.md) · [AGENTS](historic-districts/AGENTS.md) |
+| [Waterbodies](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/east-hampton-catalog/base-layers/waterbodies/collection.json) | Ponds, harbors, and other waterbodies in the Town. | [README](waterbodies/README.md) · [AGENTS](waterbodies/AGENTS.md) |
 
 ## Coverage
 

@@ -2,13 +2,17 @@
   "type": "Collection",
   "id": "coastal/ecological-complexes",
   "stac_version": "1.1.0",
-  "description": "Boundary lines of ecological complexes. Four of the 11 lines carry a name: Atlantic Double Dunes, Shelter Island Harbor Bays, Gardiners Island, and Montauk. [LWRP Section III](https://docs.dos.ny.gov/opd-lwrp/LWRP/East%20Hampton_T/Original/LWRP/Section%20III.pdf) takes the ecological complexes from a 1991 U.S. Fish and Wildlife Service study. Read [AGENTS.md](AGENTS.md) for the column meanings and tested queries.",
+  "description": "Boundary lines of ecological complexes. 4 of the 11 lines have a name. The source spells them Atlantic Double Dunes Complex, SH Isl Harbor Bays Complex, Gardiners Island Complex, and Montauk Complex. [LWRP Section III](https://docs.dos.ny.gov/opd-lwrp/LWRP/East%20Hampton_T/Original/LWRP/Section%20III.pdf) takes the ecological complexes from a 1991 U.S. Fish and Wildlife Service study. Read [AGENTS.md](AGENTS.md) for the column meanings and tested queries.",
   "links": [
     {
       "rel": "root",
       "href": "../../catalog.json",
-      "type": "application/json",
-      "title": "Town of East Hampton, NY GIS Layers"
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
     },
     {
       "rel": "license",
@@ -20,12 +24,6 @@
       "href": "https://eh-gis.ehamptonny.gov/arcgis/rest/services/MapServiceForOpenGov/MapServer/19",
       "type": "text/html",
       "title": "Original source"
-    },
-    {
-      "rel": "parent",
-      "href": "../catalog.json",
-      "type": "application/json",
-      "title": "Coastal Management"
     },
     {
       "rel": "agents",
@@ -46,21 +44,52 @@
       "pmtiles:layers": [
         "ecological-complexes"
       ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/east-hampton-catalog/coastal/ecological-complexes/collection.json",
+      "type": "text/html",
+      "title": "Open in the Portolan browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/nlebovits/east-hampton-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/nlebovits/east-hampton-catalog/issues",
+      "type": "text/html",
+      "title": "Report a problem"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/east-hampton-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
     }
   ],
   "stac_extensions": [
     "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
     "https://stac-extensions.github.io/table/v1.2.0/schema.json",
     "https://stac-extensions.github.io/file/v2.1.0/schema.json",
-    "https://schemas.portolan-sdi.org/portolan/v0.2.0/schema.json",
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
     "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
   ],
-  "updated": "2026-10-15T11:43:49Z",
-  "geoparquet:geometry_type": "LineString",
+  "updated": "2026-12-15T10:19:03Z",
+  "geoparquet:geometry_type": [
+    "LineString"
+  ],
   "geoparquet:feature_count": 11,
   "table:row_count": 11,
   "table:primary_geometry": "geometry",
   "table:columns": [
+    {
+      "name": "geometry",
+      "type": "binary",
+      "description": "Feature geometry in EPSG:2263 (US survey feet)."
+    },
     {
       "name": "OBJECTID",
       "type": "int64",
@@ -69,17 +98,12 @@
     {
       "name": "HABITATNAM",
       "type": "string",
-      "description": "Complex name. A single space for 7 unnamed lines."
+      "description": "Complex name, with a trailing space. A single space for 7 unnamed lines."
     },
     {
       "name": "bbox",
       "type": "struct<xmin: double, ymin: double, xmax: double, ymax: double>",
       "description": "Bounding box of the geometry, for spatial filters."
-    },
-    {
-      "name": "geometry",
-      "type": "binary",
-      "description": "Feature geometry in EPSG:2263 (US survey feet)."
     }
   ],
   "pmtiles:min_zoom": 0,
@@ -99,9 +123,9 @@
       "bbox": [
         [
           -72.2797449,
-          40.92179050162212,
+          40.9217909,
           -71.8403989,
-          41.131001151318294
+          41.1310009
         ]
       ]
     },
@@ -136,36 +160,30 @@
     "ecological-complexes": {
       "href": "./ecological-complexes.parquet",
       "type": "application/vnd.apache.parquet",
-      "file:size": 7632,
-      "file:checksum": "1220dda06168603b9235bc5517935761699fafcbb5dc81f0c6e8044e349492064ba0",
-      "proj:code": "EPSG:2263",
+      "title": "Ecological Complexes (GeoParquet)",
+      "description": "Every feature of ArcGIS layer 19, in EPSG:2263. `table:columns` describes each column.",
+      "file:size": 7635,
+      "file:checksum": "12209930aa8406e2b95341ded2238f33fd29143f66e0a1dcee54afaa5cf70e7cf6c0",
       "roles": [
         "data"
-      ]
-    },
-    "documentation": {
-      "href": "./README.md",
-      "type": "text/markdown",
-      "file:size": 3130,
-      "file:checksum": "1220102a3c4ec6a5a0f6cd1524978d88c1efe21f127a2d2dcc87b543573da16d9172",
-      "roles": [
-        "documentation"
       ]
     },
     "ecological-complexes-tiles": {
       "href": "./ecological-complexes.pmtiles",
       "type": "application/vnd.pmtiles",
-      "title": "ecological-complexes (vector tiles)",
-      "file:size": 8707,
-      "file:checksum": "12201d0e853f8697e85c19288050a83e4e8b2c315c3a03cabbd8d9a1a1b0bccd7fac",
+      "title": "Ecological Complexes (vector tiles)",
+      "description": "PMTiles vector tiles of the same features, in Web Mercator, for web maps.",
+      "file:size": 8716,
+      "file:checksum": "122085193c947977aa50851b0ee936aa816d49a65360cb00d9b4713ac8778bb9d8c9",
       "roles": [
-        "data"
+        "visual"
       ]
     },
     "styles/default": {
       "href": "./styles/default.json",
       "type": "application/vnd.mapbox.style+json",
       "title": "Ecological Complexes",
+      "description": "Ecological Complexes in one color.",
       "file:size": 526,
       "file:checksum": "12204019aa7c4c5183452533437a5af7127c054cae406adaefffdbf650b8e385d6bc",
       "roles": [
@@ -176,11 +194,24 @@
     "thumbnail": {
       "href": "./ecological-complexes.thumb.jpg",
       "type": "image/jpeg",
-      "file:size": 35695,
-      "file:checksum": "1220399604a993b5d4512d9365c7e3cc653c693a08b208afdecd55dae3bbb26ddf8b",
+      "title": "Ecological Complexes thumbnail",
+      "description": "Preview of the default style over the Esri World Light Gray Canvas basemap, rendered with chiitiler.",
+      "file:size": 39789,
+      "file:checksum": "1220b25dfd909c9168f0b185efb53a94b32722158a6773d9a7ed269c170d1b6b3d48",
       "roles": [
         "thumbnail"
       ]
+    },
+    "documentation": {
+      "href": "./README.md",
+      "type": "text/markdown",
+      "roles": [
+        "documentation"
+      ],
+      "title": "Ecological Complexes README",
+      "description": "Description, schema, quick start, and provenance of this collection.",
+      "file:size": 3763,
+      "file:checksum": "1220af1cd692a3684cdf5187f397c460ca4ccd1643676dac91bc7df722b53c407d90"
     }
   }
 }

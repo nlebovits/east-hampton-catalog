@@ -2,7 +2,7 @@
   "version": 8,
   "name": "National Wetlands Inventory by Cowardin system",
   "metadata": {
-    "description": "Fill color shows the first letter of `ATTRIBUTE`: P Palustrine, E Estuarine, M Marine, L Lacustrine, R Riverine, U undefined."
+    "description": "Fill color shows the first letter of `ATTRIBUTE`: P Palustrine, E Estuarine, M Marine, L Lacustrine, R Riverine, U undefined. Marine and U polygons are drawn faint."
   },
   "sources": {
     "data": {
@@ -41,7 +41,24 @@
           "#d9d9d9",
           "#bdbdbd"
         ],
-        "fill-opacity": 0.75
+        "fill-opacity": [
+          "match",
+          [
+            "slice",
+            [
+              "get",
+              "ATTRIBUTE"
+            ],
+            0,
+            1
+          ],
+          [
+            "M",
+            "U"
+          ],
+          0.15,
+          0.75
+        ]
       }
     },
     {
@@ -52,7 +69,24 @@
       "paint": {
         "line-color": "#ffffff",
         "line-width": 0.6,
-        "line-opacity": 0.8
+        "line-opacity": [
+          "match",
+          [
+            "slice",
+            [
+              "get",
+              "ATTRIBUTE"
+            ],
+            0,
+            1
+          ],
+          [
+            "M",
+            "U"
+          ],
+          0,
+          0.8
+        ]
       }
     }
   ]

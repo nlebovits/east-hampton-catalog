@@ -1,26 +1,23 @@
 # Zoning and Overlay Districts
 
+[Open in data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/east-hampton-catalog/zoning/catalog.json) · [Source repository](https://github.com/nlebovits/east-hampton-catalog) · [Report a problem](https://github.com/nlebovits/east-hampton-catalog/issues) · [Hosting repository](https://source.coop/portolan-mirrors/east-hampton-catalog)
+
 ![East Hampton](https://img.shields.io/badge/East_Hampton-blue) ![zoning](https://img.shields.io/badge/zoning-blue) ![overlay districts](https://img.shields.io/badge/overlay_districts-blue) ![groundwater](https://img.shields.io/badge/groundwater-blue)
 
 Use districts, overlay districts, and groundwater protection areas. The Town Code and the official Use District Map govern. These layers are not the legal zoning.
 
 ## Collections
 
-### [zoning/agricultural-overlay](zoning/zoning/agricultural-overlay/)
-
-### [zoning/critical-environmental-areas](zoning/zoning/critical-environmental-areas/)
-
-### [zoning/groundwater-zone-v](zoning/zoning/groundwater-zone-v/)
-
-### [zoning/harbor-protection-overlay](zoning/zoning/harbor-protection-overlay/)
-
-### [zoning/recreational-overlay](zoning/zoning/recreational-overlay/)
-
-### [zoning/special-groundwater-protection-areas](zoning/zoning/special-groundwater-protection-areas/)
-
-### [zoning/water-recharge-overlay](zoning/zoning/water-recharge-overlay/)
-
-### [zoning/zoning-districts](zoning/zoning/zoning-districts/)
+| Collection | Holds | Docs |
+|---|---|---|
+| [Zoning Districts](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/east-hampton-catalog/zoning/zoning-districts/collection.json) | Use districts of the Town, 458 polygons. | [README](zoning-districts/README.md) · [AGENTS](zoning-districts/AGENTS.md) |
+| [Harbor Protection Overlay District](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/east-hampton-catalog/zoning/harbor-protection-overlay/collection.json) | The Harbor Protection Overlay District (HPOD), 26 polygons. | [README](harbor-protection-overlay/README.md) · [AGENTS](harbor-protection-overlay/AGENTS.md) |
+| [Water Recharge Overlay District](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/east-hampton-catalog/zoning/water-recharge-overlay/collection.json) | The Water Recharge Overlay District (WROD), which limits clearing to protect groundwater recharge. | [README](water-recharge-overlay/README.md) · [AGENTS](water-recharge-overlay/AGENTS.md) |
+| [Agricultural Overlay District](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/east-hampton-catalog/zoning/agricultural-overlay/collection.json) | The Agricultural Overlay District, 20 polygons. | [README](agricultural-overlay/README.md) · [AGENTS](agricultural-overlay/AGENTS.md) |
+| [Recreational Overlay District](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/east-hampton-catalog/zoning/recreational-overlay/collection.json) | The Recreational Overlay District (ROD), one polygon. | [README](recreational-overlay/README.md) · [AGENTS](recreational-overlay/AGENTS.md) |
+| [Special Groundwater Protection Areas](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/east-hampton-catalog/zoning/special-groundwater-protection-areas/collection.json) | Special Groundwater Protection Areas (SGPA) in and near the Town. | [README](special-groundwater-protection-areas/README.md) · [AGENTS](special-groundwater-protection-areas/AGENTS.md) |
+| [Hydrogeologic Zone V](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/east-hampton-catalog/zoning/groundwater-zone-v/collection.json) | Hydrogeologic Zone V, one polygon in the west of the Town. | [README](groundwater-zone-v/README.md) · [AGENTS](groundwater-zone-v/AGENTS.md) |
+| [Critical Environmental Areas](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/east-hampton-catalog/zoning/critical-environmental-areas/collection.json) | Critical Environmental Areas (CEA) designated under the State Environmental Quality Review Act, in and near the Town. | [README](critical-environmental-areas/README.md) · [AGENTS](critical-environmental-areas/AGENTS.md) |
 
 ## Coverage
 

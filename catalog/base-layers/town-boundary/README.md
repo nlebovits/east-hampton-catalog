@@ -1,50 +1,42 @@
 # Town Boundary
 
+[Open in data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/east-hampton-catalog/base-layers/town-boundary/collection.json) · [Source repository](https://github.com/nlebovits/east-hampton-catalog) · [Report a problem](https://github.com/nlebovits/east-hampton-catalog/issues) · [Hosting repository](https://source.coop/portolan-mirrors/east-hampton-catalog)
+
 The boundary of the Town of East Hampton. The layer holds 2 polygons. Read [AGENTS.md](AGENTS.md) for the column meanings and tested queries.
 
-![East Hampton](https://img.shields.io/badge/East_Hampton-blue) ![boundaries](https://img.shields.io/badge/boundaries-blue) ![districts](https://img.shields.io/badge/districts-blue)
+![East Hampton](https://img.shields.io/badge/East_Hampton-blue) ![Boundaries and Districts](https://img.shields.io/badge/Boundaries_and_Districts-blue)
 
 ## Spatial Coverage
 
-- **Bounding Box**: [-72.29602545561778, 40.9237159, -71.85609783212874, 41.085559]
-
-## Temporal Coverage
-
-- **Start**: open
-- **End**: ongoing
+- **Bounding Box**: `[-72.2960249, 40.9237159, -71.8560979, 41.085559]`
 
 ## Schema
 
 | Column | Type | Description |
 |--------|------|-------------|
+| geometry | binary | Feature geometry in EPSG:2263 (US survey feet). |
 | OBJECTID | int64 | ArcGIS object ID in the source layer. |
 | Acres | double | Area in acres, as the Town computed it. |
 | bbox | struct<xmin: double, ymin: double, xmax: double, ymax: double> | Bounding box of the geometry, for spatial filters. |
-| geometry | binary | Feature geometry in EPSG:2263 (US survey feet). |
 
 ## Files
 
-| File | Size | Checksum |
-|------|------|----------|
-| ./town-boundary.parquet | 68.3 KB | 1220426b0caf... |
-| ./README.md | 2.7 KB | 1220b199becd... |
-| ./town-boundary.pmtiles | 17.6 KB | 12203ec1cc02... |
-| ./styles/default.json | 663 B | 12200722af08... |
-| ./town-boundary.thumb.jpg | 31.0 KB | 12206c0402a1... |
+| File | Size |
+|---|---|
+| [town-boundary.parquet](https://data.source.coop/portolan-mirrors/east-hampton-catalog/base-layers/town-boundary/town-boundary.parquet) | 51.8 KB |
+| [town-boundary.pmtiles](https://data.source.coop/portolan-mirrors/east-hampton-catalog/base-layers/town-boundary/town-boundary.pmtiles) | 17.6 KB |
+| [styles/default.json](https://data.source.coop/portolan-mirrors/east-hampton-catalog/base-layers/town-boundary/styles/default.json) | 663 B |
+| [town-boundary.thumb.jpg](https://data.source.coop/portolan-mirrors/east-hampton-catalog/base-layers/town-boundary/town-boundary.thumb.jpg) | 34.9 KB |
 
 ## Quick Start
 
 ```python
-import geopandas as gpd
+import duckdb
 
-gdf = gpd.read_parquet("./town-boundary.parquet")
-print(gdf.head())
+con = duckdb.connect()
+con.sql("INSTALL spatial; LOAD spatial;")
+print(con.sql("SELECT * FROM read_parquet('https://data.source.coop/portolan-mirrors/east-hampton-catalog/base-layers/town-boundary/town-boundary.parquet') LIMIT 5"))
 ```
-
-## STAC Metadata
-
-- **root**: `../../catalog.json`
-- **parent**: `../catalog.json`
 
 ## Source
 
@@ -52,7 +44,7 @@ print(gdf.head())
 
 ## Processing Notes
 
-Extracted from [ArcGIS layer 79](https://eh-gis.ehamptonny.gov/arcgis/rest/services/MapServiceForOpenGov/MapServer/79) of the Town's MapServiceForOpenGov service on 2026-10-15 with `portolan extract arcgis`. Kept in the source CRS, EPSG:2263. Removed columns that hold no data or that ArcGIS computes from the geometry: Shape, Area. Rows sorted on a Hilbert curve with gpio. Built by `tools/build_catalog.py` in [nlebovits/east-hampton-catalog](https://github.com/nlebovits/east-hampton-catalog).
+Extracted from [ArcGIS layer 79](https://eh-gis.ehamptonny.gov/arcgis/rest/services/MapServiceForOpenGov/MapServer/79) of the Town's MapServiceForOpenGov service on 2026-12-15 with `portolan extract arcgis`. Kept in the source CRS, EPSG:2263. Removed columns that hold no data or that ArcGIS computes from the geometry: Shape, Area. Rows sorted on a Hilbert curve with gpio. Built by `tools/build_catalog.py` in [nlebovits/east-hampton-catalog](https://github.com/nlebovits/east-hampton-catalog).
 
 ## Attribution
 
@@ -68,7 +60,7 @@ Nissim Lebovits <nissim@radiant.earth>
 
 ## Known Issues
 
-The Town publishes no license for the service. See [LICENSE.md](LICENSE.md). The service description states that it "contains draft data that may be incomplete". Text columns hold a single space where the source has no value.
+The catalog-wide caveats apply. Read the [terms](../../LICENSE.md) and the [catalog quirks](../../AGENTS.md#quirks-that-produce-silently-wrong-answers).
 
 ---
 

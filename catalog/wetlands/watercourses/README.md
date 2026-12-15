@@ -1,49 +1,41 @@
 # Watercourses
 
+[Open in data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/east-hampton-catalog/wetlands/watercourses/collection.json) · [Source repository](https://github.com/nlebovits/east-hampton-catalog) · [Report a problem](https://github.com/nlebovits/east-hampton-catalog/issues) · [Hosting repository](https://source.coop/portolan-mirrors/east-hampton-catalog)
+
 Watercourse lines from the Town's "Town Wetlands" group. The layer has no attributes. Read [AGENTS.md](AGENTS.md) for the column meanings and tested queries.
 
-![East Hampton](https://img.shields.io/badge/East_Hampton-blue) ![wetlands](https://img.shields.io/badge/wetlands-blue) ![NYSDEC](https://img.shields.io/badge/NYSDEC-blue) ![NWI](https://img.shields.io/badge/NWI-blue)
+![East Hampton](https://img.shields.io/badge/East_Hampton-blue) ![Wetlands and Watercourses](https://img.shields.io/badge/Wetlands_and_Watercourses-blue)
 
 ## Spatial Coverage
 
-- **Bounding Box**: [-72.251636, 40.9845019, -71.9028239, 41.0683689]
-
-## Temporal Coverage
-
-- **Start**: open
-- **End**: ongoing
+- **Bounding Box**: `[-72.251636, 40.9845019, -71.9028239, 41.0683689]`
 
 ## Schema
 
 | Column | Type | Description |
 |--------|------|-------------|
+| geometry | binary | Feature geometry in EPSG:2263 (US survey feet). |
 | OBJECTID | int64 | ArcGIS object ID in the source layer. |
 | bbox | struct<xmin: double, ymin: double, xmax: double, ymax: double> | Bounding box of the geometry, for spatial filters. |
-| geometry | binary | Feature geometry in EPSG:2263 (US survey feet). |
 
 ## Files
 
-| File | Size | Checksum |
-|------|------|----------|
-| ./watercourses.parquet | 64.2 KB | 1220f456cfed... |
-| ./README.md | 2.7 KB | 1220ccfccd5f... |
-| ./watercourses.pmtiles | 43.1 KB | 1220d76900bc... |
-| ./styles/default.json | 494 B | 1220b4484d10... |
-| ./watercourses.thumb.jpg | 41.7 KB | 1220e9aa15a3... |
+| File | Size |
+|---|---|
+| [watercourses.parquet](https://data.source.coop/portolan-mirrors/east-hampton-catalog/wetlands/watercourses/watercourses.parquet) | 52.7 KB |
+| [watercourses.pmtiles](https://data.source.coop/portolan-mirrors/east-hampton-catalog/wetlands/watercourses/watercourses.pmtiles) | 43.1 KB |
+| [styles/default.json](https://data.source.coop/portolan-mirrors/east-hampton-catalog/wetlands/watercourses/styles/default.json) | 494 B |
+| [watercourses.thumb.jpg](https://data.source.coop/portolan-mirrors/east-hampton-catalog/wetlands/watercourses/watercourses.thumb.jpg) | 33.5 KB |
 
 ## Quick Start
 
 ```python
-import geopandas as gpd
+import duckdb
 
-gdf = gpd.read_parquet("./watercourses.parquet")
-print(gdf.head())
+con = duckdb.connect()
+con.sql("INSTALL spatial; LOAD spatial;")
+print(con.sql("SELECT * FROM read_parquet('https://data.source.coop/portolan-mirrors/east-hampton-catalog/wetlands/watercourses/watercourses.parquet') LIMIT 5"))
 ```
-
-## STAC Metadata
-
-- **root**: `../../catalog.json`
-- **parent**: `../catalog.json`
 
 ## Source
 
@@ -51,7 +43,7 @@ print(gdf.head())
 
 ## Processing Notes
 
-Extracted from [ArcGIS layer 51](https://eh-gis.ehamptonny.gov/arcgis/rest/services/MapServiceForOpenGov/MapServer/51) of the Town's MapServiceForOpenGov service on 2026-10-15 with `portolan extract arcgis`. Kept in the source CRS, EPSG:2263. Removed columns that hold no data or that ArcGIS computes from the geometry: Shape. Rows sorted on a Hilbert curve with gpio. Built by `tools/build_catalog.py` in [nlebovits/east-hampton-catalog](https://github.com/nlebovits/east-hampton-catalog).
+Extracted from [ArcGIS layer 51](https://eh-gis.ehamptonny.gov/arcgis/rest/services/MapServiceForOpenGov/MapServer/51) of the Town's MapServiceForOpenGov service on 2026-12-15 with `portolan extract arcgis`. Kept in the source CRS, EPSG:2263. Removed columns that hold no data or that ArcGIS computes from the geometry: Shape. Rows sorted on a Hilbert curve with gpio. Built by `tools/build_catalog.py` in [nlebovits/east-hampton-catalog](https://github.com/nlebovits/east-hampton-catalog).
 
 ## Attribution
 
@@ -67,7 +59,7 @@ Nissim Lebovits <nissim@radiant.earth>
 
 ## Known Issues
 
-The Town publishes no license for the service. See [LICENSE.md](LICENSE.md). The service description states that it "contains draft data that may be incomplete". Text columns hold a single space where the source has no value.
+The catalog-wide caveats apply. Read the [terms](../../LICENSE.md) and the [catalog quirks](../../AGENTS.md#quirks-that-produce-silently-wrong-answers).
 
 ---
 

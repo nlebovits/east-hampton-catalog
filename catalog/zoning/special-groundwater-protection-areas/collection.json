@@ -2,13 +2,17 @@
   "type": "Collection",
   "id": "zoning/special-groundwater-protection-areas",
   "stac_version": "1.1.0",
-  "description": "Special Groundwater Protection Areas (SGPA) in and near the Town. New York State designated the Long Island SGPAs under [ECL § 55-0113](https://law.justia.com/codes/new-york/2013/env/article-55/55-0113). They include the \"South Fork Morainal Forest\" and \"the Hither Hills area of the town of East Hampton\". SGPAs are not Town zoning districts. Read [AGENTS.md](AGENTS.md) for the column meanings and tested queries.",
+  "description": "Special Groundwater Protection Areas (SGPA) in and near the Town. New York State designated the Long Island SGPAs under [ECL \u00a7 55-0113](https://law.justia.com/codes/new-york/2013/env/article-55/55-0113). They include the \"South Fork Morainal Forest\" and \"the Hither Hills area of the town of East Hampton\". SGPAs are not Town zoning districts. Read [AGENTS.md](AGENTS.md) for the column meanings and tested queries.",
   "links": [
     {
       "rel": "root",
       "href": "../../catalog.json",
-      "type": "application/json",
-      "title": "Town of East Hampton, NY GIS Layers"
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
     },
     {
       "rel": "license",
@@ -20,12 +24,6 @@
       "href": "https://eh-gis.ehamptonny.gov/arcgis/rest/services/MapServiceForOpenGov/MapServer/16",
       "type": "text/html",
       "title": "Original source"
-    },
-    {
-      "rel": "parent",
-      "href": "../catalog.json",
-      "type": "application/json",
-      "title": "Zoning and Overlay Districts"
     },
     {
       "rel": "agents",
@@ -46,21 +44,52 @@
       "pmtiles:layers": [
         "special-groundwater-protection-areas"
       ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/east-hampton-catalog/zoning/special-groundwater-protection-areas/collection.json",
+      "type": "text/html",
+      "title": "Open in the Portolan browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/nlebovits/east-hampton-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/nlebovits/east-hampton-catalog/issues",
+      "type": "text/html",
+      "title": "Report a problem"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/east-hampton-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
     }
   ],
   "stac_extensions": [
     "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
     "https://stac-extensions.github.io/table/v1.2.0/schema.json",
     "https://stac-extensions.github.io/file/v2.1.0/schema.json",
-    "https://schemas.portolan-sdi.org/portolan/v0.2.0/schema.json",
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
     "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
   ],
-  "updated": "2026-10-15T11:43:49Z",
-  "geoparquet:geometry_type": "Polygon",
+  "updated": "2026-12-15T10:19:03Z",
+  "geoparquet:geometry_type": [
+    "Polygon"
+  ],
   "geoparquet:feature_count": 2,
   "table:row_count": 2,
   "table:primary_geometry": "geometry",
   "table:columns": [
+    {
+      "name": "geometry",
+      "type": "binary",
+      "description": "Feature geometry in EPSG:2263 (US survey feet)."
+    },
     {
       "name": "OBJECTID",
       "type": "int64",
@@ -74,22 +103,22 @@
     {
       "name": "NAME",
       "type": "string",
-      "description": "Designation type. The value is SGPA in both rows."
+      "description": "Designation type. The value is SGPA in every row."
     },
     {
       "name": "AGENCY",
       "type": "string",
-      "description": "Agency, as the source records it. The value is \"Long Island Regional Planning\" in both rows."
+      "description": "Agency, as the source records it. The value is \"Long Island Regional Planning\" in every row."
     },
     {
       "name": "DATE_",
       "type": "string",
-      "description": "Date, as text in M-D-YY form. The value is 3-19-93 in both rows."
+      "description": "Date, as text in M-D-YY form. The value is 3-19-93 in every row."
     },
     {
       "name": "REGION",
       "type": "string",
-      "description": "Region label from the source. The value is 1 in both rows."
+      "description": "Region label from the source. The value is 1 in every row."
     },
     {
       "name": "REASON",
@@ -100,11 +129,6 @@
       "name": "bbox",
       "type": "struct<xmin: double, ymin: double, xmax: double, ymax: double>",
       "description": "Bounding box of the geometry, for spatial filters."
-    },
-    {
-      "name": "geometry",
-      "type": "binary",
-      "description": "Feature geometry in EPSG:2263 (US survey feet)."
     }
   ],
   "pmtiles:min_zoom": 0,
@@ -123,7 +147,7 @@
     "spatial": {
       "bbox": [
         [
-          -72.40483519988771,
+          -72.404835,
           40.8975759,
           -71.972195,
           41.0487409
@@ -161,28 +185,21 @@
     "special-groundwater-protection-areas": {
       "href": "./special-groundwater-protection-areas.parquet",
       "type": "application/vnd.apache.parquet",
-      "file:size": 45028,
-      "file:checksum": "1220eda3b2dae3c72fe11711092b0070d90e29d34ef949c54bb62769f6bd1aee2515",
-      "proj:code": "EPSG:2263",
+      "title": "Special Groundwater Protection Areas (GeoParquet)",
+      "description": "Every feature of ArcGIS layer 16, in EPSG:2263. `table:columns` describes each column.",
+      "file:size": 38634,
+      "file:checksum": "1220ed600b2dc71e33edf03bb4670a4bf3dac2d44d63fa742b6b54e34ab1186f18db",
       "roles": [
         "data"
-      ]
-    },
-    "documentation": {
-      "href": "./README.md",
-      "type": "text/markdown",
-      "file:size": 3626,
-      "file:checksum": "1220ae6a7c0d181f577d7c0a04baf56c0514d7740ab788ca4e20b75509fa491c4c06",
-      "roles": [
-        "documentation"
       ]
     },
     "special-groundwater-protection-areas-tiles": {
       "href": "./special-groundwater-protection-areas.pmtiles",
       "type": "application/vnd.pmtiles",
-      "title": "special-groundwater-protection-areas (vector tiles)",
-      "file:size": 14654,
-      "file:checksum": "1220f239ca84e866c8556cb208bf10b185f0c5940d76acc3dd7fea93cf4906013547",
+      "title": "Special Groundwater Protection Areas (vector tiles)",
+      "description": "PMTiles vector tiles of the same features, in Web Mercator, for web maps.",
+      "file:size": 14662,
+      "file:checksum": "1220d6343fcfcfcca5e13099dff6a5917885ffe241331a33d43051126f23abe76e18",
       "roles": [
         "visual"
       ]
@@ -190,9 +207,10 @@
     "styles/default": {
       "href": "./styles/default.json",
       "type": "application/vnd.mapbox.style+json",
-      "title": "Special Groundwater Protection Areas",
-      "file:size": 802,
-      "file:checksum": "12201e70192126502987b9dd5a2cfddd298ee469e8e98556a55c33448e524b332447",
+      "title": "Special Groundwater Protection Areas by area",
+      "description": "Fill color shows the `LOCATION` column. See the column description for the meaning of each code.",
+      "file:size": 1056,
+      "file:checksum": "122007740fd0dd61e3e41d02478ac9875c6eb2cc5347ad9f682010e685d67c72dfe5",
       "roles": [
         "style",
         "default"
@@ -201,11 +219,24 @@
     "thumbnail": {
       "href": "./special-groundwater-protection-areas.thumb.jpg",
       "type": "image/jpeg",
-      "file:size": 44230,
-      "file:checksum": "122045dc29a94dcd6746ad2afe1ea25694a4c9ff1f2da5c82218ec052d9cb8f2dbfc",
+      "title": "Special Groundwater Protection Areas thumbnail",
+      "description": "Preview of the default style over the Esri World Light Gray Canvas basemap, rendered with chiitiler.",
+      "file:size": 42695,
+      "file:checksum": "1220ec04a27d0c2bebe2d02624b1dd206877f239477d2b1a36018dc53f2939fa27d6",
       "roles": [
         "thumbnail"
       ]
+    },
+    "documentation": {
+      "href": "./README.md",
+      "type": "text/markdown",
+      "roles": [
+        "documentation"
+      ],
+      "title": "Special Groundwater Protection Areas README",
+      "description": "Description, schema, quick start, and provenance of this collection.",
+      "file:size": 4351,
+      "file:checksum": "12209fb467ce930e361dbd82c8ac2832c2e10ef3282af203e9a996fde5b4de844609"
     }
   }
 }

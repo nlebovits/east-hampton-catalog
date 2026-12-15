@@ -1,50 +1,42 @@
 # Ecological Complexes
 
-Boundary lines of ecological complexes. Four of the 11 lines carry a name: Atlantic Double Dunes, Shelter Island Harbor Bays, Gardiners Island, and Montauk. [LWRP Section III](https://docs.dos.ny.gov/opd-lwrp/LWRP/East%20Hampton_T/Original/LWRP/Section%20III.pdf) takes the ecological complexes from a 1991 U.S. Fish and Wildlife Service study. Read [AGENTS.md](AGENTS.md) for the column meanings and tested queries.
+[Open in data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/east-hampton-catalog/coastal/ecological-complexes/collection.json) · [Source repository](https://github.com/nlebovits/east-hampton-catalog) · [Report a problem](https://github.com/nlebovits/east-hampton-catalog/issues) · [Hosting repository](https://source.coop/portolan-mirrors/east-hampton-catalog)
 
-![East Hampton](https://img.shields.io/badge/East_Hampton-blue) ![coastal management](https://img.shields.io/badge/coastal_management-blue) ![LWRP](https://img.shields.io/badge/LWRP-blue) ![habitats](https://img.shields.io/badge/habitats-blue)
+Boundary lines of ecological complexes. 4 of the 11 lines have a name. The source spells them Atlantic Double Dunes Complex, SH Isl Harbor Bays Complex, Gardiners Island Complex, and Montauk Complex. [LWRP Section III](https://docs.dos.ny.gov/opd-lwrp/LWRP/East%20Hampton_T/Original/LWRP/Section%20III.pdf) takes the ecological complexes from a 1991 U.S. Fish and Wildlife Service study. Read [AGENTS.md](AGENTS.md) for the column meanings and tested queries.
+
+![East Hampton](https://img.shields.io/badge/East_Hampton-blue) ![Coastal Management](https://img.shields.io/badge/Coastal_Management-blue)
 
 ## Spatial Coverage
 
-- **Bounding Box**: [-72.2797449, 40.92179050162212, -71.8403989, 41.131001151318294]
-
-## Temporal Coverage
-
-- **Start**: open
-- **End**: ongoing
+- **Bounding Box**: `[-72.2797449, 40.9217909, -71.8403989, 41.1310009]`
 
 ## Schema
 
 | Column | Type | Description |
 |--------|------|-------------|
-| OBJECTID | int64 | ArcGIS object ID in the source layer. |
-| HABITATNAM | string | Complex name. A single space for 7 unnamed lines. |
-| bbox | struct<xmin: double, ymin: double, xmax: double, ymax: double> | Bounding box of the geometry, for spatial filters. |
 | geometry | binary | Feature geometry in EPSG:2263 (US survey feet). |
+| OBJECTID | int64 | ArcGIS object ID in the source layer. |
+| HABITATNAM | string | Complex name, with a trailing space. A single space for 7 unnamed lines. |
+| bbox | struct<xmin: double, ymin: double, xmax: double, ymax: double> | Bounding box of the geometry, for spatial filters. |
 
 ## Files
 
-| File | Size | Checksum |
-|------|------|----------|
-| ./ecological-complexes.parquet | 7.5 KB | 1220dda06168... |
-| ./README.md | 3.1 KB | 12204b419d57... |
-| ./ecological-complexes.pmtiles | 8.5 KB | 12201d0e853f... |
-| ./styles/default.json | 526 B | 12204019aa7c... |
-| ./ecological-complexes.thumb.jpg | 34.9 KB | 1220399604a9... |
+| File | Size |
+|---|---|
+| [ecological-complexes.parquet](https://data.source.coop/portolan-mirrors/east-hampton-catalog/coastal/ecological-complexes/ecological-complexes.parquet) | 7.5 KB |
+| [ecological-complexes.pmtiles](https://data.source.coop/portolan-mirrors/east-hampton-catalog/coastal/ecological-complexes/ecological-complexes.pmtiles) | 8.5 KB |
+| [styles/default.json](https://data.source.coop/portolan-mirrors/east-hampton-catalog/coastal/ecological-complexes/styles/default.json) | 526 B |
+| [ecological-complexes.thumb.jpg](https://data.source.coop/portolan-mirrors/east-hampton-catalog/coastal/ecological-complexes/ecological-complexes.thumb.jpg) | 38.9 KB |
 
 ## Quick Start
 
 ```python
-import geopandas as gpd
+import duckdb
 
-gdf = gpd.read_parquet("./ecological-complexes.parquet")
-print(gdf.head())
+con = duckdb.connect()
+con.sql("INSTALL spatial; LOAD spatial;")
+print(con.sql("SELECT * FROM read_parquet('https://data.source.coop/portolan-mirrors/east-hampton-catalog/coastal/ecological-complexes/ecological-complexes.parquet') LIMIT 5"))
 ```
-
-## STAC Metadata
-
-- **root**: `../../catalog.json`
-- **parent**: `../catalog.json`
 
 ## Source
 
@@ -52,7 +44,7 @@ print(gdf.head())
 
 ## Processing Notes
 
-Extracted from [ArcGIS layer 19](https://eh-gis.ehamptonny.gov/arcgis/rest/services/MapServiceForOpenGov/MapServer/19) of the Town's MapServiceForOpenGov service on 2026-10-15 with `portolan extract arcgis`. Kept in the source CRS, EPSG:2263. Removed columns that hold no data or that ArcGIS computes from the geometry: Shape. Rows sorted on a Hilbert curve with gpio. Built by `tools/build_catalog.py` in [nlebovits/east-hampton-catalog](https://github.com/nlebovits/east-hampton-catalog).
+Extracted from [ArcGIS layer 19](https://eh-gis.ehamptonny.gov/arcgis/rest/services/MapServiceForOpenGov/MapServer/19) of the Town's MapServiceForOpenGov service on 2026-12-15 with `portolan extract arcgis`. Kept in the source CRS, EPSG:2263. Removed columns that hold no data or that ArcGIS computes from the geometry: Shape. Rows sorted on a Hilbert curve with gpio. Built by `tools/build_catalog.py` in [nlebovits/east-hampton-catalog](https://github.com/nlebovits/east-hampton-catalog).
 
 ## Attribution
 
@@ -68,7 +60,7 @@ Nissim Lebovits <nissim@radiant.earth>
 
 ## Known Issues
 
-The Town publishes no license for the service. See [LICENSE.md](LICENSE.md). The service description states that it "contains draft data that may be incomplete". Text columns hold a single space where the source has no value.
+The catalog-wide caveats apply. Read the [terms](../../LICENSE.md) and the [catalog quirks](../../AGENTS.md#quirks-that-produce-silently-wrong-answers).
 
 ---
 

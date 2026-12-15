@@ -1,52 +1,44 @@
 # NYSDEC Freshwater Wetlands
 
+[Open in data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/east-hampton-catalog/wetlands/dec-freshwater-wetlands/collection.json) · [Source repository](https://github.com/nlebovits/east-hampton-catalog) · [Report a problem](https://github.com/nlebovits/east-hampton-catalog/issues) · [Hosting repository](https://source.coop/portolan-mirrors/east-hampton-catalog)
+
 Freshwater wetlands that NYSDEC mapped, as the Town serves them. NYSDEC [classifies](https://dec.ny.gov/nature/waterbodies/wetlands/freshwater-wetlands-program/conserve) wetlands "from Class 1, which provide the most benefits, to Class IV, which provide the fewest benefits". Since January 1, 2025, a revised [6 NYCRR Part 664](https://dec.ny.gov/sites/default/files/2025-03/part664expressterms.pdf) sets jurisdiction. Read [AGENTS.md](AGENTS.md) for the column meanings and tested queries.
 
-![East Hampton](https://img.shields.io/badge/East_Hampton-blue) ![wetlands](https://img.shields.io/badge/wetlands-blue) ![NYSDEC](https://img.shields.io/badge/NYSDEC-blue) ![NWI](https://img.shields.io/badge/NWI-blue)
+![East Hampton](https://img.shields.io/badge/East_Hampton-blue) ![Wetlands and Watercourses](https://img.shields.io/badge/Wetlands_and_Watercourses-blue)
 
 ## Spatial Coverage
 
-- **Bounding Box**: [-72.27770546245603, 40.926196621578576, -71.856627, 41.109612]
-
-## Temporal Coverage
-
-- **Start**: open
-- **End**: ongoing
+- **Bounding Box**: `[-72.277705, 40.9261969, -71.856627, 41.109612]`
 
 ## Schema
 
 | Column | Type | Description |
 |--------|------|-------------|
+| geometry | binary | Feature geometry in EPSG:2263 (US survey feet). |
 | OBJECTID | int64 | ArcGIS object ID in the source layer. |
 | WETID | string | NYSDEC wetland identifier. |
 | Acres | double | Area in acres, as the Town computed it. |
-| CLASS | string | NYSDEC wetland class, 1 to 4. One row holds 0. |
+| CLASS | string | NYSDEC wetland class, stored as text. NYSDEC defines classes 1 to 4. This layer holds 1, 2, and 3, and 1 of 592 rows hold 0. |
 | bbox | struct<xmin: double, ymin: double, xmax: double, ymax: double> | Bounding box of the geometry, for spatial filters. |
-| geometry | binary | Feature geometry in EPSG:2263 (US survey feet). |
 
 ## Files
 
-| File | Size | Checksum |
-|------|------|----------|
-| ./dec-freshwater-wetlands.parquet | 237.0 KB | 1220acc01831... |
-| ./README.md | 3.2 KB | 12209499d066... |
-| ./dec-freshwater-wetlands.pmtiles | 131.0 KB | 12203310fe12... |
-| ./styles/default.json | 1.0 KB | 1220dc2d526d... |
-| ./dec-freshwater-wetlands.thumb.jpg | 44.6 KB | 1220a6152108... |
+| File | Size |
+|---|---|
+| [dec-freshwater-wetlands.parquet](https://data.source.coop/portolan-mirrors/east-hampton-catalog/wetlands/dec-freshwater-wetlands/dec-freshwater-wetlands.parquet) | 232.5 KB |
+| [dec-freshwater-wetlands.pmtiles](https://data.source.coop/portolan-mirrors/east-hampton-catalog/wetlands/dec-freshwater-wetlands/dec-freshwater-wetlands.pmtiles) | 131.0 KB |
+| [styles/default.json](https://data.source.coop/portolan-mirrors/east-hampton-catalog/wetlands/dec-freshwater-wetlands/styles/default.json) | 1.0 KB |
+| [dec-freshwater-wetlands.thumb.jpg](https://data.source.coop/portolan-mirrors/east-hampton-catalog/wetlands/dec-freshwater-wetlands/dec-freshwater-wetlands.thumb.jpg) | 48.5 KB |
 
 ## Quick Start
 
 ```python
-import geopandas as gpd
+import duckdb
 
-gdf = gpd.read_parquet("./dec-freshwater-wetlands.parquet")
-print(gdf.head())
+con = duckdb.connect()
+con.sql("INSTALL spatial; LOAD spatial;")
+print(con.sql("SELECT * FROM read_parquet('https://data.source.coop/portolan-mirrors/east-hampton-catalog/wetlands/dec-freshwater-wetlands/dec-freshwater-wetlands.parquet') LIMIT 5"))
 ```
-
-## STAC Metadata
-
-- **root**: `../../catalog.json`
-- **parent**: `../catalog.json`
 
 ## Source
 
@@ -54,7 +46,7 @@ print(gdf.head())
 
 ## Processing Notes
 
-Extracted from [ArcGIS layer 28](https://eh-gis.ehamptonny.gov/arcgis/rest/services/MapServiceForOpenGov/MapServer/28) of the Town's MapServiceForOpenGov service on 2026-10-15 with `portolan extract arcgis`. Kept in the source CRS, EPSG:2263. Removed columns that hold no data or that ArcGIS computes from the geometry: Shape, AREA. Rows sorted on a Hilbert curve with gpio. Built by `tools/build_catalog.py` in [nlebovits/east-hampton-catalog](https://github.com/nlebovits/east-hampton-catalog).
+Extracted from [ArcGIS layer 28](https://eh-gis.ehamptonny.gov/arcgis/rest/services/MapServiceForOpenGov/MapServer/28) of the Town's MapServiceForOpenGov service on 2026-12-15 with `portolan extract arcgis`. Kept in the source CRS, EPSG:2263. Removed columns that hold no data or that ArcGIS computes from the geometry: Shape, AREA. Rows sorted on a Hilbert curve with gpio. Built by `tools/build_catalog.py` in [nlebovits/east-hampton-catalog](https://github.com/nlebovits/east-hampton-catalog).
 
 ## Attribution
 
@@ -70,7 +62,7 @@ Nissim Lebovits <nissim@radiant.earth>
 
 ## Known Issues
 
-The Town publishes no license for the service. See [LICENSE.md](LICENSE.md). The service description states that it "contains draft data that may be incomplete". Text columns hold a single space where the source has no value.
+The catalog-wide caveats apply. Read the [terms](../../LICENSE.md) and the [catalog quirks](../../AGENTS.md#quirks-that-produce-silently-wrong-answers).
 
 ---
 

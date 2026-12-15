@@ -7,8 +7,12 @@
     {
       "rel": "root",
       "href": "../../catalog.json",
-      "type": "application/json",
-      "title": "Town of East Hampton, NY GIS Layers"
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
     },
     {
       "rel": "license",
@@ -20,12 +24,6 @@
       "href": "https://eh-gis.ehamptonny.gov/arcgis/rest/services/MapServiceForOpenGov/MapServer/29",
       "type": "text/html",
       "title": "Original source"
-    },
-    {
-      "rel": "parent",
-      "href": "../catalog.json",
-      "type": "application/json",
-      "title": "Wetlands and Watercourses"
     },
     {
       "rel": "agents",
@@ -46,21 +44,52 @@
       "pmtiles:layers": [
         "nwi-wetlands"
       ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/east-hampton-catalog/wetlands/nwi-wetlands/collection.json",
+      "type": "text/html",
+      "title": "Open in the Portolan browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/nlebovits/east-hampton-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/nlebovits/east-hampton-catalog/issues",
+      "type": "text/html",
+      "title": "Report a problem"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/east-hampton-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
     }
   ],
   "stac_extensions": [
     "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
     "https://stac-extensions.github.io/table/v1.2.0/schema.json",
     "https://stac-extensions.github.io/file/v2.1.0/schema.json",
-    "https://schemas.portolan-sdi.org/portolan/v0.2.0/schema.json",
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
     "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
   ],
-  "updated": "2026-10-15T11:43:49Z",
-  "geoparquet:geometry_type": "Polygon",
+  "updated": "2026-12-15T10:19:03Z",
+  "geoparquet:geometry_type": [
+    "Polygon"
+  ],
   "geoparquet:feature_count": 2625,
   "table:row_count": 2625,
   "table:primary_geometry": "geometry",
   "table:columns": [
+    {
+      "name": "geometry",
+      "type": "binary",
+      "description": "Feature geometry in EPSG:2263 (US survey feet)."
+    },
     {
       "name": "OBJECTID",
       "type": "int64",
@@ -80,11 +109,6 @@
       "name": "bbox",
       "type": "struct<xmin: double, ymin: double, xmax: double, ymax: double>",
       "description": "Bounding box of the geometry, for spatial filters."
-    },
-    {
-      "name": "geometry",
-      "type": "binary",
-      "description": "Feature geometry in EPSG:2263 (US survey feet)."
     }
   ],
   "pmtiles:min_zoom": 0,
@@ -103,10 +127,10 @@
     "spatial": {
       "bbox": [
         [
-          -72.37453022745757,
+          -72.3745299,
           40.8750999,
           -71.749504,
-          41.12511430292322
+          41.1251139
         ]
       ]
     },
@@ -147,28 +171,21 @@
     "nwi-wetlands": {
       "href": "./nwi-wetlands.parquet",
       "type": "application/vnd.apache.parquet",
-      "file:size": 2029431,
-      "file:checksum": "1220d2ee7c942c00f51da1dcbd7a85f6e87ebf0b84cce2b870f1075f63c854362b27",
-      "proj:code": "EPSG:2263",
+      "title": "National Wetlands Inventory (GeoParquet)",
+      "description": "Every feature of ArcGIS layer 29, in EPSG:2263. `table:columns` describes each column.",
+      "file:size": 1841287,
+      "file:checksum": "1220f6ba0ab4187f74d7181239462d42fef46e04fdef63b023d09df9eae2aeeefb51",
       "roles": [
         "data"
-      ]
-    },
-    "documentation": {
-      "href": "./README.md",
-      "type": "text/markdown",
-      "file:size": 3048,
-      "file:checksum": "1220065836ed513ce7a47d18020548a5f3a19af833a562a177872570cad1d9080373",
-      "roles": [
-        "documentation"
       ]
     },
     "nwi-wetlands-tiles": {
       "href": "./nwi-wetlands.pmtiles",
       "type": "application/vnd.pmtiles",
-      "title": "nwi-wetlands (vector tiles)",
-      "file:size": 1026400,
-      "file:checksum": "122077c035c369b60e20061c35a49a92fa3aefd8e922356c196c73bde095225a48f8",
+      "title": "National Wetlands Inventory (vector tiles)",
+      "description": "PMTiles vector tiles of the same features, in Web Mercator, for web maps.",
+      "file:size": 1026409,
+      "file:checksum": "1220fdbeb5821bb29af4afa5122d5843e4332e7a0e723975537adac15adae67843b1",
       "roles": [
         "visual"
       ]
@@ -177,8 +194,9 @@
       "href": "./styles/default.json",
       "type": "application/vnd.mapbox.style+json",
       "title": "National Wetlands Inventory by Cowardin system",
-      "file:size": 1199,
-      "file:checksum": "1220e71eccf3f821a7ede63d6ddc61e91e6d7761eda7e49a16788f5d13a00cbb26db",
+      "description": "Fill color shows the first letter of `ATTRIBUTE`: P Palustrine, E Estuarine, M Marine, L Lacustrine, R Riverine, U undefined. Marine and U polygons are drawn faint.",
+      "file:size": 1767,
+      "file:checksum": "1220707b87a637637f426951ec5c3dc9a8a7d70007d38492cb3f2874686e63596255",
       "roles": [
         "style",
         "default"
@@ -187,11 +205,24 @@
     "thumbnail": {
       "href": "./nwi-wetlands.thumb.jpg",
       "type": "image/jpeg",
-      "file:size": 54567,
-      "file:checksum": "122068281745eb25fed26cc44390257cebd1c5e725cc53979667f2ce1c5f9114360a",
+      "title": "National Wetlands Inventory thumbnail",
+      "description": "Preview of the default style over the Esri World Light Gray Canvas basemap, rendered with chiitiler.",
+      "file:size": 53868,
+      "file:checksum": "12204422cdaad5ebbc89cb3da33a8387fd0c4663f4db8d8f3ffdc1c86873a89c7e1c",
       "roles": [
         "thumbnail"
       ]
+    },
+    "documentation": {
+      "href": "./README.md",
+      "type": "text/markdown",
+      "roles": [
+        "documentation"
+      ],
+      "title": "National Wetlands Inventory README",
+      "description": "Description, schema, quick start, and provenance of this collection.",
+      "file:size": 3845,
+      "file:checksum": "1220bbeed20c83070827065749f05488d0d09f5bec32d410f6085bda0654daa76bc4"
     }
   }
 }

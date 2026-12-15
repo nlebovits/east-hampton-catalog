@@ -2,13 +2,17 @@
   "type": "Collection",
   "id": "base-layers/municipal-boundary-lines",
   "stac_version": "1.1.0",
-  "description": "Three boundary lines at the west end of the Town, each with a short description. Read [AGENTS.md](AGENTS.md) for the column meanings and tested queries.",
+  "description": "Town boundary lines at the west end of the Town. `Descrip` names the towns on each side, with EH for East Hampton and SH for Southampton. Read [AGENTS.md](AGENTS.md) for the column meanings and tested queries.",
   "links": [
     {
       "rel": "root",
       "href": "../../catalog.json",
-      "type": "application/json",
-      "title": "Town of East Hampton, NY GIS Layers"
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
     },
     {
       "rel": "license",
@@ -20,12 +24,6 @@
       "href": "https://eh-gis.ehamptonny.gov/arcgis/rest/services/MapServiceForOpenGov/MapServer/2",
       "type": "text/html",
       "title": "Original source"
-    },
-    {
-      "rel": "parent",
-      "href": "../catalog.json",
-      "type": "application/json",
-      "title": "Boundaries and Districts"
     },
     {
       "rel": "agents",
@@ -46,21 +44,52 @@
       "pmtiles:layers": [
         "municipal-boundary-lines"
       ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/east-hampton-catalog/base-layers/municipal-boundary-lines/collection.json",
+      "type": "text/html",
+      "title": "Open in the Portolan browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/nlebovits/east-hampton-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/nlebovits/east-hampton-catalog/issues",
+      "type": "text/html",
+      "title": "Report a problem"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/east-hampton-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
     }
   ],
   "stac_extensions": [
     "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
     "https://stac-extensions.github.io/table/v1.2.0/schema.json",
     "https://stac-extensions.github.io/file/v2.1.0/schema.json",
-    "https://schemas.portolan-sdi.org/portolan/v0.2.0/schema.json",
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
     "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
   ],
-  "updated": "2026-10-15T11:43:49Z",
-  "geoparquet:geometry_type": "LineString",
+  "updated": "2026-12-15T10:19:03Z",
+  "geoparquet:geometry_type": [
+    "LineString"
+  ],
   "geoparquet:feature_count": 3,
   "table:row_count": 3,
   "table:primary_geometry": "geometry",
   "table:columns": [
+    {
+      "name": "geometry",
+      "type": "binary",
+      "description": "Feature geometry in EPSG:2263 (US survey feet)."
+    },
     {
       "name": "OBJECTID",
       "type": "int64",
@@ -75,11 +104,6 @@
       "name": "bbox",
       "type": "struct<xmin: double, ymin: double, xmax: double, ymax: double>",
       "description": "Bounding box of the geometry, for spatial filters."
-    },
-    {
-      "name": "geometry",
-      "type": "binary",
-      "description": "Feature geometry in EPSG:2263 (US survey feet)."
     }
   ],
   "pmtiles:min_zoom": 0,
@@ -98,10 +122,10 @@
     "spatial": {
       "bbox": [
         [
-          -72.35481404937894,
-          40.92371560600853,
+          -72.3548139,
+          40.9237159,
           -72.245049,
-          41.07389043700055
+          41.0738899
         ]
       ]
     },
@@ -136,38 +160,32 @@
     "municipal-boundary-lines": {
       "href": "./municipal-boundary-lines.parquet",
       "type": "application/vnd.apache.parquet",
-      "file:size": 6296,
-      "file:checksum": "1220180f8206be851d9efda66f82ef2b268e3a6ab8dd78fae560e90698b28a9a06bf",
-      "proj:code": "EPSG:2263",
+      "title": "Municipal Boundary Lines (GeoParquet)",
+      "description": "Every feature of ArcGIS layer 2, in EPSG:2263. `table:columns` describes each column.",
+      "file:size": 6347,
+      "file:checksum": "122050bca1c936afefa0056b9f5a4bee198ac7fe8a6cb2becb97936d5dd70615dfc9",
       "roles": [
         "data"
-      ]
-    },
-    "documentation": {
-      "href": "./README.md",
-      "type": "text/markdown",
-      "file:size": 2824,
-      "file:checksum": "12203f595f8a34f7f53650a31edf2e7692f0a03866ccdee3466749dda9a23f38e62b",
-      "roles": [
-        "documentation"
       ]
     },
     "municipal-boundary-lines-tiles": {
       "href": "./municipal-boundary-lines.pmtiles",
       "type": "application/vnd.pmtiles",
-      "title": "municipal-boundary-lines (vector tiles)",
-      "file:size": 4369,
-      "file:checksum": "122095f418bf8288a85fb02322bf8cfedc22fd45ccccb0523e7e60bf1db84b7b01c5",
+      "title": "Municipal Boundary Lines (vector tiles)",
+      "description": "PMTiles vector tiles of the same features, in Web Mercator, for web maps.",
+      "file:size": 4378,
+      "file:checksum": "122055e52d583fca1510edb4c920d1d4550ac2e48ef179b12f454bbaa1cb4ecc1b28",
       "roles": [
-        "data"
+        "visual"
       ]
     },
     "styles/default": {
       "href": "./styles/default.json",
       "type": "application/vnd.mapbox.style+json",
-      "title": "Municipal Boundary Lines",
-      "file:size": 608,
-      "file:checksum": "1220959758544d74595491768751b3262ea5c5b8e59cd4189b176ab8461e38399598",
+      "title": "Municipal Boundary Lines by boundary",
+      "description": "Line color shows the `Descrip` column.",
+      "file:size": 893,
+      "file:checksum": "1220adfa43bf80d09a73b6d168dbf75b511a5890e17f636bc4c95977725c0799fdd2",
       "roles": [
         "style",
         "default"
@@ -176,11 +194,24 @@
     "thumbnail": {
       "href": "./municipal-boundary-lines.thumb.jpg",
       "type": "image/jpeg",
-      "file:size": 49004,
-      "file:checksum": "12205a6e387ac607c2e5cdde051104e30a873bece19a85a317ae718d1087c51fe269",
+      "title": "Municipal Boundary Lines thumbnail",
+      "description": "Preview of the default style over the Esri World Light Gray Canvas basemap, rendered with chiitiler.",
+      "file:size": 48702,
+      "file:checksum": "12205364ea50e82dc631d1e4c51debeeb6858528a16ca418f7db109d264252921b5a",
       "roles": [
         "thumbnail"
       ]
+    },
+    "documentation": {
+      "href": "./README.md",
+      "type": "text/markdown",
+      "roles": [
+        "documentation"
+      ],
+      "title": "Municipal Boundary Lines README",
+      "description": "Description, schema, quick start, and provenance of this collection.",
+      "file:size": 3576,
+      "file:checksum": "122040e59b914bf1e546fb239c3e874a1c71ceb7fdffb5d93e32a2a2db55812762b4"
     }
   }
 }

@@ -3,7 +3,7 @@
   "id": "fema-dfirm-2009",
   "stac_version": "1.1.0",
   "title": "FEMA Flood Insurance Rate Map, 2009",
-  "description": "The Suffolk County Digital Flood Insurance Rate Map effective September 25, 2009, as the Town serves it. The layers cover all of Suffolk County, not only the Town.",
+  "description": "The Suffolk County Digital Flood Insurance Rate Map effective September 25, 2009, as the Town serves it. Each layer extends across Suffolk County, beyond the Town.",
   "links": [
     {
       "rel": "root",
@@ -14,12 +14,6 @@
       "rel": "parent",
       "href": "../catalog.json",
       "type": "application/json"
-    },
-    {
-      "rel": "agents",
-      "href": "./AGENTS.md",
-      "type": "text/markdown",
-      "title": "Agent/LLM usage guide"
     },
     {
       "rel": "child",
@@ -46,13 +40,44 @@
       "title": "FIRM Shoreline, 2009"
     },
     {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Agent/LLM usage guide"
+    },
+    {
       "rel": "describedby",
       "href": "./README.md",
       "type": "text/markdown",
       "title": "Human-readable documentation"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/east-hampton-catalog/fema-dfirm-2009/catalog.json",
+      "type": "text/html",
+      "title": "Open in the Portolan browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/nlebovits/east-hampton-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/nlebovits/east-hampton-catalog/issues",
+      "type": "text/html",
+      "title": "Report a problem"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/east-hampton-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
     }
   ],
   "stac_extensions": [
-    "https://schemas.portolan-sdi.org/portolan/v0.2.0/schema.json"
-  ]
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json"
+  ],
+  "updated": "2026-12-15T10:19:03Z"
 }

@@ -1,8 +1,8 @@
 {
   "version": 8,
-  "name": "Coastal Erosion Hazard Area Line",
+  "name": "Coastal Erosion Hazard Area Line by village",
   "metadata": {
-    "description": "Coastal Erosion Hazard Area Line in one color."
+    "description": "Line color shows the `VILLAGE` column."
   },
   "sources": {
     "data": {
@@ -20,8 +20,19 @@
         "line-join": "round"
       },
       "paint": {
-        "line-color": "#e31a1c",
-        "line-width": 2.0
+        "line-color": [
+          "match",
+          [
+            "get",
+            "VILLAGE"
+          ],
+          "East Hampton",
+          "#7a0177",
+          " ",
+          "#e31a1c",
+          "#bdbdbd"
+        ],
+        "line-width": 1.6
       }
     }
   ]

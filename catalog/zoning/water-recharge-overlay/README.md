@@ -1,51 +1,43 @@
 # Water Recharge Overlay District
 
+[Open in data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/east-hampton-catalog/zoning/water-recharge-overlay/collection.json) · [Source repository](https://github.com/nlebovits/east-hampton-catalog) · [Report a problem](https://github.com/nlebovits/east-hampton-catalog/issues) · [Hosting repository](https://source.coop/portolan-mirrors/east-hampton-catalog)
+
 The Water Recharge Overlay District (WROD), which limits clearing to protect groundwater recharge. The Town Code sets out the district in [§ 255-3-60](https://ecode360.com/10414408) and the sections after it. The Town also designated the district as a [Critical Environmental Area](https://extapps.dec.ny.gov/docs/permits_ej_operations_pdf/waterrechargeoverlay.pdf) effective February 12, 1988. Read [AGENTS.md](AGENTS.md) for the column meanings and tested queries.
 
-![East Hampton](https://img.shields.io/badge/East_Hampton-blue) ![zoning](https://img.shields.io/badge/zoning-blue) ![overlay districts](https://img.shields.io/badge/overlay_districts-blue) ![groundwater](https://img.shields.io/badge/groundwater-blue)
+![East Hampton](https://img.shields.io/badge/East_Hampton-blue) ![Zoning and Overlay Districts](https://img.shields.io/badge/Zoning_and_Overlay_Districts-blue)
 
 ## Spatial Coverage
 
-- **Bounding Box**: [-72.28510747108754, 40.950472, -71.9332419, 41.06736226807976]
-
-## Temporal Coverage
-
-- **Start**: open
-- **End**: ongoing
+- **Bounding Box**: `[-72.2851069, 40.950472, -71.9332419, 41.067362]`
 
 ## Schema
 
 | Column | Type | Description |
 |--------|------|-------------|
+| geometry | binary | Feature geometry in EPSG:2263 (US survey feet). |
 | OBJECTID | int64 | ArcGIS object ID in the source layer. |
 | Area_Sq_Ft | double | Area in square feet, as the Town computed it. |
 | Acres | double | Area in acres, as the Town computed it. |
 | bbox | struct<xmin: double, ymin: double, xmax: double, ymax: double> | Bounding box of the geometry, for spatial filters. |
-| geometry | binary | Feature geometry in EPSG:2263 (US survey feet). |
 
 ## Files
 
-| File | Size | Checksum |
-|------|------|----------|
-| ./water-recharge-overlay.parquet | 23.1 KB | 12208a85f5ae... |
-| ./README.md | 3.2 KB | 12201b465a38... |
-| ./water-recharge-overlay.pmtiles | 10.0 KB | 1220d8425ce1... |
-| ./styles/default.json | 736 B | 1220f4e332c0... |
-| ./water-recharge-overlay.thumb.jpg | 33.8 KB | 1220ab6b3dfa... |
+| File | Size |
+|---|---|
+| [water-recharge-overlay.parquet](https://data.source.coop/portolan-mirrors/east-hampton-catalog/zoning/water-recharge-overlay/water-recharge-overlay.parquet) | 19.1 KB |
+| [water-recharge-overlay.pmtiles](https://data.source.coop/portolan-mirrors/east-hampton-catalog/zoning/water-recharge-overlay/water-recharge-overlay.pmtiles) | 10.0 KB |
+| [styles/default.json](https://data.source.coop/portolan-mirrors/east-hampton-catalog/zoning/water-recharge-overlay/styles/default.json) | 736 B |
+| [water-recharge-overlay.thumb.jpg](https://data.source.coop/portolan-mirrors/east-hampton-catalog/zoning/water-recharge-overlay/water-recharge-overlay.thumb.jpg) | 37.7 KB |
 
 ## Quick Start
 
 ```python
-import geopandas as gpd
+import duckdb
 
-gdf = gpd.read_parquet("./water-recharge-overlay.parquet")
-print(gdf.head())
+con = duckdb.connect()
+con.sql("INSTALL spatial; LOAD spatial;")
+print(con.sql("SELECT * FROM read_parquet('https://data.source.coop/portolan-mirrors/east-hampton-catalog/zoning/water-recharge-overlay/water-recharge-overlay.parquet') LIMIT 5"))
 ```
-
-## STAC Metadata
-
-- **root**: `../../catalog.json`
-- **parent**: `../catalog.json`
 
 ## Source
 
@@ -53,7 +45,7 @@ print(gdf.head())
 
 ## Processing Notes
 
-Extracted from [ArcGIS layer 15](https://eh-gis.ehamptonny.gov/arcgis/rest/services/MapServiceForOpenGov/MapServer/15) of the Town's MapServiceForOpenGov service on 2026-10-15 with `portolan extract arcgis`. Kept in the source CRS, EPSG:2263. Removed columns that hold no data or that ArcGIS computes from the geometry: Shape. Rows sorted on a Hilbert curve with gpio. Built by `tools/build_catalog.py` in [nlebovits/east-hampton-catalog](https://github.com/nlebovits/east-hampton-catalog).
+Extracted from [ArcGIS layer 15](https://eh-gis.ehamptonny.gov/arcgis/rest/services/MapServiceForOpenGov/MapServer/15) of the Town's MapServiceForOpenGov service on 2026-12-15 with `portolan extract arcgis`. Kept in the source CRS, EPSG:2263. Removed columns that hold no data or that ArcGIS computes from the geometry: Shape. Rows sorted on a Hilbert curve with gpio. Built by `tools/build_catalog.py` in [nlebovits/east-hampton-catalog](https://github.com/nlebovits/east-hampton-catalog).
 
 ## Attribution
 
@@ -69,7 +61,7 @@ Nissim Lebovits <nissim@radiant.earth>
 
 ## Known Issues
 
-The Town publishes no license for the service. See [LICENSE.md](LICENSE.md). The service description states that it "contains draft data that may be incomplete". Text columns hold a single space where the source has no value.
+The catalog-wide caveats apply. Read the [terms](../../LICENSE.md) and the [catalog quirks](../../AGENTS.md#quirks-that-produce-silently-wrong-answers).
 
 ---
 

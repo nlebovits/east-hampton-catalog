@@ -2,13 +2,17 @@
   "type": "Collection",
   "id": "zoning/agricultural-overlay",
   "stac_version": "1.1.0",
-  "description": "The Agricultural Overlay District, 20 polygons. Under [§ 255-3-30](https://ecode360.com/10414408) of the Town Code, its purpose is \"to reasonably control and, to the extent possible, prevent the unnecessary loss of those currently open lands within the Town containing large and contiguous areas of prime agricultural soils\". Read [AGENTS.md](AGENTS.md) for the column meanings and tested queries.",
+  "description": "The Agricultural Overlay District, 20 polygons. Under [\u00a7 255-3-30](https://ecode360.com/10414408) of the Town Code, its purpose is \"to reasonably control and, to the extent possible, prevent the unnecessary loss of those currently open lands within the Town containing large and contiguous areas of prime agricultural soils\". Read [AGENTS.md](AGENTS.md) for the column meanings and tested queries.",
   "links": [
     {
       "rel": "root",
       "href": "../../catalog.json",
-      "type": "application/json",
-      "title": "Town of East Hampton, NY GIS Layers"
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
     },
     {
       "rel": "license",
@@ -20,12 +24,6 @@
       "href": "https://eh-gis.ehamptonny.gov/arcgis/rest/services/MapServiceForOpenGov/MapServer/67",
       "type": "text/html",
       "title": "Original source"
-    },
-    {
-      "rel": "parent",
-      "href": "../catalog.json",
-      "type": "application/json",
-      "title": "Zoning and Overlay Districts"
     },
     {
       "rel": "agents",
@@ -46,21 +44,53 @@
       "pmtiles:layers": [
         "agricultural-overlay"
       ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/east-hampton-catalog/zoning/agricultural-overlay/collection.json",
+      "type": "text/html",
+      "title": "Open in the Portolan browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/nlebovits/east-hampton-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/nlebovits/east-hampton-catalog/issues",
+      "type": "text/html",
+      "title": "Report a problem"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/east-hampton-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
     }
   ],
   "stac_extensions": [
     "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
     "https://stac-extensions.github.io/table/v1.2.0/schema.json",
     "https://stac-extensions.github.io/file/v2.1.0/schema.json",
-    "https://schemas.portolan-sdi.org/portolan/v0.2.0/schema.json",
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
     "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
   ],
-  "updated": "2026-10-15T11:43:49Z",
-  "geoparquet:geometry_type": "MultiPolygon",
+  "updated": "2026-12-15T10:19:03Z",
+  "geoparquet:geometry_type": [
+    "MultiPolygon",
+    "Polygon"
+  ],
   "geoparquet:feature_count": 20,
   "table:row_count": 20,
   "table:primary_geometry": "geometry",
   "table:columns": [
+    {
+      "name": "geometry",
+      "type": "binary",
+      "description": "Feature geometry in EPSG:2263 (US survey feet)."
+    },
     {
       "name": "OBJECTID",
       "type": "int64",
@@ -69,22 +99,17 @@
     {
       "name": "Area_Sq_Ft",
       "type": "double",
-      "description": "Area in square feet, as the Town computed it. Null in 1 row."
+      "description": "Area in square feet, as the Town computed it. Null in 1 of 20 rows."
     },
     {
       "name": "Acres",
       "type": "double",
-      "description": "Area in acres, as the Town computed it. Null in 1 row."
+      "description": "Area in acres, as the Town computed it. Null in 1 of 20 rows."
     },
     {
       "name": "bbox",
       "type": "struct<xmin: double, ymin: double, xmax: double, ymax: double>",
       "description": "Bounding box of the geometry, for spatial filters."
-    },
-    {
-      "name": "geometry",
-      "type": "binary",
-      "description": "Feature geometry in EPSG:2263 (US survey feet)."
     }
   ],
   "pmtiles:min_zoom": 0,
@@ -104,7 +129,7 @@
       "bbox": [
         [
           -72.262388,
-          40.924573937817094,
+          40.924574,
           -71.893669,
           41.055669
         ]
@@ -141,36 +166,30 @@
     "agricultural-overlay": {
       "href": "./agricultural-overlay.parquet",
       "type": "application/vnd.apache.parquet",
-      "file:size": 27195,
-      "file:checksum": "1220bff7966ac5bcf07dbcf1ce9227be491c113217c25c972f5f53f227adf1cc3c09",
-      "proj:code": "EPSG:2263",
+      "title": "Agricultural Overlay District (GeoParquet)",
+      "description": "Every feature of ArcGIS layer 67, in EPSG:2263. `table:columns` describes each column.",
+      "file:size": 23197,
+      "file:checksum": "12209a1ca02515de5880b0a43ad8356ea05c180d45b48c7ffb930be2855fb0efa5c9",
       "roles": [
         "data"
-      ]
-    },
-    "documentation": {
-      "href": "./README.md",
-      "type": "text/markdown",
-      "file:size": 3242,
-      "file:checksum": "1220b8dcb1076fb14e36a23ea07342ea106de20db7bc24b194c9c1ef779e5a243bfc",
-      "roles": [
-        "documentation"
       ]
     },
     "agricultural-overlay-tiles": {
       "href": "./agricultural-overlay.pmtiles",
       "type": "application/vnd.pmtiles",
-      "title": "agricultural-overlay (vector tiles)",
-      "file:size": 17244,
-      "file:checksum": "122019e7884030a91c21cfeafc40a52f57d76010fa3fa70c119f606c70d486d73090",
+      "title": "Agricultural Overlay District (vector tiles)",
+      "description": "PMTiles vector tiles of the same features, in Web Mercator, for web maps.",
+      "file:size": 17251,
+      "file:checksum": "12203a2b3a0f8d3f3574a8a8f9cff50066a5920d0a30a39cfb8a200b95e22cbf380f",
       "roles": [
-        "data"
+        "visual"
       ]
     },
     "styles/default": {
       "href": "./styles/default.json",
       "type": "application/vnd.mapbox.style+json",
       "title": "Agricultural Overlay District",
+      "description": "Agricultural Overlay District in one color.",
       "file:size": 723,
       "file:checksum": "1220e1036a0d8d5b5820b7aebd51a88a26ffee2a84725389c41b5c6562f902c204be",
       "roles": [
@@ -181,11 +200,24 @@
     "thumbnail": {
       "href": "./agricultural-overlay.thumb.jpg",
       "type": "image/jpeg",
-      "file:size": 50615,
-      "file:checksum": "1220056263a7d5fed175117147d30a9b4d5aac5bdb9ec43975e575a8bcfc60e96222",
+      "title": "Agricultural Overlay District thumbnail",
+      "description": "Preview of the default style over the Esri World Light Gray Canvas basemap, rendered with chiitiler.",
+      "file:size": 53940,
+      "file:checksum": "1220534493353242bcf173b063979b89af608e0ff48cfac9632d023d6acc49e8aab4",
       "roles": [
         "thumbnail"
       ]
+    },
+    "documentation": {
+      "href": "./README.md",
+      "type": "text/markdown",
+      "roles": [
+        "documentation"
+      ],
+      "title": "Agricultural Overlay District README",
+      "description": "Description, schema, quick start, and provenance of this collection.",
+      "file:size": 3835,
+      "file:checksum": "1220e1ee73f090fea18007220baf2d3c7c79d95807f27e52217b2a6f302b16a91eb8"
     }
   }
 }

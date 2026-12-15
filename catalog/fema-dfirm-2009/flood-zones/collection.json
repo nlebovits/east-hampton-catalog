@@ -2,13 +2,17 @@
   "type": "Collection",
   "id": "fema-dfirm-2009/flood-zones",
   "stac_version": "1.1.0",
-  "description": "Flood hazard zones from the Suffolk County Flood Insurance Rate Map effective September 25, 2009. The layer covers all of Suffolk County. FEMA publishes the current flood zones in the [National Flood Hazard Layer](https://www.fema.gov/flood-maps/national-flood-hazard-layer). Use it for any flood insurance or permit question. Read [AGENTS.md](AGENTS.md) for the column meanings and tested queries.",
+  "description": "Flood hazard zones from the Suffolk County Flood Insurance Rate Map effective September 25, 2009. The layer extends across Suffolk County, beyond the Town. FEMA publishes the current flood zones in the [National Flood Hazard Layer](https://www.fema.gov/flood-maps/national-flood-hazard-layer). Use it for any flood insurance or permit question. Read [AGENTS.md](AGENTS.md) for the column meanings and tested queries.",
   "links": [
     {
       "rel": "root",
       "href": "../../catalog.json",
-      "type": "application/json",
-      "title": "Town of East Hampton, NY GIS Layers"
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
     },
     {
       "rel": "license",
@@ -20,12 +24,6 @@
       "href": "https://eh-gis.ehamptonny.gov/arcgis/rest/services/MapServiceForOpenGov/MapServer/36",
       "type": "text/html",
       "title": "Original source"
-    },
-    {
-      "rel": "parent",
-      "href": "../catalog.json",
-      "type": "application/json",
-      "title": "FEMA Flood Insurance Rate Map, 2009"
     },
     {
       "rel": "agents",
@@ -46,21 +44,52 @@
       "pmtiles:layers": [
         "flood-zones"
       ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/east-hampton-catalog/fema-dfirm-2009/flood-zones/collection.json",
+      "type": "text/html",
+      "title": "Open in the Portolan browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/nlebovits/east-hampton-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/nlebovits/east-hampton-catalog/issues",
+      "type": "text/html",
+      "title": "Report a problem"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/east-hampton-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
     }
   ],
   "stac_extensions": [
     "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
     "https://stac-extensions.github.io/table/v1.2.0/schema.json",
     "https://stac-extensions.github.io/file/v2.1.0/schema.json",
-    "https://schemas.portolan-sdi.org/portolan/v0.2.0/schema.json",
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
     "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
   ],
-  "updated": "2026-10-15T11:43:49Z",
-  "geoparquet:geometry_type": "Polygon",
+  "updated": "2026-12-15T10:19:03Z",
+  "geoparquet:geometry_type": [
+    "Polygon"
+  ],
   "geoparquet:feature_count": 4796,
   "table:row_count": 4796,
   "table:primary_geometry": "geometry",
   "table:columns": [
+    {
+      "name": "geometry",
+      "type": "binary",
+      "description": "Feature geometry in EPSG:2263 (US survey feet)."
+    },
     {
       "name": "OBJECTID",
       "type": "int64",
@@ -69,7 +98,7 @@
     {
       "name": "FLD_ZONE",
       "type": "string",
-      "description": "Flood zone. A, AE, AO, V, and VE are Special Flood Hazard Areas, the 1-percent-annual-chance flood. V and VE also carry wave action. \"0.2 PCT ANNUAL CHANCE FLOOD HAZARD\" lies between the 1-percent and 0.2-percent-annual-chance floods. See the [FEMA flood zone glossary](https://www.fema.gov/about/glossary/flood-zones)."
+      "description": "Flood zone. A, AE, AO, V, and VE are Special Flood Hazard Areas, the 1-percent-annual-chance flood. V and VE also carry wave action. \"0.2 PCT ANNUAL CHANCE FLOOD HAZARD\" lies between the 1-percent and 0.2-percent-annual-chance floods. 9 rows hold OPEN WATER. See the [FEMA flood zone glossary](https://www.fema.gov/about/glossary/flood-zones)."
     },
     {
       "name": "SFHA_TF",
@@ -95,11 +124,6 @@
       "name": "bbox",
       "type": "struct<xmin: double, ymin: double, xmax: double, ymax: double>",
       "description": "Bounding box of the geometry, for spatial filters."
-    },
-    {
-      "name": "geometry",
-      "type": "binary",
-      "description": "Feature geometry in EPSG:2263 (US survey feet)."
     }
   ],
   "pmtiles:min_zoom": 0,
@@ -121,7 +145,7 @@
           -73.4986039,
           40.608592,
           -71.8543639,
-          41.292987138815334
+          41.292987
         ]
       ]
     },
@@ -162,36 +186,30 @@
     "flood-zones": {
       "href": "./flood-zones.parquet",
       "type": "application/vnd.apache.parquet",
-      "file:size": 21665569,
-      "file:checksum": "1220b5afd3a8fc08fe0f9a49ac0ad91d8e25296dc44c2b0505cf5bbaec198f55c9fa",
-      "proj:code": "EPSG:2263",
+      "title": "FEMA Flood Zones, 2009 (GeoParquet)",
+      "description": "Every feature of ArcGIS layer 36, in EPSG:2263. `table:columns` describes each column.",
+      "file:size": 20927578,
+      "file:checksum": "1220ea1b383ce3d1f75c389df63fa52dc72ffefd0a2e013831b6f0e1eaeaab2910d5",
       "roles": [
         "data"
-      ]
-    },
-    "documentation": {
-      "href": "./README.md",
-      "type": "text/markdown",
-      "file:size": 3637,
-      "file:checksum": "1220d485d2166575140c09af7401dbcee79d85241fdeff858396265a6eebc1ba59b0",
-      "roles": [
-        "documentation"
       ]
     },
     "flood-zones-tiles": {
       "href": "./flood-zones.pmtiles",
       "type": "application/vnd.pmtiles",
-      "title": "flood-zones (vector tiles)",
-      "file:size": 5470074,
-      "file:checksum": "1220f31a0259e6329fc14d82658fd69b649fa957cce9e09e3e644612f7ac46d65068",
+      "title": "FEMA Flood Zones, 2009 (vector tiles)",
+      "description": "PMTiles vector tiles of the same features, in Web Mercator, for web maps.",
+      "file:size": 5470083,
+      "file:checksum": "1220b41589fc51d42a66d97b2f3ccd299844943b2f1a68ab13d2ff18daef6dac5529",
       "roles": [
-        "data"
+        "visual"
       ]
     },
     "styles/default": {
       "href": "./styles/default.json",
       "type": "application/vnd.mapbox.style+json",
       "title": "FEMA Flood Zones, 2009 by flood zone",
+      "description": "Fill color shows the `FLD_ZONE` column. See the column description for the meaning of each code.",
       "file:size": 1153,
       "file:checksum": "1220260a1bf745d9f87dcdc762f0eb0c331fc530dc683a59099c11b42ab3b304aecb",
       "roles": [
@@ -203,6 +221,7 @@
       "href": "./styles/sfha.json",
       "type": "application/vnd.mapbox.style+json",
       "title": "FEMA Flood Zones, 2009: special flood hazard area",
+      "description": "Color shows the `SFHA_TF` column. In a Special Flood Hazard Area (T) or not (F).",
       "file:size": 924,
       "file:checksum": "12204d40ab153adf2f34510267f6eb23543cb0e6b182737591a9b37bf1b08f203218",
       "roles": [
@@ -212,11 +231,24 @@
     "thumbnail": {
       "href": "./flood-zones.thumb.jpg",
       "type": "image/jpeg",
-      "file:size": 78688,
-      "file:checksum": "1220c4a8c7ca68ef405c0cda638fc0e99ac79ca198189019b95daa8213007189968c",
+      "title": "FEMA Flood Zones, 2009 thumbnail",
+      "description": "Preview of the default style over the Esri World Light Gray Canvas basemap, rendered with chiitiler.",
+      "file:size": 85070,
+      "file:checksum": "1220b4f9bbd07086de9d43b040619a0b875772c4f3bc6bffab0bb4e4ba23b1e6e848",
       "roles": [
         "thumbnail"
       ]
+    },
+    "documentation": {
+      "href": "./README.md",
+      "type": "text/markdown",
+      "roles": [
+        "documentation"
+      ],
+      "title": "FEMA Flood Zones, 2009 README",
+      "description": "Description, schema, quick start, and provenance of this collection.",
+      "file:size": 4362,
+      "file:checksum": "1220dc041f6ab0d079983f2143f3f9b70d35d20e4b468c8b6c9d6241fa22f2e57607"
     }
   }
 }

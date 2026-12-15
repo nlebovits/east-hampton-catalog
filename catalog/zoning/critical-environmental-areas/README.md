@@ -1,22 +1,20 @@
 # Critical Environmental Areas
 
+[Open in data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/east-hampton-catalog/zoning/critical-environmental-areas/collection.json) · [Source repository](https://github.com/nlebovits/east-hampton-catalog) · [Report a problem](https://github.com/nlebovits/east-hampton-catalog/issues) · [Hosting repository](https://source.coop/portolan-mirrors/east-hampton-catalog)
+
 Critical Environmental Areas (CEA) designated under the State Environmental Quality Review Act, in and near the Town. The [NYSDEC CEA program](https://dec.ny.gov/regulatory/permits-licenses/seqr/critical-environmental-areas) lists every CEA in the State. The Peconic Bay and Environs CEA extends west of the Town. Read [AGENTS.md](AGENTS.md) for the column meanings and tested queries.
 
-![East Hampton](https://img.shields.io/badge/East_Hampton-blue) ![zoning](https://img.shields.io/badge/zoning-blue) ![overlay districts](https://img.shields.io/badge/overlay_districts-blue) ![groundwater](https://img.shields.io/badge/groundwater-blue)
+![East Hampton](https://img.shields.io/badge/East_Hampton-blue) ![Zoning and Overlay Districts](https://img.shields.io/badge/Zoning_and_Overlay_Districts-blue)
 
 ## Spatial Coverage
 
-- **Bounding Box**: [-72.7418603569353, 40.89357392694391, -71.80544853312475, 41.3108039]
-
-## Temporal Coverage
-
-- **Start**: open
-- **End**: ongoing
+- **Bounding Box**: `[-72.74186, 40.893574, -71.8054489, 41.3108039]`
 
 ## Schema
 
 | Column | Type | Description |
 |--------|------|-------------|
+| geometry | binary | Feature geometry in EPSG:2263 (US survey feet). |
 | OBJECTID | int64 | ArcGIS object ID in the source layer. |
 | LOCATION | string | Town or area label from the source. |
 | NAME | string | CEA name. |
@@ -24,31 +22,25 @@ Critical Environmental Areas (CEA) designated under the State Environmental Qual
 | REGION | string | Region label from the source. The value is 1 in every row. |
 | REASON | string | Reason for the designation, as the source records it. |
 | bbox | struct<xmin: double, ymin: double, xmax: double, ymax: double> | Bounding box of the geometry, for spatial filters. |
-| geometry | binary | Feature geometry in EPSG:2263 (US survey feet). |
 
 ## Files
 
-| File | Size | Checksum |
-|------|------|----------|
-| ./critical-environmental-areas.parquet | 117.8 KB | 12201e1b2e46... |
-| ./README.md | 3.3 KB | 1220bbb29d55... |
-| ./critical-environmental-areas.pmtiles | 55.6 KB | 12206d361f14... |
-| ./styles/default.json | 1.1 KB | 12205bfdb274... |
-| ./critical-environmental-areas.thumb.jpg | 41.9 KB | 1220bc94cec5... |
+| File | Size |
+|---|---|
+| [critical-environmental-areas.parquet](https://data.source.coop/portolan-mirrors/east-hampton-catalog/zoning/critical-environmental-areas/critical-environmental-areas.parquet) | 104.6 KB |
+| [critical-environmental-areas.pmtiles](https://data.source.coop/portolan-mirrors/east-hampton-catalog/zoning/critical-environmental-areas/critical-environmental-areas.pmtiles) | 55.6 KB |
+| [styles/default.json](https://data.source.coop/portolan-mirrors/east-hampton-catalog/zoning/critical-environmental-areas/styles/default.json) | 1.1 KB |
+| [critical-environmental-areas.thumb.jpg](https://data.source.coop/portolan-mirrors/east-hampton-catalog/zoning/critical-environmental-areas/critical-environmental-areas.thumb.jpg) | 45.9 KB |
 
 ## Quick Start
 
 ```python
-import geopandas as gpd
+import duckdb
 
-gdf = gpd.read_parquet("./critical-environmental-areas.parquet")
-print(gdf.head())
+con = duckdb.connect()
+con.sql("INSTALL spatial; LOAD spatial;")
+print(con.sql("SELECT * FROM read_parquet('https://data.source.coop/portolan-mirrors/east-hampton-catalog/zoning/critical-environmental-areas/critical-environmental-areas.parquet') LIMIT 5"))
 ```
-
-## STAC Metadata
-
-- **root**: `../../catalog.json`
-- **parent**: `../catalog.json`
 
 ## Source
 
@@ -56,7 +48,7 @@ print(gdf.head())
 
 ## Processing Notes
 
-Extracted from [ArcGIS layer 23](https://eh-gis.ehamptonny.gov/arcgis/rest/services/MapServiceForOpenGov/MapServer/23) of the Town's MapServiceForOpenGov service on 2026-10-15 with `portolan extract arcgis`. Kept in the source CRS, EPSG:2263. Removed columns that hold no data or that ArcGIS computes from the geometry: Shape. Rows sorted on a Hilbert curve with gpio. Built by `tools/build_catalog.py` in [nlebovits/east-hampton-catalog](https://github.com/nlebovits/east-hampton-catalog).
+Extracted from [ArcGIS layer 23](https://eh-gis.ehamptonny.gov/arcgis/rest/services/MapServiceForOpenGov/MapServer/23) of the Town's MapServiceForOpenGov service on 2026-12-15 with `portolan extract arcgis`. Kept in the source CRS, EPSG:2263. Removed columns that hold no data or that ArcGIS computes from the geometry: Shape. Rows sorted on a Hilbert curve with gpio. Built by `tools/build_catalog.py` in [nlebovits/east-hampton-catalog](https://github.com/nlebovits/east-hampton-catalog).
 
 ## Attribution
 
@@ -72,7 +64,7 @@ Nissim Lebovits <nissim@radiant.earth>
 
 ## Known Issues
 
-The Town publishes no license for the service. See [LICENSE.md](LICENSE.md). The service description states that it "contains draft data that may be incomplete". Text columns hold a single space where the source has no value.
+The catalog-wide caveats apply. Read the [terms](../../LICENSE.md) and the [catalog quirks](../../AGENTS.md#quirks-that-produce-silently-wrong-answers).
 
 ---
 

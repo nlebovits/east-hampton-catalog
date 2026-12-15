@@ -7,8 +7,12 @@
     {
       "rel": "root",
       "href": "../../catalog.json",
-      "type": "application/json",
-      "title": "Town of East Hampton, NY GIS Layers"
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
     },
     {
       "rel": "license",
@@ -20,12 +24,6 @@
       "href": "https://eh-gis.ehamptonny.gov/arcgis/rest/services/MapServiceForOpenGov/MapServer/79",
       "type": "text/html",
       "title": "Original source"
-    },
-    {
-      "rel": "parent",
-      "href": "../catalog.json",
-      "type": "application/json",
-      "title": "Boundaries and Districts"
     },
     {
       "rel": "agents",
@@ -46,21 +44,52 @@
       "pmtiles:layers": [
         "town-boundary"
       ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/east-hampton-catalog/base-layers/town-boundary/collection.json",
+      "type": "text/html",
+      "title": "Open in the Portolan browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/nlebovits/east-hampton-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/nlebovits/east-hampton-catalog/issues",
+      "type": "text/html",
+      "title": "Report a problem"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/east-hampton-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
     }
   ],
   "stac_extensions": [
     "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
     "https://stac-extensions.github.io/table/v1.2.0/schema.json",
     "https://stac-extensions.github.io/file/v2.1.0/schema.json",
-    "https://schemas.portolan-sdi.org/portolan/v0.2.0/schema.json",
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
     "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
   ],
-  "updated": "2026-10-15T11:43:49Z",
-  "geoparquet:geometry_type": "Polygon",
+  "updated": "2026-12-15T10:19:03Z",
+  "geoparquet:geometry_type": [
+    "Polygon"
+  ],
   "geoparquet:feature_count": 2,
   "table:row_count": 2,
   "table:primary_geometry": "geometry",
   "table:columns": [
+    {
+      "name": "geometry",
+      "type": "binary",
+      "description": "Feature geometry in EPSG:2263 (US survey feet)."
+    },
     {
       "name": "OBJECTID",
       "type": "int64",
@@ -75,11 +104,6 @@
       "name": "bbox",
       "type": "struct<xmin: double, ymin: double, xmax: double, ymax: double>",
       "description": "Bounding box of the geometry, for spatial filters."
-    },
-    {
-      "name": "geometry",
-      "type": "binary",
-      "description": "Feature geometry in EPSG:2263 (US survey feet)."
     }
   ],
   "pmtiles:min_zoom": 0,
@@ -98,9 +122,9 @@
     "spatial": {
       "bbox": [
         [
-          -72.29602545561778,
+          -72.2960249,
           40.9237159,
-          -71.85609783212874,
+          -71.8560979,
           41.085559
         ]
       ]
@@ -136,28 +160,21 @@
     "town-boundary": {
       "href": "./town-boundary.parquet",
       "type": "application/vnd.apache.parquet",
-      "file:size": 69950,
-      "file:checksum": "1220426b0caf35317f97570af769780aa775966bcff4bba5ee1dba056867d53789eb",
-      "proj:code": "EPSG:2263",
+      "title": "Town Boundary (GeoParquet)",
+      "description": "Every feature of ArcGIS layer 79, in EPSG:2263. `table:columns` describes each column.",
+      "file:size": 53046,
+      "file:checksum": "1220988b4f4b85347692f3b978e82223f91cd60f093a5c2cecb8dc95239465a0c78e",
       "roles": [
         "data"
-      ]
-    },
-    "documentation": {
-      "href": "./README.md",
-      "type": "text/markdown",
-      "file:size": 2749,
-      "file:checksum": "12204b7c2cf071ee375c67c47d8d0c27ed57e5142d33444cb2d7076511632e7c97c5",
-      "roles": [
-        "documentation"
       ]
     },
     "town-boundary-tiles": {
       "href": "./town-boundary.pmtiles",
       "type": "application/vnd.pmtiles",
-      "title": "town-boundary (vector tiles)",
-      "file:size": 17975,
-      "file:checksum": "12203ec1cc02ba7175fad30256cac53af8008795799da5d8467f1ab7079b9c8ac8e6",
+      "title": "Town Boundary (vector tiles)",
+      "description": "PMTiles vector tiles of the same features, in Web Mercator, for web maps.",
+      "file:size": 17985,
+      "file:checksum": "1220f27c941e39a2403624ae4ad633c3e346f0c51da93c0e215182f17b64888fc9ff",
       "roles": [
         "visual"
       ]
@@ -166,6 +183,7 @@
       "href": "./styles/default.json",
       "type": "application/vnd.mapbox.style+json",
       "title": "Town Boundary",
+      "description": "Town Boundary in one color.",
       "file:size": 663,
       "file:checksum": "12200722af08c8197e1a57bb1b57cab1ad8244534c0b9167a5d2e06320657a5e490e",
       "roles": [
@@ -176,11 +194,24 @@
     "thumbnail": {
       "href": "./town-boundary.thumb.jpg",
       "type": "image/jpeg",
-      "file:size": 31795,
-      "file:checksum": "12206c0402a1eacdcbe753d7985b611d790be0fea082b11f57723a388028fc250d44",
+      "title": "Town Boundary thumbnail",
+      "description": "Preview of the default style over the Esri World Light Gray Canvas basemap, rendered with chiitiler.",
+      "file:size": 35702,
+      "file:checksum": "1220364f1045145511752de8ba28d7eb4df3b255b888d61d70e69df77d10e111b610",
       "roles": [
         "thumbnail"
       ]
+    },
+    "documentation": {
+      "href": "./README.md",
+      "type": "text/markdown",
+      "roles": [
+        "documentation"
+      ],
+      "title": "Town Boundary README",
+      "description": "Description, schema, quick start, and provenance of this collection.",
+      "file:size": 3352,
+      "file:checksum": "12207c82636407d944a6a1ff7d240a6a3cc2d3c7b7b1552b470f0989ad34a2b13611"
     }
   }
 }

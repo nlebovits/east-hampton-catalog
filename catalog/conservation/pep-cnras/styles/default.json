@@ -1,8 +1,8 @@
 {
   "version": 8,
-  "name": "Peconic Estuary Critical Natural Resource Areas",
+  "name": "Peconic Estuary Critical Natural Resource Areas by critical natural resource area",
   "metadata": {
-    "description": "Peconic Estuary Critical Natural Resource Areas in one color."
+    "description": "Fill color shows the `SITENAME` column. See the column description for the meaning of each code."
   },
   "sources": {
     "data": {
@@ -16,8 +16,49 @@
       "source": "data",
       "source-layer": "pep-cnras",
       "paint": {
-        "fill-color": "#fc9272",
-        "fill-opacity": 0.6
+        "fill-color": [
+          "match",
+          [
+            "get",
+            "SITENAME"
+          ],
+          "Jessups Neck",
+          "#1f77b4",
+          "Shelter Island",
+          "#aec7e8",
+          "Cedar Beach",
+          "#ff7f0e",
+          "Gardiners Island",
+          "#ffbb78",
+          "Robins Island",
+          "#2ca02c",
+          "Cow Neck",
+          "#98df8a",
+          "Richmond Creek/Jockey Creek",
+          "#d62728",
+          "Orient",
+          "#ff9896",
+          "Three Mile Harbor/Accabonac Harbor",
+          "#9467bd",
+          "Flanders Bay",
+          "#c5b0d5",
+          "Plum Island",
+          "#8c564b",
+          "Long Island Pine Barrens",
+          "#c49c94",
+          "Montauk",
+          "#e377c2",
+          "Long Pond Greenbelt",
+          "#f7b6d2",
+          "Cutchogue",
+          "#7f7f7f",
+          "Northwest Harbor",
+          "#bcbd22",
+          "Arshamonaque",
+          "#17becf",
+          "#bdbdbd"
+        ],
+        "fill-opacity": 0.75
       }
     },
     {
@@ -26,7 +67,7 @@
       "source": "data",
       "source-layer": "pep-cnras",
       "paint": {
-        "line-color": "#cb181d",
+        "line-color": "#ffffff",
         "line-width": 0.6,
         "line-opacity": 0.8
       }

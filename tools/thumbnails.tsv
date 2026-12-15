@@ -9,17 +9,17 @@ dec-tidal-wetlands	A	-72.331077,40.896026,-71.823268,41.151432	11.47	pass
 ecological-complexes	A	-72.301712,40.904837,-71.818432,41.147897	11.54	pass
 fire-districts	A	-72.306617,40.905553,-71.834654,41.142929	11.58	pass
 flood-zones	A	-72.322500,40.900486,-71.827500,41.149446	11.51	pass
-gardiners-island	A	-72.200449,41.025903,-72.018701,41.129481	12.95	pass
+gardiners-island	A	-72.212627,41.025903,-72.006522,41.129481	12.77	pass: full extent at 3:2
 groundwater-zone-v	A	-72.333113,40.927001,-72.125640,41.031422	12.76	pass
 harbor-protection-overlay	A	-72.290951,40.900125,-71.887253,41.103236	11.8	pass
-historic-districts	B	-72.152433,40.957819,-72.108487,40.979940	15	pass
+historic-districts	A	-72.172942,40.934029,-71.887873,41.077446	12.3	pass: full extent shows all four districts
 limwa	A	-72.322500,40.900486,-71.827500,41.149446	11.51	pass
 lwrp-reaches	A	-72.293467,40.908577,-71.835271,41.139030	11.62	pass
-municipal-boundary-lines	A	-72.450858,40.916198,-72.149005,41.081390	12.22	pass
+municipal-boundary-lines	A	-72.464089,40.916198,-72.135774,41.081390	12.1	pass: full extent at 3:2
 nwi-wetlands	A	-72.405782,40.827038,-71.718253,41.172960	11.03	pass
 pep-boundary	A	-72.937324,40.740374,-71.804639,41.310048	10.31	pass
 pep-cnras	A	-72.938722,40.738243,-71.772764,41.324596	10.27	pass
-protected-vegetation-buffers	B	-72.257226,40.950608,-72.235254,40.961671	16	weak: small features, kept after 3 attempts
+protected-vegetation-buffers	B	-72.257226,40.950608,-72.235254,40.961671	16	weak: small features, kept after 3 attempts; full extent tried 2026-12-15, features render as specks
 recreational-overlay	B	-72.251486,40.956469,-72.229514,40.967531	16	pass
 scenic-conservation-easements	B	-72.276658,40.965272,-72.152362,41.027813	13.5	pass
 scfwh-coastal-boundary	A	-72.325036,40.917593,-72.049934,41.056035	12.35	pass
@@ -31,9 +31,9 @@ special-groundwater-protection-areas	A	-72.426467,40.853321,-71.950563,41.092865
 town-boundary	A	-72.318022,40.882844,-71.834101,41.126306	11.54	pass
 town-wetlands	B	-71.971085,41.026672,-71.883195,41.070861	14	pass
 trails	A	-72.306519,40.898030,-71.834866,41.135277	11.58	pass
-upland-areas	B	-72.162653,41.005857,-72.118707,41.027962	15	weak: small features, kept after 3 attempts
+upland-areas	B	-72.162653,41.005857,-72.118707,41.027962	15	weak: small features, kept after 3 attempts; full extent tried 2026-12-15, features render as specks
 villages	A	-72.308351,40.926287,-72.143771,41.009135	13.09	pass
 waterbodies	A	-72.291000,40.906547,-71.837952,41.134423	11.63	pass
-watercourses	B	-72.120784,40.971901,-72.058636,41.003176	14.5	pass
+watercourses	A	-72.269077,40.929891,-71.885383,41.122865	11.87	pass: full extent shows all reaches
 water-recharge-overlay	A	-72.302701,40.911514,-71.915649,41.106229	11.86	pass
 zoning-districts	A	-72.306617,40.905561,-71.834666,41.142931	11.58	pass

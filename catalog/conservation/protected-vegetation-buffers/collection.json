@@ -7,8 +7,12 @@
     {
       "rel": "root",
       "href": "../../catalog.json",
-      "type": "application/json",
-      "title": "Town of East Hampton, NY GIS Layers"
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
     },
     {
       "rel": "license",
@@ -20,12 +24,6 @@
       "href": "https://eh-gis.ehamptonny.gov/arcgis/rest/services/MapServiceForOpenGov/MapServer/55",
       "type": "text/html",
       "title": "Original source"
-    },
-    {
-      "rel": "parent",
-      "href": "../catalog.json",
-      "type": "application/json",
-      "title": "Conservation and Recreation"
     },
     {
       "rel": "agents",
@@ -46,21 +44,52 @@
       "pmtiles:layers": [
         "protected-vegetation-buffers"
       ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/east-hampton-catalog/conservation/protected-vegetation-buffers/collection.json",
+      "type": "text/html",
+      "title": "Open in the Portolan browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/nlebovits/east-hampton-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/nlebovits/east-hampton-catalog/issues",
+      "type": "text/html",
+      "title": "Report a problem"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/east-hampton-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
     }
   ],
   "stac_extensions": [
     "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
     "https://stac-extensions.github.io/table/v1.2.0/schema.json",
     "https://stac-extensions.github.io/file/v2.1.0/schema.json",
-    "https://schemas.portolan-sdi.org/portolan/v0.2.0/schema.json",
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
     "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
   ],
-  "updated": "2026-10-15T11:43:49Z",
-  "geoparquet:geometry_type": "Polygon",
+  "updated": "2026-12-15T10:19:03Z",
+  "geoparquet:geometry_type": [
+    "Polygon"
+  ],
   "geoparquet:feature_count": 23,
   "table:row_count": 23,
   "table:primary_geometry": "geometry",
   "table:columns": [
+    {
+      "name": "geometry",
+      "type": "binary",
+      "description": "Feature geometry in EPSG:2263 (US survey feet)."
+    },
     {
       "name": "OBJECTID",
       "type": "int64",
@@ -70,11 +99,6 @@
       "name": "bbox",
       "type": "struct<xmin: double, ymin: double, xmax: double, ymax: double>",
       "description": "Bounding box of the geometry, for spatial filters."
-    },
-    {
-      "name": "geometry",
-      "type": "binary",
-      "description": "Feature geometry in EPSG:2263 (US survey feet)."
     }
   ],
   "pmtiles:min_zoom": 0,
@@ -93,7 +117,7 @@
     "spatial": {
       "bbox": [
         [
-          -72.27370022856103,
+          -72.2736999,
           40.939073,
           -71.917529,
           41.0507499
@@ -131,28 +155,21 @@
     "protected-vegetation-buffers": {
       "href": "./protected-vegetation-buffers.parquet",
       "type": "application/vnd.apache.parquet",
-      "file:size": 7841,
-      "file:checksum": "1220381ccedef40c6f536f4a0fb35557c282b0a2a3714555d742141a93e3c87ec03a",
-      "proj:code": "EPSG:2263",
+      "title": "Protected Vegetation Buffer Areas (GeoParquet)",
+      "description": "Every feature of ArcGIS layer 55, in EPSG:2263. `table:columns` describes each column.",
+      "file:size": 7744,
+      "file:checksum": "1220382e0f0d2031b6dea1e370cb77a539f5b0bce28cedc054b8d42e9b0ca2d942bc",
       "roles": [
         "data"
-      ]
-    },
-    "documentation": {
-      "href": "./README.md",
-      "type": "text/markdown",
-      "file:size": 2901,
-      "file:checksum": "122019120c62d8c8225e750aae910f1a0e5e714ab6ccd16a29cbf46d65f36e3c6f3d",
-      "roles": [
-        "documentation"
       ]
     },
     "protected-vegetation-buffers-tiles": {
       "href": "./protected-vegetation-buffers.pmtiles",
       "type": "application/vnd.pmtiles",
-      "title": "protected-vegetation-buffers (vector tiles)",
-      "file:size": 5331,
-      "file:checksum": "1220a207e8bf195ef652ca134362f1eaa8ddb7e521c95c495343eb1cc3bb964ce9f6",
+      "title": "Protected Vegetation Buffer Areas (vector tiles)",
+      "description": "PMTiles vector tiles of the same features, in Web Mercator, for web maps.",
+      "file:size": 5339,
+      "file:checksum": "1220591a9cdfeff14e158671f00bd56a585f1a756d8eea62773f49489e3ad1d57914",
       "roles": [
         "visual"
       ]
@@ -161,8 +178,9 @@
       "href": "./styles/default.json",
       "type": "application/vnd.mapbox.style+json",
       "title": "Protected Vegetation Buffer Areas",
+      "description": "Protected Vegetation Buffer Areas in one color.",
       "file:size": 763,
-      "file:checksum": "12202cd0db720cebaf9939b3fe5ee1fa07ce0dc77e18af19e8a2c12539e789fc22be",
+      "file:checksum": "1220826e9c4e6a0773e9252b0faccab5b8f5a9787fe6f6e9ab25411798f1921af37d",
       "roles": [
         "style",
         "default"
@@ -171,11 +189,24 @@
     "thumbnail": {
       "href": "./protected-vegetation-buffers.thumb.jpg",
       "type": "image/jpeg",
-      "file:size": 31316,
-      "file:checksum": "12208ef026827464a281bbd62d447dd6484c273a33fce18b7465995058f42d915634",
+      "title": "Protected Vegetation Buffer Areas thumbnail",
+      "description": "Preview of the default style over the Esri World Light Gray Canvas basemap, rendered with chiitiler.",
+      "file:size": 35412,
+      "file:checksum": "12207ccc26e29cb72d2d30ec55b06c0d2f31d5453b3596e664e9c12d37090928bdd6",
       "roles": [
         "thumbnail"
       ]
+    },
+    "documentation": {
+      "href": "./README.md",
+      "type": "text/markdown",
+      "roles": [
+        "documentation"
+      ],
+      "title": "Protected Vegetation Buffer Areas README",
+      "description": "Description, schema, quick start, and provenance of this collection.",
+      "file:size": 3540,
+      "file:checksum": "1220506ddc0052a9bcca8a0bfc7f935eee84c1f419cbbc479d0952991580bdb174fc"
     }
   }
 }

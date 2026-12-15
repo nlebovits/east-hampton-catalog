@@ -1,22 +1,20 @@
 # Coastal Erosion Hazard Area Line
 
+[Open in data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/east-hampton-catalog/coastal/ceha-line/collection.json) · [Source repository](https://github.com/nlebovits/east-hampton-catalog) · [Report a problem](https://github.com/nlebovits/east-hampton-catalog/issues) · [Hosting repository](https://source.coop/portolan-mirrors/east-hampton-catalog)
+
 The Coastal Erosion Hazard Area (CEHA) line, 61 segments. CEHA is the State designation under Article 34 of the Environmental Conservation Law and 6 NYCRR Part 505. The Town's local erosion law is [Appendix G](https://dos.ny.gov/town-east-hampton-appendix-g-local-erosion-law) of its Local Waterfront Revitalization Program. Read [AGENTS.md](AGENTS.md) for the column meanings and tested queries.
 
-![East Hampton](https://img.shields.io/badge/East_Hampton-blue) ![coastal management](https://img.shields.io/badge/coastal_management-blue) ![LWRP](https://img.shields.io/badge/LWRP-blue) ![habitats](https://img.shields.io/badge/habitats-blue)
+![East Hampton](https://img.shields.io/badge/East_Hampton-blue) ![Coastal Management](https://img.shields.io/badge/Coastal_Management-blue)
 
 ## Spatial Coverage
 
-- **Bounding Box**: [-72.26603135643319, 40.924246511746105, -71.85649880379994, 41.1098063414011]
-
-## Temporal Coverage
-
-- **Start**: open
-- **End**: ongoing
+- **Bounding Box**: `[-72.266031, 40.924247, -71.856499, 41.1098059]`
 
 ## Schema
 
 | Column | Type | Description |
 |--------|------|-------------|
+| geometry | binary | Feature geometry in EPSG:2263 (US survey feet). |
 | OBJECTID | int64 | ArcGIS object ID in the source layer. |
 | LENGTH | double | Segment length, as the source records it. |
 | PHOTO | string | Photo identifier, as the source records it, for example 7-398-83. |
@@ -25,31 +23,25 @@ The Coastal Erosion Hazard Area (CEHA) line, 61 segments. CEHA is the State desi
 | VILLAGE | string | Village name. A single space outside a village. |
 | COUNTY | string | County name. Suffolk in every row. |
 | bbox | struct<xmin: double, ymin: double, xmax: double, ymax: double> | Bounding box of the geometry, for spatial filters. |
-| geometry | binary | Feature geometry in EPSG:2263 (US survey feet). |
 
 ## Files
 
-| File | Size | Checksum |
-|------|------|----------|
-| ./ceha-line.parquet | 61.0 KB | 1220bed8e888... |
-| ./README.md | 3.3 KB | 1220b9bbf963... |
-| ./ceha-line.pmtiles | 40.1 KB | 12205fafa9dd... |
-| ./styles/default.json | 528 B | 1220cc47dea4... |
-| ./ceha-line.thumb.jpg | 42.6 KB | 1220c9937358... |
+| File | Size |
+|---|---|
+| [ceha-line.parquet](https://data.source.coop/portolan-mirrors/east-hampton-catalog/coastal/ceha-line/ceha-line.parquet) | 48.7 KB |
+| [ceha-line.pmtiles](https://data.source.coop/portolan-mirrors/east-hampton-catalog/coastal/ceha-line/ceha-line.pmtiles) | 40.1 KB |
+| [styles/default.json](https://data.source.coop/portolan-mirrors/east-hampton-catalog/coastal/ceha-line/styles/default.json) | 721 B |
+| [ceha-line.thumb.jpg](https://data.source.coop/portolan-mirrors/east-hampton-catalog/coastal/ceha-line/ceha-line.thumb.jpg) | 46.1 KB |
 
 ## Quick Start
 
 ```python
-import geopandas as gpd
+import duckdb
 
-gdf = gpd.read_parquet("./ceha-line.parquet")
-print(gdf.head())
+con = duckdb.connect()
+con.sql("INSTALL spatial; LOAD spatial;")
+print(con.sql("SELECT * FROM read_parquet('https://data.source.coop/portolan-mirrors/east-hampton-catalog/coastal/ceha-line/ceha-line.parquet') LIMIT 5"))
 ```
-
-## STAC Metadata
-
-- **root**: `../../catalog.json`
-- **parent**: `../catalog.json`
 
 ## Source
 
@@ -57,7 +49,7 @@ print(gdf.head())
 
 ## Processing Notes
 
-Extracted from [ArcGIS layer 30](https://eh-gis.ehamptonny.gov/arcgis/rest/services/MapServiceForOpenGov/MapServer/30) of the Town's MapServiceForOpenGov service on 2026-10-15 with `portolan extract arcgis`. Kept in the source CRS, EPSG:2263. Removed columns that hold no data or that ArcGIS computes from the geometry: Shape. Rows sorted on a Hilbert curve with gpio. Built by `tools/build_catalog.py` in [nlebovits/east-hampton-catalog](https://github.com/nlebovits/east-hampton-catalog).
+Extracted from [ArcGIS layer 30](https://eh-gis.ehamptonny.gov/arcgis/rest/services/MapServiceForOpenGov/MapServer/30) of the Town's MapServiceForOpenGov service on 2026-12-15 with `portolan extract arcgis`. Kept in the source CRS, EPSG:2263. Removed columns that hold no data or that ArcGIS computes from the geometry: Shape. Rows sorted on a Hilbert curve with gpio. Built by `tools/build_catalog.py` in [nlebovits/east-hampton-catalog](https://github.com/nlebovits/east-hampton-catalog).
 
 ## Attribution
 

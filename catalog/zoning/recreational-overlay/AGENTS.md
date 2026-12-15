@@ -1,14 +1,10 @@
-# Recreational Overlay District: agent guide
+# Agent guide for `recreational-overlay`
 
-Source: ArcGIS layer [68](https://eh-gis.ehamptonny.gov/arcgis/rest/services/MapServiceForOpenGov/MapServer/68) of the Town of East Hampton MapServiceForOpenGov service, extracted 2026-10-15. Producer: Town of East Hampton, Department of Information Technology, GIS Division.
+The Recreational Overlay District (ROD), one polygon. Town Code [§ 255-5-50](https://ecode360.com/10414858) lets the Planning Board approve clearing of up to 50% of a lot in this district for a major recreational facility.
 
-## The file
+Source: ArcGIS layer [68](https://eh-gis.ehamptonny.gov/arcgis/rest/services/MapServiceForOpenGov/MapServer/68) of the Town of East Hampton MapServiceForOpenGov service. Producer: Town of East Hampton, Department of Information Technology, GIS Division.
 
-- Data: `https://data.source.coop/portolan-mirrors/east-hampton-catalog/zoning/recreational-overlay/recreational-overlay.parquet`
-- Rows: 1, one per source feature.
-- Geometry column: `geometry`. A `bbox` struct column supports bounding-box filters.
-- CRS: EPSG:2263, NAD83 / New York Long Island, in US survey feet. Areas and lengths computed on this geometry come out in square feet and feet. Transform to EPSG:4326 before you join with longitude and latitude data.
-- Blank text: many text columns hold a single space `' '` where the source has no value. Use `trim(col) = ''` to find them.
+Data: `https://data.source.coop/portolan-mirrors/east-hampton-catalog/zoning/recreational-overlay/recreational-overlay.parquet`. One row per source feature, polygon geometry in `geometry`. Read the [catalog quirks](../../AGENTS.md#quirks-that-produce-silently-wrong-answers) first. They explain the CRS units and the blank text.
 
 ## Columns
 
@@ -29,9 +25,20 @@ The source publishes no meaning for BTCAMP or ROD.
 ```sql
 INSTALL spatial; LOAD spatial;
 
--- Row count. Total area in acres. The CRS unit is the US survey foot.
+-- Row count and total area in acres.
 SELECT count(*) AS n, round(sum(ST_Area(geometry)) / 43560, 1) AS acres
 FROM read_parquet('https://data.source.coop/portolan-mirrors/east-hampton-catalog/zoning/recreational-overlay/recreational-overlay.parquet');
 ```
 
-The catalog-level [AGENTS.md](../../AGENTS.md) explains the layout and the [terms](../../LICENSE.md).
+The other layers of [Zoning and Overlay Districts](../AGENTS.md) cover the same Town. Join them on geometry.
+
+<!-- To verify a number or claim in this collection's metadata, run the
+matching query below. It returns rows only if the claim is wrong. -->
+
+<!-- claim-check: row-count
+SELECT n FROM (SELECT count(*) AS n FROM read_parquet('https://data.source.coop/portolan-mirrors/east-hampton-catalog/zoning/recreational-overlay/recreational-overlay.parquet')) WHERE n <> 1;
+-->
+
+<!-- claim-check: one-polygon
+SELECT n FROM (SELECT count(*) AS n FROM read_parquet('https://data.source.coop/portolan-mirrors/east-hampton-catalog/zoning/recreational-overlay/recreational-overlay.parquet')) WHERE n <> 1;
+-->

@@ -1,52 +1,44 @@
 # Historic Districts
 
-Four historic districts: Amagansett, Bluff Road, Montauk, and Springs. The Town Code designates historic districts under [Article VII of Chapter 255](https://ecode360.com/10413761). The [Amagansett Historic District guidelines](https://ecode360.com/10416540) are Zoning Appendix A. Read [AGENTS.md](AGENTS.md) for the column meanings and tested queries.
+[Open in data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/east-hampton-catalog/base-layers/historic-districts/collection.json) · [Source repository](https://github.com/nlebovits/east-hampton-catalog) · [Report a problem](https://github.com/nlebovits/east-hampton-catalog/issues) · [Hosting repository](https://source.coop/portolan-mirrors/east-hampton-catalog)
 
-![East Hampton](https://img.shields.io/badge/East_Hampton-blue) ![boundaries](https://img.shields.io/badge/boundaries-blue) ![districts](https://img.shields.io/badge/districts-blue)
+The Amagansett, Bluff Road, Montauk, and Springs historic districts. The Town Code designates historic districts under [Article VII of Chapter 255](https://ecode360.com/10413761). The [Amagansett Historic District guidelines](https://ecode360.com/10416540) are Zoning Appendix A. Read [AGENTS.md](AGENTS.md) for the column meanings and tested queries.
+
+![East Hampton](https://img.shields.io/badge/East_Hampton-blue) ![Boundaries and Districts](https://img.shields.io/badge/Boundaries_and_Districts-blue)
 
 ## Spatial Coverage
 
-- **Bounding Box**: [-72.159984, 40.96457282108256, -71.900831, 41.046954]
-
-## Temporal Coverage
-
-- **Start**: open
-- **End**: ongoing
+- **Bounding Box**: `[-72.159984, 40.964573, -71.900831, 41.046954]`
 
 ## Schema
 
 | Column | Type | Description |
 |--------|------|-------------|
+| geometry | binary | Feature geometry in EPSG:2263 (US survey feet). |
 | OBJECTID | int64 | ArcGIS object ID in the source layer. |
 | Historic_District | string | District name. |
 | Area_Sq_Ft | double | Area in square feet, as the Town computed it. |
 | Acres | double | Area in acres, as the Town computed it. |
 | bbox | struct<xmin: double, ymin: double, xmax: double, ymax: double> | Bounding box of the geometry, for spatial filters. |
-| geometry | binary | Feature geometry in EPSG:2263 (US survey feet). |
 
 ## Files
 
-| File | Size | Checksum |
-|------|------|----------|
-| ./historic-districts.parquet | 12.2 KB | 1220b9b2fa70... |
-| ./README.md | 2.9 KB | 1220fb4ffbd1... |
-| ./historic-districts.pmtiles | 9.9 KB | 122059a66481... |
-| ./styles/default.json | 1.1 KB | 1220246337bd... |
-| ./historic-districts.thumb.jpg | 45.1 KB | 12201f59bf81... |
+| File | Size |
+|---|---|
+| [historic-districts.parquet](https://data.source.coop/portolan-mirrors/east-hampton-catalog/base-layers/historic-districts/historic-districts.parquet) | 11.9 KB |
+| [historic-districts.pmtiles](https://data.source.coop/portolan-mirrors/east-hampton-catalog/base-layers/historic-districts/historic-districts.pmtiles) | 9.9 KB |
+| [styles/default.json](https://data.source.coop/portolan-mirrors/east-hampton-catalog/base-layers/historic-districts/styles/default.json) | 1.1 KB |
+| [historic-districts.thumb.jpg](https://data.source.coop/portolan-mirrors/east-hampton-catalog/base-layers/historic-districts/historic-districts.thumb.jpg) | 24.7 KB |
 
 ## Quick Start
 
 ```python
-import geopandas as gpd
+import duckdb
 
-gdf = gpd.read_parquet("./historic-districts.parquet")
-print(gdf.head())
+con = duckdb.connect()
+con.sql("INSTALL spatial; LOAD spatial;")
+print(con.sql("SELECT * FROM read_parquet('https://data.source.coop/portolan-mirrors/east-hampton-catalog/base-layers/historic-districts/historic-districts.parquet') LIMIT 5"))
 ```
-
-## STAC Metadata
-
-- **root**: `../../catalog.json`
-- **parent**: `../catalog.json`
 
 ## Source
 
@@ -54,7 +46,7 @@ print(gdf.head())
 
 ## Processing Notes
 
-Extracted from [ArcGIS layer 11](https://eh-gis.ehamptonny.gov/arcgis/rest/services/MapServiceForOpenGov/MapServer/11) of the Town's MapServiceForOpenGov service on 2026-10-15 with `portolan extract arcgis`. Kept in the source CRS, EPSG:2263. Removed columns that hold no data or that ArcGIS computes from the geometry: SHAPE. Rows sorted on a Hilbert curve with gpio. Built by `tools/build_catalog.py` in [nlebovits/east-hampton-catalog](https://github.com/nlebovits/east-hampton-catalog).
+Extracted from [ArcGIS layer 11](https://eh-gis.ehamptonny.gov/arcgis/rest/services/MapServiceForOpenGov/MapServer/11) of the Town's MapServiceForOpenGov service on 2026-12-15 with `portolan extract arcgis`. Kept in the source CRS, EPSG:2263. Removed columns that hold no data or that ArcGIS computes from the geometry: SHAPE. Rows sorted on a Hilbert curve with gpio. Built by `tools/build_catalog.py` in [nlebovits/east-hampton-catalog](https://github.com/nlebovits/east-hampton-catalog).
 
 ## Attribution
 

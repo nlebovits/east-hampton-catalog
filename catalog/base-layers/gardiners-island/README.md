@@ -1,49 +1,41 @@
 # Gardiners Island Boundary
 
+[Open in data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/east-hampton-catalog/base-layers/gardiners-island/collection.json) · [Source repository](https://github.com/nlebovits/east-hampton-catalog) · [Report a problem](https://github.com/nlebovits/east-hampton-catalog/issues) · [Hosting repository](https://source.coop/portolan-mirrors/east-hampton-catalog)
+
 The outline of Gardiners Island, in Gardiners Bay. The island is part of the Town. The layer holds 13 polygons and no attributes. Read [AGENTS.md](AGENTS.md) for the column meanings and tested queries.
 
-![East Hampton](https://img.shields.io/badge/East_Hampton-blue) ![boundaries](https://img.shields.io/badge/boundaries-blue) ![districts](https://img.shields.io/badge/districts-blue)
+![East Hampton](https://img.shields.io/badge/East_Hampton-blue) ![Boundaries and Districts](https://img.shields.io/badge/Boundaries_and_Districts-blue)
 
 ## Spatial Coverage
 
-- **Bounding Box**: [-72.14262029338786, 41.0306149, -72.07652977799515, 41.124776]
-
-## Temporal Coverage
-
-- **Start**: open
-- **End**: ongoing
+- **Bounding Box**: `[-72.1426199, 41.0306149, -72.07653, 41.124776]`
 
 ## Schema
 
 | Column | Type | Description |
 |--------|------|-------------|
+| geometry | binary | Feature geometry in EPSG:2263 (US survey feet). |
 | OBJECTID | int64 | ArcGIS object ID in the source layer. |
 | bbox | struct<xmin: double, ymin: double, xmax: double, ymax: double> | Bounding box of the geometry, for spatial filters. |
-| geometry | binary | Feature geometry in EPSG:2263 (US survey feet). |
 
 ## Files
 
-| File | Size | Checksum |
-|------|------|----------|
-| ./gardiners-island.parquet | 27.0 KB | 1220eb037578... |
-| ./README.md | 2.7 KB | 12207d1d90d7... |
-| ./gardiners-island.pmtiles | 7.8 KB | 1220fb1481ff... |
-| ./styles/default.json | 700 B | 1220c572a41d... |
-| ./gardiners-island.thumb.jpg | 27.4 KB | 1220f7d6ca0e... |
+| File | Size |
+|---|---|
+| [gardiners-island.parquet](https://data.source.coop/portolan-mirrors/east-hampton-catalog/base-layers/gardiners-island/gardiners-island.parquet) | 23.0 KB |
+| [gardiners-island.pmtiles](https://data.source.coop/portolan-mirrors/east-hampton-catalog/base-layers/gardiners-island/gardiners-island.pmtiles) | 7.8 KB |
+| [styles/default.json](https://data.source.coop/portolan-mirrors/east-hampton-catalog/base-layers/gardiners-island/styles/default.json) | 700 B |
+| [gardiners-island.thumb.jpg](https://data.source.coop/portolan-mirrors/east-hampton-catalog/base-layers/gardiners-island/gardiners-island.thumb.jpg) | 29.0 KB |
 
 ## Quick Start
 
 ```python
-import geopandas as gpd
+import duckdb
 
-gdf = gpd.read_parquet("./gardiners-island.parquet")
-print(gdf.head())
+con = duckdb.connect()
+con.sql("INSTALL spatial; LOAD spatial;")
+print(con.sql("SELECT * FROM read_parquet('https://data.source.coop/portolan-mirrors/east-hampton-catalog/base-layers/gardiners-island/gardiners-island.parquet') LIMIT 5"))
 ```
-
-## STAC Metadata
-
-- **root**: `../../catalog.json`
-- **parent**: `../catalog.json`
 
 ## Source
 
@@ -51,7 +43,7 @@ print(gdf.head())
 
 ## Processing Notes
 
-Extracted from [ArcGIS layer 78](https://eh-gis.ehamptonny.gov/arcgis/rest/services/MapServiceForOpenGov/MapServer/78) of the Town's MapServiceForOpenGov service on 2026-10-15 with `portolan extract arcgis`. Kept in the source CRS, EPSG:2263. Removed columns that hold no data or that ArcGIS computes from the geometry: Shape. Rows sorted on a Hilbert curve with gpio. Built by `tools/build_catalog.py` in [nlebovits/east-hampton-catalog](https://github.com/nlebovits/east-hampton-catalog).
+Extracted from [ArcGIS layer 78](https://eh-gis.ehamptonny.gov/arcgis/rest/services/MapServiceForOpenGov/MapServer/78) of the Town's MapServiceForOpenGov service on 2026-12-15 with `portolan extract arcgis`. Kept in the source CRS, EPSG:2263. Removed columns that hold no data or that ArcGIS computes from the geometry: Shape. Rows sorted on a Hilbert curve with gpio. Built by `tools/build_catalog.py` in [nlebovits/east-hampton-catalog](https://github.com/nlebovits/east-hampton-catalog).
 
 ## Attribution
 
@@ -67,7 +59,7 @@ Nissim Lebovits <nissim@radiant.earth>
 
 ## Known Issues
 
-The Town publishes no license for the service. See [LICENSE.md](LICENSE.md). The service description states that it "contains draft data that may be incomplete". Text columns hold a single space where the source has no value.
+The catalog-wide caveats apply. Read the [terms](../../LICENSE.md) and the [catalog quirks](../../AGENTS.md#quirks-that-produce-silently-wrong-answers).
 
 ---
 

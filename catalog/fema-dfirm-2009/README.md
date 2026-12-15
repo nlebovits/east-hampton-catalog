@@ -1,18 +1,19 @@
 # FEMA Flood Insurance Rate Map, 2009
 
+[Open in data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/east-hampton-catalog/fema-dfirm-2009/catalog.json) · [Source repository](https://github.com/nlebovits/east-hampton-catalog) · [Report a problem](https://github.com/nlebovits/east-hampton-catalog/issues) · [Hosting repository](https://source.coop/portolan-mirrors/east-hampton-catalog)
+
 ![Suffolk County](https://img.shields.io/badge/Suffolk_County-blue) ![flood zones](https://img.shields.io/badge/flood_zones-blue) ![FEMA](https://img.shields.io/badge/FEMA-blue) ![DFIRM](https://img.shields.io/badge/DFIRM-blue)
 
-The Suffolk County Digital Flood Insurance Rate Map effective September 25, 2009, as the Town serves it. The layers cover all of Suffolk County, not only the Town.
+The Suffolk County Digital Flood Insurance Rate Map effective September 25, 2009, as the Town serves it. Each layer extends across Suffolk County, beyond the Town.
 
 ## Collections
 
-### [fema-dfirm-2009/cbrs-units](fema-dfirm-2009/fema-dfirm-2009/cbrs-units/)
-
-### [fema-dfirm-2009/flood-zones](fema-dfirm-2009/fema-dfirm-2009/flood-zones/)
-
-### [fema-dfirm-2009/limwa](fema-dfirm-2009/fema-dfirm-2009/limwa/)
-
-### [fema-dfirm-2009/shoreline](fema-dfirm-2009/fema-dfirm-2009/shoreline/)
+| Collection | Holds | Docs |
+|---|---|---|
+| [FEMA Flood Zones, 2009](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/east-hampton-catalog/fema-dfirm-2009/flood-zones/collection.json) | Flood hazard zones from the Suffolk County Flood Insurance Rate Map effective September 25, 2009. | [README](flood-zones/README.md) · [AGENTS](flood-zones/AGENTS.md) |
+| [Limit of Moderate Wave Action, 2009](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/east-hampton-catalog/fema-dfirm-2009/limwa/collection.json) | The Limit of Moderate Wave Action (LiMWA) from the 2009 Suffolk County flood map. | [README](limwa/README.md) · [AGENTS](limwa/AGENTS.md) |
+| [Coastal Barrier Resources System Units](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/east-hampton-catalog/fema-dfirm-2009/cbrs-units/collection.json) | Coastal Barrier Resources System (CBRS) units, as the Town serves them with the 2009 flood map. | [README](cbrs-units/README.md) · [AGENTS](cbrs-units/AGENTS.md) |
+| [FIRM Shoreline, 2009](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/east-hampton-catalog/fema-dfirm-2009/shoreline/collection.json) | The shoreline from the 2009 Suffolk County flood map. | [README](shoreline/README.md) · [AGENTS](shoreline/AGENTS.md) |
 
 ## Coverage
 

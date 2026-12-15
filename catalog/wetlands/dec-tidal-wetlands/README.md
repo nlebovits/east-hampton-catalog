@@ -1,52 +1,44 @@
 # NYSDEC Tidal Wetlands
 
+[Open in data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/east-hampton-catalog/wetlands/dec-tidal-wetlands/collection.json) · [Source repository](https://github.com/nlebovits/east-hampton-catalog) · [Report a problem](https://github.com/nlebovits/east-hampton-catalog/issues) · [Hosting repository](https://source.coop/portolan-mirrors/east-hampton-catalog)
+
 Tidal wetlands mapped by NYSDEC, as the Town serves them. The column names refer to 1974. The category codes come from the [NYSDEC tidal wetland categories](https://dec.ny.gov/nature/waterbodies/wetlands/tidal/categories) page. Read [AGENTS.md](AGENTS.md) for the column meanings and tested queries.
 
-![East Hampton](https://img.shields.io/badge/East_Hampton-blue) ![wetlands](https://img.shields.io/badge/wetlands-blue) ![NYSDEC](https://img.shields.io/badge/NYSDEC-blue) ![NWI](https://img.shields.io/badge/NWI-blue)
+![East Hampton](https://img.shields.io/badge/East_Hampton-blue) ![Wetlands and Watercourses](https://img.shields.io/badge/Wetlands_and_Watercourses-blue)
 
 ## Spatial Coverage
 
-- **Bounding Box**: [-72.30167135698223, 40.9076569, -71.85267385035543, 41.139844225593464]
-
-## Temporal Coverage
-
-- **Start**: open
-- **End**: ongoing
+- **Bounding Box**: `[-72.3016709, 40.9076569, -71.852674, 41.139844]`
 
 ## Schema
 
 | Column | Type | Description |
 |--------|------|-------------|
+| geometry | binary | Feature geometry in EPSG:2263 (US survey feet). |
 | OBJECTID | int64 | ArcGIS object ID in the source layer. |
 | TWCAT74 | string | 1974 tidal wetland category. IM is Intertidal Marsh. HM is High Marsh or Salt Meadow. FM is Coastal Fresh Marsh. FC is Formerly Connected. SM is Coastal Shoals, Bars and Mudflats. LZ is Littoral Zone. AA is Adjacent Area. DS is Dredged Spoil. HL is a hole area with no tidal wetland, as TW_Desig states. |
 | ACREAGE74 | double | Area in acres, as the source records it. |
 | TW_Desig | string | The category name, as text. |
 | bbox | struct<xmin: double, ymin: double, xmax: double, ymax: double> | Bounding box of the geometry, for spatial filters. |
-| geometry | binary | Feature geometry in EPSG:2263 (US survey feet). |
 
 ## Files
 
-| File | Size | Checksum |
-|------|------|----------|
-| ./dec-tidal-wetlands.parquet | 3.1 MB | 122043c816d6... |
-| ./README.md | 3.3 KB | 1220af425aed... |
-| ./dec-tidal-wetlands.pmtiles | 865.8 KB | 1220f3be4cb0... |
-| ./styles/default.json | 1.2 KB | 1220bacb347a... |
-| ./dec-tidal-wetlands.thumb.jpg | 41.3 KB | 12204a75169b... |
+| File | Size |
+|---|---|
+| [dec-tidal-wetlands.parquet](https://data.source.coop/portolan-mirrors/east-hampton-catalog/wetlands/dec-tidal-wetlands/dec-tidal-wetlands.parquet) | 2.4 MB |
+| [dec-tidal-wetlands.pmtiles](https://data.source.coop/portolan-mirrors/east-hampton-catalog/wetlands/dec-tidal-wetlands/dec-tidal-wetlands.pmtiles) | 865.8 KB |
+| [styles/default.json](https://data.source.coop/portolan-mirrors/east-hampton-catalog/wetlands/dec-tidal-wetlands/styles/default.json) | 1.6 KB |
+| [dec-tidal-wetlands.thumb.jpg](https://data.source.coop/portolan-mirrors/east-hampton-catalog/wetlands/dec-tidal-wetlands/dec-tidal-wetlands.thumb.jpg) | 38.9 KB |
 
 ## Quick Start
 
 ```python
-import geopandas as gpd
+import duckdb
 
-gdf = gpd.read_parquet("./dec-tidal-wetlands.parquet")
-print(gdf.head())
+con = duckdb.connect()
+con.sql("INSTALL spatial; LOAD spatial;")
+print(con.sql("SELECT * FROM read_parquet('https://data.source.coop/portolan-mirrors/east-hampton-catalog/wetlands/dec-tidal-wetlands/dec-tidal-wetlands.parquet') LIMIT 5"))
 ```
-
-## STAC Metadata
-
-- **root**: `../../catalog.json`
-- **parent**: `../catalog.json`
 
 ## Source
 
@@ -54,7 +46,7 @@ print(gdf.head())
 
 ## Processing Notes
 
-Extracted from [ArcGIS layer 27](https://eh-gis.ehamptonny.gov/arcgis/rest/services/MapServiceForOpenGov/MapServer/27) of the Town's MapServiceForOpenGov service on 2026-10-15 with `portolan extract arcgis`. Kept in the source CRS, EPSG:2263. Removed columns that hold no data or that ArcGIS computes from the geometry: Shape, Area. Rows sorted on a Hilbert curve with gpio. Built by `tools/build_catalog.py` in [nlebovits/east-hampton-catalog](https://github.com/nlebovits/east-hampton-catalog).
+Extracted from [ArcGIS layer 27](https://eh-gis.ehamptonny.gov/arcgis/rest/services/MapServiceForOpenGov/MapServer/27) of the Town's MapServiceForOpenGov service on 2026-12-15 with `portolan extract arcgis`. Kept in the source CRS, EPSG:2263. Removed columns that hold no data or that ArcGIS computes from the geometry: Shape, Area. Rows sorted on a Hilbert curve with gpio. Built by `tools/build_catalog.py` in [nlebovits/east-hampton-catalog](https://github.com/nlebovits/east-hampton-catalog).
 
 ## Attribution
 
@@ -70,7 +62,7 @@ Nissim Lebovits <nissim@radiant.earth>
 
 ## Known Issues
 
-The Town publishes no license for the service. See [LICENSE.md](LICENSE.md). The service description states that it "contains draft data that may be incomplete". Text columns hold a single space where the source has no value.
+LZ, AA, and HL rows cover 81,100 of the 89,024 acres in the layer. LZ is open water and AA is regulated upland. HL marks holes with no tidal wetland. Exclude them before you total tidal wetland area.
 
 ---
 

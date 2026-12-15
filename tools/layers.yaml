@@ -8,7 +8,7 @@
 # a link, or measured from the data. See catalog/AGENTS.md for the queries.
 
 source_service: https://eh-gis.ehamptonny.gov/arcgis/rest/services/MapServiceForOpenGov/MapServer
-extracted: "2026-10-15"
+
 public_page: https://source.coop/portolan-mirrors/east-hampton-catalog
 license_url: https://source.coop/portolan-mirrors/east-hampton-catalog/LICENSE.md
 
@@ -67,7 +67,7 @@ catalog:
   id: east-hampton-catalog
   title: Town of East Hampton, NY GIS Layers
   description: >-
-    A mirror of 38 layers from the Town of East Hampton, New York
+    A mirror of {collections} layers from the Town of East Hampton, New York
     [MapServiceForOpenGov](https://eh-gis.ehamptonny.gov/arcgis/rest/services/MapServiceForOpenGov/MapServer)
     ArcGIS service: zoning and overlay districts, wetlands, coastal
     management areas, FEMA flood zones, trails, and conservation easements.
@@ -78,24 +78,20 @@ catalog:
     [AGENTS.md](AGENTS.md) before you query it.
   keywords: [East Hampton, Suffolk County, New York, Long Island, zoning, wetlands, coastal management, flood zones]
   processing_notes: >-
-    Extracted on 2026-10-15 with `portolan extract arcgis` (portolan-cli
-    0.8.0). 38 of the service's 53 feature layers are mirrored. The mirror
+    Extracted on {extracted} with `portolan extract arcgis` (portolan-cli {cli_version}). {collections} of the service's 53 feature layers are mirrored. The mirror
     omits the tax parcel layers (EHTaxMap, AHO & LBO, and the parcel-shaped
     Town property layers 70 to 75) because the Suffolk County Real Property
     Tax Service Agency holds the parcel linework copyright. It omits Building
     Footprints and Pool Points because they derive from licensed Pictometry
     imagery. It omits duplicate layers (81, 37, 80) and layers the Town
-    marks as not georeferenced or draft (49, 50). The `--layers` filter of
-    portolan-cli 0.8.0 matches list positions, not layer IDs
-    ([portolan-cli#1003](https://github.com/portolan-sdi/portolan-cli/issues/1003)),
-    so the extraction passed list positions. Each collection's processing
+    marks as not georeferenced or draft (49, 50). Each collection's processing
     notes name its source layer. Thumbnails render each default style with
     chiitiler over the Esri World Light Gray Canvas basemap. Basemap sources:
     Esri, HERE, Garmin, © OpenStreetMap contributors, and the GIS user
     community.
   known_issues: >-
     The Town publishes no license for the service. See
-    [LICENSE.md](LICENSE.md). The service description states that it
+    [LICENSE.md](https://source.coop/portolan-mirrors/east-hampton-catalog/LICENSE.md). The service description states that it
     "contains draft data that may be incomplete". Text columns hold a
     single space where the source has no value.
 
@@ -125,8 +121,7 @@ subcatalogs:
     keywords: [Suffolk County, flood zones, FEMA, DFIRM]
     description: >-
       The Suffolk County Digital Flood Insurance Rate Map effective
-      September 25, 2009, as the Town serves it. The layers cover all of
-      Suffolk County, not only the Town.
+      September 25, 2009, as the Town serves it. Each layer extends across Suffolk County, beyond the Town.
   wetlands:
     title: Wetlands and Watercourses
     keywords: [East Hampton, wetlands, NYSDEC, NWI]
@@ -149,7 +144,7 @@ collections:
     title: Town Boundary
     producer: town
     description: >-
-      The boundary of the Town of East Hampton. The layer holds 2 polygons.
+      The boundary of the Town of East Hampton. The layer holds {rows} polygons.
     columns:
       OBJECTID: ArcGIS object ID in the source layer.
       Acres: Area in acres, as the Town computed it.
@@ -160,13 +155,14 @@ collections:
     group: base-layers
     title: Villages
     producer: town
+    checks:
+      id-is-zero: >-
+        SELECT ID FROM {data} WHERE ID IS DISTINCT FROM 0
     description: >-
-      The two incorporated villages that lie partly or fully in the Town:
-      East Hampton Village and Sag Harbor Village. Each village has its own
-      zoning code.
+      East Hampton Village and Sag Harbor Village, the incorporated villages that lie partly or fully in the Town. Each village has its own zoning code.
     columns:
       OBJECTID: ArcGIS object ID in the source layer.
-      ID: Unlabeled integer from the source. It is 0 in both rows.
+      ID: Unlabeled integer from the source. It is 0 in every row.
       Village: Village name.
       Area_Sq_Ft: Area in square feet, as the Town computed it.
       Perimeter: Perimeter in feet, as the Town computed it.
@@ -179,7 +175,7 @@ collections:
     producer: town
     description: >-
       The outline of Gardiners Island, in Gardiners Bay. The island is part
-      of the Town. The layer holds 13 polygons and no attributes.
+      of the Town. The layer holds {rows} polygons and no attributes.
     columns:
       OBJECTID: ArcGIS object ID in the source layer.
 
@@ -189,8 +185,7 @@ collections:
     title: Municipal Boundary Lines
     producer: town
     description: >-
-      Three boundary lines at the west end of the Town, each with a short
-      description.
+      Town boundary lines at the west end of the Town. `Descrip` names the towns on each side, with EH for East Hampton and SH for Southampton.
     columns:
       OBJECTID: ArcGIS object ID in the source layer.
       Descrip: The boundary the line marks, as the Town labels it.
@@ -200,9 +195,14 @@ collections:
     group: base-layers
     title: Fire Districts
     producer: town
+    measures:
+      districts: >-
+        SELECT count(DISTINCT ID) FROM {data}
+    checks:
+      id-range: >-
+        SELECT ID FROM {data} WHERE TRY_CAST(ID AS INTEGER) IS NULL OR TRY_CAST(ID AS INTEGER) NOT BETWEEN 10 AND 18
     description: >-
-      Fire districts and fire protection districts in the Town. Nine
-      districts appear in 11 polygons.
+      Fire districts and fire protection districts in the Town. {districts} districts appear in {rows} polygons.
     columns:
       OBJECTID: ArcGIS object ID in the source layer.
       ID: District number, 10 to 18, as the source records it.
@@ -216,8 +216,7 @@ collections:
     title: School Districts
     producer: town
     description: >-
-      School district boundaries in the Town. Five districts are named:
-      Amagansett, East Hampton, Montauk, Springs, and Wainscott. One polygon
+      School district boundaries in the Town, for the Amagansett, East Hampton, Montauk, Springs, and Wainscott districts. One polygon
       has no name.
     columns:
       OBJECTID: ArcGIS object ID in the source layer.
@@ -231,7 +230,7 @@ collections:
     title: Historic Districts
     producer: town
     description: >-
-      Four historic districts: Amagansett, Bluff Road, Montauk, and Springs.
+      The Amagansett, Bluff Road, Montauk, and Springs historic districts.
       The Town Code designates historic districts under
       [Article VII of Chapter 255](https://ecode360.com/10413761). The
       [Amagansett Historic District guidelines](https://ecode360.com/10416540)
@@ -251,13 +250,21 @@ collections:
     group: base-layers
     title: Waterbodies
     producer: town
+    measures:
+      named: >-
+        SELECT count(*) FILTER (WHERE trim(Name) <> '') FROM {data}
+      name_null: >-
+        SELECT count(*) FILTER (WHERE Name IS NULL) FROM {data}
+      acres_null: >-
+        SELECT count(*) FILTER (WHERE Acres IS NULL) FROM {data}
+      name_blank: >-
+        SELECT count(*) FILTER (WHERE Name = ' ') FROM {data}
     description: >-
-      Ponds, harbors, and other waterbodies in the Town. 142 of 195 polygons
-      carry a name.
+      Ponds, harbors, and other waterbodies in the Town. {named} of {rows} polygons have a name.
     columns:
       OBJECTID: ArcGIS object ID in the source layer.
-      Name: Waterbody name. Null for 53 polygons.
-      Acres: Area in acres, as the Town computed it. Null for 32 polygons.
+      Name: Waterbody name. Null for {name_null} polygons and a single space for {name_blank}.
+      Acres: Area in acres, as the Town computed it. Null for {acres_null} polygons.
     drop: [Area]
 
   # --------------------------------------------------------------------- zoning
@@ -266,8 +273,12 @@ collections:
     group: zoning
     title: Zoning Districts
     producer: town
+        # Vale rules to switch off in this collection's AGENTS.md, with the
+    # reason. A comment toggle works only for the org's local styles.
+    prose_exceptions:
+      Portolan-Voice.AffirmativeNegativeEcho: quotes the Town's "This is not the official zoning"
     description: >-
-      Use districts of the Town, 458 polygons. The Town states: "It
+      Use districts of the Town, {rows} polygons. The Town states: "It
       was created by combining the parcel boundaries within a region
       demarcated by the zoning lines ... This is not the official zoning for
       the Town ... The Towns legal zoning is represented on the official
@@ -288,7 +299,7 @@ collections:
     title: Harbor Protection Overlay District
     producer: town
     description: >-
-      The Harbor Protection Overlay District (HPOD), 26 polygons. The Town
+      The Harbor Protection Overlay District (HPOD), {rows} polygons. The Town
       Code sets out the district in
       [§§ 255-3-70 to 255-3-75](https://ecode360.com/10414408). The original
       enacting law is
@@ -321,22 +332,30 @@ collections:
     group: zoning
     title: Agricultural Overlay District
     producer: town
+    measures:
+      area_null: >-
+        SELECT count(*) FILTER (WHERE Area_Sq_Ft IS NULL) FROM {data}
+      acres_null: >-
+        SELECT count(*) FILTER (WHERE Acres IS NULL) FROM {data}
     description: >-
-      The Agricultural Overlay District, 20 polygons. Under
+      The Agricultural Overlay District, {rows} polygons. Under
       [§ 255-3-30](https://ecode360.com/10414408) of the Town Code, its
       purpose is "to reasonably control and, to the extent possible, prevent
       the unnecessary loss of those currently open lands within the Town
       containing large and contiguous areas of prime agricultural soils".
     columns:
       OBJECTID: ArcGIS object ID in the source layer.
-      Area_Sq_Ft: Area in square feet, as the Town computed it. Null in 1 row.
-      Acres: Area in acres, as the Town computed it. Null in 1 row.
+      Area_Sq_Ft: Area in square feet, as the Town computed it. Null in {area_null} of {rows} rows.
+      Acres: Area in acres, as the Town computed it. Null in {acres_null} of {rows} rows.
 
   - id: recreational-overlay
     layer: 68
     group: zoning
     title: Recreational Overlay District
     producer: town
+    checks:
+      one-polygon: >-
+        SELECT n FROM (SELECT count(*) AS n FROM {data}) WHERE n <> 1
     description: >-
       The Recreational Overlay District (ROD), one polygon. Town Code
       [§ 255-5-50](https://ecode360.com/10414858) lets the Planning Board
@@ -358,6 +377,15 @@ collections:
     group: zoning
     title: Special Groundwater Protection Areas
     producer: town
+    checks:
+      name-is-sgpa: >-
+        SELECT NAME FROM {data} WHERE NAME IS DISTINCT FROM 'SGPA'
+      agency-is-lirp: >-
+        SELECT AGENCY FROM {data} WHERE AGENCY IS DISTINCT FROM 'Long Island Regional Planning'
+      date-is-3-19-93: >-
+        SELECT DATE_ FROM {data} WHERE DATE_ IS DISTINCT FROM '3-19-93'
+      region-is-1: >-
+        SELECT REGION FROM {data} WHERE CAST(REGION AS VARCHAR) IS DISTINCT FROM '1'
     description: >-
       Special Groundwater Protection Areas (SGPA) in and near the Town. New
       York State designated the Long Island SGPAs under
@@ -367,12 +395,12 @@ collections:
     columns:
       OBJECTID: ArcGIS object ID in the source layer.
       LOCATION: Area name. South Fork or Hither Hills.
-      NAME: Designation type. The value is SGPA in both rows.
+      NAME: Designation type. The value is SGPA in every row.
       AGENCY: >-
         Agency, as the source records it. The value is "Long Island Regional
-        Planning" in both rows.
-      DATE_: Date, as text in M-D-YY form. The value is 3-19-93 in both rows.
-      REGION: Region label from the source. The value is 1 in both rows.
+        Planning" in every row.
+      DATE_: Date, as text in M-D-YY form. The value is 3-19-93 in every row.
+      REGION: Region label from the source. The value is 1 in every row.
       REASON: Reason for the designation, as the source records it.
 
   - id: groundwater-zone-v
@@ -380,6 +408,9 @@ collections:
     group: zoning
     title: Hydrogeologic Zone V
     producer: town
+    checks:
+      one-polygon: >-
+        SELECT n FROM (SELECT count(*) AS n FROM {data}) WHERE n <> 1
     description: >-
       Hydrogeologic Zone V, one polygon in the west of the Town. The Town's
       Local Waterfront Revitalization Program
@@ -396,6 +427,9 @@ collections:
     group: zoning
     title: Critical Environmental Areas
     producer: town
+    checks:
+      region-is-1: >-
+        SELECT REGION FROM {data} WHERE CAST(REGION AS VARCHAR) IS DISTINCT FROM '1'
     description: >-
       Critical Environmental Areas (CEA) designated under the State
       Environmental Quality Review Act, in and near the Town. The
@@ -419,7 +453,7 @@ collections:
     description: >-
       Shoreline segments of the Coastal Erosion Overlay District, which the
       Town Code sets out in [§ 255-3-80](https://ecode360.com/10414408) and
-      the sections after it. Each segment carries one of four zones. The
+      the sections after it. Each segment lies in one of four zones. The
       zone definitions come from the legend of the Town's
       [Use District Map](https://ehamptonny.gov/DocumentCenter/View/1427/LegendRevisions-Sheet-PDF).
     columns:
@@ -437,8 +471,13 @@ collections:
     group: coastal
     title: Coastal Erosion Hazard Area Line
     producer: town
+    checks:
+      town-is-east-hampton: >-
+        SELECT TOWN FROM {data} WHERE TOWN IS DISTINCT FROM 'East Hampton'
+      county-is-suffolk: >-
+        SELECT COUNTY FROM {data} WHERE COUNTY IS DISTINCT FROM 'Suffolk'
     description: >-
-      The Coastal Erosion Hazard Area (CEHA) line, 61 segments. CEHA is the
+      The Coastal Erosion Hazard Area (CEHA) line, {rows} segments. CEHA is the
       State designation under Article 34 of the Environmental Conservation
       Law and 6 NYCRR Part 505. The Town's local erosion law is
       [Appendix G](https://dos.ny.gov/town-east-hampton-appendix-g-local-erosion-law)
@@ -460,6 +499,9 @@ collections:
     group: coastal
     title: LWRP Reach Boundaries
     producer: town
+    checks:
+      reach-ids: >-
+        SELECT ID FROM {data} WHERE ID IS NULL OR ID NOT IN (SELECT 'REACH ' || i FROM range(1, 13) AS r(i))
     description: >-
       The geographic reaches of the Town's
       [Local Waterfront Revitalization Program](https://dos.ny.gov/location/town-east-hampton-local-waterfront-revitalization-program)
@@ -477,22 +519,28 @@ collections:
     group: coastal
     title: Significant Coastal Fish and Wildlife Habitats
     producer: town
+    
+    measures:
+      state_names: >-
+        SELECT count(DISTINCT NAME) FILTER (WHERE trim(NAME) <> '') FROM {data}
+      state_codes: >-
+        SELECT count(DISTINCT SCFWH) FILTER (WHERE SCFWH <> '0') FROM {data}
+      local_names: >-
+        SELECT count(DISTINCT LOCALLYSIG) FILTER (WHERE trim(LOCALLYSIG) <> '') FROM {data}
     description: >-
       Significant Coastal Fish and Wildlife Habitats (SCFWH) in the Town.
       The [NYS Department of State](https://dos.ny.gov/significant-coastal-fish-wildlife-habitats)
       designates these habitats and publishes a narrative for each one.
       [LWRP Section III](https://docs.dos.ny.gov/opd-lwrp/LWRP/East%20Hampton_T/Original/LWRP/Section%20III.pdf)
-      lists sixteen State habitats in the Town and five habitats that the
-      Town designated as locally significant.
+      lists sixteen State habitats in the Town and five habitats that the Town designated itself. The layer holds {state_names} State habitat names under {state_codes} habitat codes, and {local_names} Town-designated habitats.
     columns:
       OBJECTID: ArcGIS object ID in the source layer.
-      NAME: State habitat name. A single space for a locally significant habitat.
+      NAME: State habitat name. A single space for a Town-designated habitat.
       TXT: The habitat name without spaces, for example NapeagueBeach.
       SCFWH: >-
-        State habitat code, for example EH-3. The value is 0 for a locally
-        significant habitat.
+        State habitat code, for example EH-3. The value is 0 for a Town-designated habitat.
       LOCALLYSIG: >-
-        Name of a locally significant habitat. A single space for a State
+        Name of a Town-designated habitat. A single space for a State
         habitat.
       Area_Sq_Ft: Area in square feet, as the Town computed it.
       Acres: Area in acres, as the Town computed it.
@@ -502,16 +550,22 @@ collections:
     group: coastal
     title: Ecological Complexes
     producer: town
+    measures:
+      named: >-
+        SELECT count(*) FILTER (WHERE trim(HABITATNAM) <> '') FROM {data}
+      unnamed: >-
+        SELECT count(*) FILTER (WHERE HABITATNAM = ' ') FROM {data}
+    checks:
+      named-complexes: >-
+        SELECT HABITATNAM FROM {data} WHERE trim(HABITATNAM) <> '' AND trim(HABITATNAM) NOT IN ('Atlantic Double Dunes Complex', 'SH Isl Harbor Bays Complex', 'Gardiners Island Complex', 'Montauk Complex')
     description: >-
-      Boundary lines of ecological complexes. Four of the 11 lines carry a
-      name: Atlantic Double Dunes, Shelter Island Harbor Bays, Gardiners
-      Island, and Montauk.
+      Boundary lines of ecological complexes. {named} of the {rows} lines have a name. The source spells them Atlantic Double Dunes Complex, SH Isl Harbor Bays Complex, Gardiners Island Complex, and Montauk Complex.
       [LWRP Section III](https://docs.dos.ny.gov/opd-lwrp/LWRP/East%20Hampton_T/Original/LWRP/Section%20III.pdf)
       takes the ecological complexes from a 1991 U.S. Fish and Wildlife
       Service study.
     columns:
       OBJECTID: ArcGIS object ID in the source layer.
-      HABITATNAM: Complex name. A single space for 7 unnamed lines.
+      HABITATNAM: Complex name, with a trailing space. A single space for {unnamed} unnamed lines.
 
   - id: scfwh-coastal-boundary
     layer: 20
@@ -519,8 +573,7 @@ collections:
     title: SCFWH Coastal Boundary
     producer: town
     description: >-
-      Three coastal boundary lines from the Town's LWRP habitat group. The
-      layer has no attributes.
+      Coastal boundary lines from the Town's LWRP habitat group. The layer has no attributes.
     columns:
       OBJECTID: ArcGIS object ID in the source layer.
     known_issues: >-
@@ -532,9 +585,15 @@ collections:
     group: fema-dfirm-2009
     title: FEMA Flood Zones, 2009
     producer: fema
+    measures:
+      open_water: >-
+        SELECT count(*) FILTER (WHERE FLD_ZONE = 'OPEN WATER') FROM {data}
+    checks:
+      zone-values: >-
+        SELECT FLD_ZONE FROM {data} WHERE FLD_ZONE IS NULL OR FLD_ZONE NOT IN ('A', 'AE', 'AO', 'V', 'VE', '0.2 PCT ANNUAL CHANCE FLOOD HAZARD', 'OPEN WATER')
     description: >-
       Flood hazard zones from the Suffolk County Flood Insurance Rate Map
-      effective September 25, 2009. The layer covers all of Suffolk County.
+      effective September 25, 2009. The layer extends across Suffolk County, beyond the Town.
       FEMA publishes the current flood zones in the
       [National Flood Hazard Layer](https://www.fema.gov/flood-maps/national-flood-hazard-layer).
       Use it for any flood insurance or permit question.
@@ -543,8 +602,7 @@ collections:
       FLD_ZONE: >-
         Flood zone. A, AE, AO, V, and VE are Special Flood Hazard Areas, the
         1-percent-annual-chance flood. V and VE also carry wave action. "0.2
-        PCT ANNUAL CHANCE FLOOD HAZARD" lies between the 1-percent and
-        0.2-percent-annual-chance floods. See the
+        PCT ANNUAL CHANCE FLOOD HAZARD" lies between the 1-percent and 0.2-percent-annual-chance floods. {open_water} rows hold OPEN WATER. See the
         [FEMA flood zone glossary](https://www.fema.gov/about/glossary/flood-zones).
       SFHA_TF: T when the zone is a Special Flood Hazard Area, F otherwise.
       STATIC_BFE: Base flood elevation. -9999 means no value.
@@ -560,8 +618,7 @@ collections:
       The Limit of Moderate Wave Action (LiMWA) from the 2009 Suffolk County
       flood map. FEMA describes the LiMWA as "the approximate landward limit
       of the 1.5 foot breaking wave"
-      ([FEMA IS-727](https://emilms.fema.gov/is_0727/groups/48.html)). The
-      layer covers all of Suffolk County.
+      ([FEMA IS-727](https://emilms.fema.gov/is_0727/groups/48.html)). The layer extends across Suffolk County, beyond the Town.
     columns:
       OBJECTID: ArcGIS object ID in the source layer.
       LIMWA_ID: FEMA feature identifier.
@@ -575,7 +632,7 @@ collections:
     producer: usfws_cbrs
     description: >-
       Coastal Barrier Resources System (CBRS) units, as the Town serves them
-      with the 2009 flood map. The layer covers all of Suffolk County. The
+      with the 2009 flood map. The layer extends across Suffolk County, beyond the Town. The
       U.S. Fish and Wildlife Service publishes the
       [current CBRS units](https://www.fws.gov/program/coastal-barrier-resources-act).
     columns:
@@ -599,8 +656,7 @@ collections:
     title: FIRM Shoreline, 2009
     producer: fema
     description: >-
-      The shoreline from the 2009 Suffolk County flood map. The layer covers
-      all of Suffolk County.
+      The shoreline from the 2009 Suffolk County flood map. The layer extends across Suffolk County, beyond the Town.
     columns:
       OBJECTID: ArcGIS object ID in the source layer.
       V_DATM_LID: Vertical datum, NAVD88 or a single space.
@@ -638,7 +694,7 @@ collections:
     title: Upland Areas
     producer: town
     description: >-
-      Upland areas from the Town's "Town Wetlands" group, 58 polygons. The
+      Upland areas from the Town's "Town Wetlands" group, {rows} polygons. The
       layer has no attributes.
     columns:
       OBJECTID: ArcGIS object ID in the source layer.
@@ -650,6 +706,11 @@ collections:
     group: wetlands
     title: NYSDEC Tidal Wetlands
     producer: nysdec
+    measures:
+      open_acres: >-
+        SELECT round(sum(ST_Area(geometry)) FILTER (WHERE TWCAT74 IN ('LZ', 'AA', 'HL')) / 43560)::BIGINT FROM {data}
+      total_acres: >-
+        SELECT round(sum(ST_Area(geometry)) / 43560)::BIGINT FROM {data}
     description: >-
       Tidal wetlands mapped by NYSDEC, as the Town serves them. The column
       names refer to 1974. The category codes come from the
@@ -666,12 +727,21 @@ collections:
       ACREAGE74: Area in acres, as the source records it.
       TW_Desig: The category name, as text.
     drop: [Area]
+    known_issues: >-
+      LZ, AA, and HL rows cover {open_acres} of the {total_acres} acres in
+      the layer. LZ is open water and AA is regulated upland. HL marks holes with no tidal wetland. Exclude them before you total tidal wetland area.
 
   - id: dec-freshwater-wetlands
     layer: 28
     group: wetlands
     title: NYSDEC Freshwater Wetlands
     producer: nysdec
+    measures:
+      class_zero: >-
+        SELECT count(*) FILTER (WHERE CLASS = '0') FROM {data}
+    checks:
+      class-range: >-
+        SELECT CLASS FROM {data} WHERE CLASS IS NULL OR CLASS NOT IN ('0', '1', '2', '3')
     description: >-
       Freshwater wetlands that NYSDEC mapped, as the Town serves them. NYSDEC
       [classifies](https://dec.ny.gov/nature/waterbodies/wetlands/freshwater-wetlands-program/conserve)
@@ -683,7 +753,7 @@ collections:
       OBJECTID: ArcGIS object ID in the source layer.
       WETID: NYSDEC wetland identifier.
       Acres: Area in acres, as the Town computed it.
-      CLASS: NYSDEC wetland class, 1 to 4. One row holds 0.
+      CLASS: NYSDEC wetland class, stored as text. NYSDEC defines classes 1 to 4. This layer holds 1, 2, and 3, and {class_zero} of {rows} rows hold 0.
     drop: [AREA]
 
   - id: nwi-wetlands
@@ -691,6 +761,13 @@ collections:
     group: wetlands
     title: National Wetlands Inventory
     producer: usfws_nwi
+    measures:
+      attr_u: >-
+        SELECT count(*) FILTER (WHERE ATTRIBUTE = 'U') FROM {data}
+      mu_acres: >-
+        SELECT round(sum(ST_Area(geometry)) FILTER (WHERE left(ATTRIBUTE, 1) IN ('M', 'U')) / 43560)::BIGINT FROM {data}
+      total_acres: >-
+        SELECT round(sum(ST_Area(geometry)) / 43560)::BIGINT FROM {data}
     description: >-
       National Wetlands Inventory (NWI) polygons, clipped by the Town to the
       Town area. The ATTRIBUTE column is a Cowardin classification code. The
@@ -705,8 +782,7 @@ collections:
       Acres: Area in acres, as the Town computed it.
     drop: [AREA]
     known_issues: >-
-      173 rows hold the ATTRIBUTE value U. The NWI code list does not define
-      U as a wetland class, and the Town does not explain it.
+      {attr_u} rows hold the ATTRIBUTE value U. The NWI code list does not define U as a wetland class, and the Town does not explain it. Marine (M) and U rows cover {mu_acres} of the {total_acres} acres in the layer. The Marine system is open ocean in the Cowardin classification. Exclude M and U before you total wetland area.
 
   # --------------------------------------------------------------- conservation
   - id: scenic-conservation-easements
@@ -715,8 +791,7 @@ collections:
     title: Scenic and Conservation Easements
     producer: town
     description: >-
-      Scenic and conservation easements that the Town digitized, 1,410
-      polygons. The Town's
+      Scenic and conservation easements that the Town digitized, {rows} polygons. The Town's
       [Community Preservation Fund plan](https://ehamptonny.gov/DocumentCenter/View/1198/The-Community-Preservation-Fund-Project-Plan-PDF)
       lists scenic and conservation easements among its preservation tools.
       The layer has no attributes.
@@ -729,7 +804,7 @@ collections:
     title: Protected Vegetation Buffer Areas
     producer: town
     description: >-
-      Protected vegetation buffer areas that the Town digitized, 23 polygons.
+      Protected vegetation buffer areas that the Town digitized, {rows} polygons.
       The layer has no attributes.
     columns:
       OBJECTID: ArcGIS object ID in the source layer.
@@ -739,23 +814,35 @@ collections:
     group: conservation
     title: Trails
     producer: town
+    
+    measures:
+      name_null: >-
+        SELECT count(*) FILTER (WHERE Trail_Name IS NULL) FROM {data}
+      blaz_distinct: >-
+        SELECT count(DISTINCT Trail_Blaz) FROM {data}
+      type_null: >-
+        SELECT count(*) FILTER (WHERE Trail_Type IS NULL) FROM {data}
+      type_blank: >-
+        SELECT count(*) FILTER (WHERE trim(Trail_Type) = '') FROM {data}
+    checks:
+      status-values: >-
+        SELECT Trail_Stat FROM {data} WHERE Trail_Stat NOT IN ('Open', 'Closed', 'NotPublic', 'Proposed', 'Trial', 'Other')
     description: >-
-      Trails, dirt roads, and paths in the Town, 1,108 segments. The Town
-      states that it collected the data from 2012 and that the data "is thus
-      considered DRAFT and constantly evolving". The Town's
+      Trails, dirt roads, and paths in the Town, {rows} segments. The Town
+      states that it collected the data from 2012. It calls the data "DRAFT" and says the data keeps changing. The Town's
       [Trail Maps](https://www.ehamptonny.gov/532/Trail-Maps) page has the
       printed trail guides.
     columns:
       OBJECTID: ArcGIS object ID in the source layer.
-      Trail_Name: Trail name. Null for 230 segments.
+      Trail_Name: Trail name. Null for {name_null} segments.
       Trail_Loca: Trail location or area name.
-      Trail_Type: Trail type, for example Hiking Trail or Dirt Road.
+      Trail_Type: Trail type, for example Hiking Trail or Dirt Road. Null for {type_null} segments and blank text for {type_blank}.
       Trail_Blaz: Blaze color and shape, as free text.
       Trail_Stat: Status. Open, Closed, NotPublic, Proposed, Trial, or Other.
       Miles: Segment length in miles.
       Feet: Segment length in feet.
     known_issues: >-
-      Trail_Blaz is free text. It holds 91 distinct values with
+      Trail_Blaz is free text. It holds {blaz_distinct} distinct values with
       inconsistent spelling and some junk values.
 
   - id: soils
@@ -763,6 +850,12 @@ collections:
     group: conservation
     title: Soils
     producer: nrcs
+    measures:
+      mfb: >-
+        SELECT count(*) FILTER (WHERE MUSYM = 'MfB') FROM {data}
+    checks:
+      mfb-second-most-common: >-
+        SELECT MUSYM, r FROM (SELECT MUSYM, rank() OVER (ORDER BY count(*) DESC) AS r FROM {data} GROUP BY MUSYM) WHERE MUSYM = 'MfB' AND r <> 2
     description: >-
       Soil map units in the Town, from the USDA soil survey of Suffolk County
       (survey area NY103). The
@@ -777,7 +870,7 @@ collections:
     drop: [AREA]
     known_issues: >-
       MfA and MfB are not in the current NY103 soil survey legend. MfB is
-      the second most common symbol in the layer, with 77 polygons. The Town
+      the second most common symbol in the layer, with {mfb} polygons. The Town
       layer can predate the current survey.
 
   - id: pep-cnras

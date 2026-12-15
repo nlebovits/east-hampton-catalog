@@ -1,51 +1,43 @@
 # Peconic Estuary Critical Natural Resource Areas
 
+[Open in data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/east-hampton-catalog/conservation/pep-cnras/collection.json) · [Source repository](https://github.com/nlebovits/east-hampton-catalog) · [Report a problem](https://github.com/nlebovits/east-hampton-catalog/issues) · [Hosting repository](https://source.coop/portolan-mirrors/east-hampton-catalog)
+
 Critical Natural Resource Areas (CNRA) of the [Peconic Estuary Partnership](https://www.peconicestuary.org/). The Partnership's management plan uses CNRAs to protect high quality habitats. The layer covers the whole estuary, not only the Town. Read [AGENTS.md](AGENTS.md) for the column meanings and tested queries.
 
-![East Hampton](https://img.shields.io/badge/East_Hampton-blue) ![conservation](https://img.shields.io/badge/conservation-blue) ![trails](https://img.shields.io/badge/trails-blue) ![soils](https://img.shields.io/badge/soils-blue) ![Peconic Estuary](https://img.shields.io/badge/Peconic_Estuary-blue)
+![East Hampton](https://img.shields.io/badge/East_Hampton-blue) ![Conservation and Recreation](https://img.shields.io/badge/Conservation_and_Recreation-blue)
 
 ## Spatial Coverage
 
-- **Bounding Box**: [-72.88572343270343, 40.8560519, -71.8257616186631, 41.20762327153205]
-
-## Temporal Coverage
-
-- **Start**: open
-- **End**: ongoing
+- **Bounding Box**: `[-72.8857229, 40.8560519, -71.825762, 41.2076229]`
 
 ## Schema
 
 | Column | Type | Description |
 |--------|------|-------------|
+| geometry | binary | Feature geometry in EPSG:2263 (US survey feet). |
 | OBJECTID | int64 | ArcGIS object ID in the source layer. |
 | SITENAME | string | Site name. |
 | LABEL | string | Map label number, as text. |
 | bbox | struct<xmin: double, ymin: double, xmax: double, ymax: double> | Bounding box of the geometry, for spatial filters. |
-| geometry | binary | Feature geometry in EPSG:2263 (US survey feet). |
 
 ## Files
 
-| File | Size | Checksum |
-|------|------|----------|
-| ./pep-cnras.parquet | 37.2 KB | 1220c106f595... |
-| ./README.md | 3.0 KB | 122053444700... |
-| ./pep-cnras.pmtiles | 18.4 KB | 1220361111c0... |
-| ./styles/default.json | 715 B | 122005a6f282... |
-| ./pep-cnras.thumb.jpg | 52.1 KB | 122007f0448f... |
+| File | Size |
+|---|---|
+| [pep-cnras.parquet](https://data.source.coop/portolan-mirrors/east-hampton-catalog/conservation/pep-cnras/pep-cnras.parquet) | 31.1 KB |
+| [pep-cnras.pmtiles](https://data.source.coop/portolan-mirrors/east-hampton-catalog/conservation/pep-cnras/pep-cnras.pmtiles) | 18.5 KB |
+| [styles/default.json](https://data.source.coop/portolan-mirrors/east-hampton-catalog/conservation/pep-cnras/styles/default.json) | 1.7 KB |
+| [pep-cnras.thumb.jpg](https://data.source.coop/portolan-mirrors/east-hampton-catalog/conservation/pep-cnras/pep-cnras.thumb.jpg) | 43.7 KB |
 
 ## Quick Start
 
 ```python
-import geopandas as gpd
+import duckdb
 
-gdf = gpd.read_parquet("./pep-cnras.parquet")
-print(gdf.head())
+con = duckdb.connect()
+con.sql("INSTALL spatial; LOAD spatial;")
+print(con.sql("SELECT * FROM read_parquet('https://data.source.coop/portolan-mirrors/east-hampton-catalog/conservation/pep-cnras/pep-cnras.parquet') LIMIT 5"))
 ```
-
-## STAC Metadata
-
-- **root**: `../../catalog.json`
-- **parent**: `../catalog.json`
 
 ## Source
 
@@ -53,7 +45,7 @@ print(gdf.head())
 
 ## Processing Notes
 
-Extracted from [ArcGIS layer 24](https://eh-gis.ehamptonny.gov/arcgis/rest/services/MapServiceForOpenGov/MapServer/24) of the Town's MapServiceForOpenGov service on 2026-10-15 with `portolan extract arcgis`. Kept in the source CRS, EPSG:2263. Removed columns that hold no data or that ArcGIS computes from the geometry: Shape. Rows sorted on a Hilbert curve with gpio. Built by `tools/build_catalog.py` in [nlebovits/east-hampton-catalog](https://github.com/nlebovits/east-hampton-catalog).
+Extracted from [ArcGIS layer 24](https://eh-gis.ehamptonny.gov/arcgis/rest/services/MapServiceForOpenGov/MapServer/24) of the Town's MapServiceForOpenGov service on 2026-12-15 with `portolan extract arcgis`. Kept in the source CRS, EPSG:2263. Removed columns that hold no data or that ArcGIS computes from the geometry: Shape. Rows sorted on a Hilbert curve with gpio. Built by `tools/build_catalog.py` in [nlebovits/east-hampton-catalog](https://github.com/nlebovits/east-hampton-catalog).
 
 ## Attribution
 
@@ -69,7 +61,7 @@ Nissim Lebovits <nissim@radiant.earth>
 
 ## Known Issues
 
-The Town publishes no license for the service. See [LICENSE.md](LICENSE.md). The service description states that it "contains draft data that may be incomplete". Text columns hold a single space where the source has no value.
+The catalog-wide caveats apply. Read the [terms](../../LICENSE.md) and the [catalog quirks](../../AGENTS.md#quirks-that-produce-silently-wrong-answers).
 
 ---
 

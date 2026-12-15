@@ -7,8 +7,12 @@
     {
       "rel": "root",
       "href": "../../catalog.json",
-      "type": "application/json",
-      "title": "Town of East Hampton, NY GIS Layers"
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
     },
     {
       "rel": "license",
@@ -20,12 +24,6 @@
       "href": "https://eh-gis.ehamptonny.gov/arcgis/rest/services/MapServiceForOpenGov/MapServer/17",
       "type": "text/html",
       "title": "Original source"
-    },
-    {
-      "rel": "parent",
-      "href": "../catalog.json",
-      "type": "application/json",
-      "title": "Zoning and Overlay Districts"
     },
     {
       "rel": "agents",
@@ -46,21 +44,52 @@
       "pmtiles:layers": [
         "groundwater-zone-v"
       ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/east-hampton-catalog/zoning/groundwater-zone-v/collection.json",
+      "type": "text/html",
+      "title": "Open in the Portolan browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/nlebovits/east-hampton-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/nlebovits/east-hampton-catalog/issues",
+      "type": "text/html",
+      "title": "Report a problem"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/east-hampton-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
     }
   ],
   "stac_extensions": [
     "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
     "https://stac-extensions.github.io/table/v1.2.0/schema.json",
     "https://stac-extensions.github.io/file/v2.1.0/schema.json",
-    "https://schemas.portolan-sdi.org/portolan/v0.2.0/schema.json",
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
     "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
   ],
-  "updated": "2026-10-15T11:43:49Z",
-  "geoparquet:geometry_type": "Polygon",
+  "updated": "2026-12-15T10:19:03Z",
+  "geoparquet:geometry_type": [
+    "Polygon"
+  ],
   "geoparquet:feature_count": 1,
   "table:row_count": 1,
   "table:primary_geometry": "geometry",
   "table:columns": [
+    {
+      "name": "geometry",
+      "type": "binary",
+      "description": "Feature geometry in EPSG:2263 (US survey feet)."
+    },
     {
       "name": "OBJECTID",
       "type": "int64",
@@ -80,11 +109,6 @@
       "name": "bbox",
       "type": "struct<xmin: double, ymin: double, xmax: double, ymax: double>",
       "description": "Bounding box of the geometry, for spatial filters."
-    },
-    {
-      "name": "geometry",
-      "type": "binary",
-      "description": "Feature geometry in EPSG:2263 (US survey feet)."
     }
   ],
   "pmtiles:min_zoom": 0,
@@ -106,7 +130,7 @@
           -72.288322,
           40.931751,
           -72.1704309,
-          41.02667905325563
+          41.026679
         ]
       ]
     },
@@ -141,28 +165,21 @@
     "groundwater-zone-v": {
       "href": "./groundwater-zone-v.parquet",
       "type": "application/vnd.apache.parquet",
-      "file:size": 8684,
-      "file:checksum": "12200a333505a7d65aaf9742e512d4985648775d5d6fb54f4d59788a9dfbd5e99718",
-      "proj:code": "EPSG:2263",
+      "title": "Hydrogeologic Zone V (GeoParquet)",
+      "description": "Every feature of ArcGIS layer 17, in EPSG:2263. `table:columns` describes each column.",
+      "file:size": 8438,
+      "file:checksum": "122099cb49fded54a8aba9e5881b6cd65dc4e0489dc0b7b40ac9ad2435f189ddf862",
       "roles": [
         "data"
-      ]
-    },
-    "documentation": {
-      "href": "./README.md",
-      "type": "text/markdown",
-      "file:size": 3143,
-      "file:checksum": "1220f22431a31c239b9c7f1b71c2f51be6be12a6aa715ad5a20480578e8bec8d5b19",
-      "roles": [
-        "documentation"
       ]
     },
     "groundwater-zone-v-tiles": {
       "href": "./groundwater-zone-v.pmtiles",
       "type": "application/vnd.pmtiles",
-      "title": "groundwater-zone-v (vector tiles)",
-      "file:size": 4028,
-      "file:checksum": "1220e367ca7d3900a7e65ab97e9bb9a06fd8ffc7d89fd453fcc93499f086e5b05905",
+      "title": "Hydrogeologic Zone V (vector tiles)",
+      "description": "PMTiles vector tiles of the same features, in Web Mercator, for web maps.",
+      "file:size": 4034,
+      "file:checksum": "12201483814c2765c733d76c51c4aa78dd07f3b98752d9f91127f109477ebb845389",
       "roles": [
         "visual"
       ]
@@ -171,8 +188,9 @@
       "href": "./styles/default.json",
       "type": "application/vnd.mapbox.style+json",
       "title": "Hydrogeologic Zone V",
+      "description": "Hydrogeologic Zone V in one color.",
       "file:size": 698,
-      "file:checksum": "1220e7c5cb31f457165d103347a30e0fe2195e8ff9bea96cceca2bcf070a39c33f45",
+      "file:checksum": "12200d0a7c5546b329dc7c151590691c0e3d0e7206ec6e05fa4f45302fab9395de06",
       "roles": [
         "style",
         "default"
@@ -181,11 +199,24 @@
     "thumbnail": {
       "href": "./groundwater-zone-v.thumb.jpg",
       "type": "image/jpeg",
-      "file:size": 58569,
-      "file:checksum": "1220073c3b4c774714513305801de0eac8406e297d4f71a65755df130e75387caf3e",
+      "title": "Hydrogeologic Zone V thumbnail",
+      "description": "Preview of the default style over the Esri World Light Gray Canvas basemap, rendered with chiitiler.",
+      "file:size": 62426,
+      "file:checksum": "122025699ab6d1ff8ea62cdcc481dc816bce49004cf777d0f760ccde6dfe8538a9db",
       "roles": [
         "thumbnail"
       ]
+    },
+    "documentation": {
+      "href": "./README.md",
+      "type": "text/markdown",
+      "roles": [
+        "documentation"
+      ],
+      "title": "Hydrogeologic Zone V README",
+      "description": "Description, schema, quick start, and provenance of this collection.",
+      "file:size": 3705,
+      "file:checksum": "1220cc1273621f7b5c0f4450329f644de834656d9488c85faa7934cbc4f2e7b53b13"
     }
   }
 }

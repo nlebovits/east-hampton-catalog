@@ -2,13 +2,17 @@
   "type": "Collection",
   "id": "zoning/water-recharge-overlay",
   "stac_version": "1.1.0",
-  "description": "The Water Recharge Overlay District (WROD), which limits clearing to protect groundwater recharge. The Town Code sets out the district in [§ 255-3-60](https://ecode360.com/10414408) and the sections after it. The Town also designated the district as a [Critical Environmental Area](https://extapps.dec.ny.gov/docs/permits_ej_operations_pdf/waterrechargeoverlay.pdf) effective February 12, 1988. Read [AGENTS.md](AGENTS.md) for the column meanings and tested queries.",
+  "description": "The Water Recharge Overlay District (WROD), which limits clearing to protect groundwater recharge. The Town Code sets out the district in [\u00a7 255-3-60](https://ecode360.com/10414408) and the sections after it. The Town also designated the district as a [Critical Environmental Area](https://extapps.dec.ny.gov/docs/permits_ej_operations_pdf/waterrechargeoverlay.pdf) effective February 12, 1988. Read [AGENTS.md](AGENTS.md) for the column meanings and tested queries.",
   "links": [
     {
       "rel": "root",
       "href": "../../catalog.json",
-      "type": "application/json",
-      "title": "Town of East Hampton, NY GIS Layers"
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
     },
     {
       "rel": "license",
@@ -20,12 +24,6 @@
       "href": "https://eh-gis.ehamptonny.gov/arcgis/rest/services/MapServiceForOpenGov/MapServer/15",
       "type": "text/html",
       "title": "Original source"
-    },
-    {
-      "rel": "parent",
-      "href": "../catalog.json",
-      "type": "application/json",
-      "title": "Zoning and Overlay Districts"
     },
     {
       "rel": "agents",
@@ -46,21 +44,52 @@
       "pmtiles:layers": [
         "water-recharge-overlay"
       ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/east-hampton-catalog/zoning/water-recharge-overlay/collection.json",
+      "type": "text/html",
+      "title": "Open in the Portolan browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/nlebovits/east-hampton-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/nlebovits/east-hampton-catalog/issues",
+      "type": "text/html",
+      "title": "Report a problem"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/east-hampton-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
     }
   ],
   "stac_extensions": [
     "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
     "https://stac-extensions.github.io/table/v1.2.0/schema.json",
     "https://stac-extensions.github.io/file/v2.1.0/schema.json",
-    "https://schemas.portolan-sdi.org/portolan/v0.2.0/schema.json",
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
     "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
   ],
-  "updated": "2026-10-15T11:43:49Z",
-  "geoparquet:geometry_type": "Polygon",
+  "updated": "2026-12-15T10:19:03Z",
+  "geoparquet:geometry_type": [
+    "Polygon"
+  ],
   "geoparquet:feature_count": 4,
   "table:row_count": 4,
   "table:primary_geometry": "geometry",
   "table:columns": [
+    {
+      "name": "geometry",
+      "type": "binary",
+      "description": "Feature geometry in EPSG:2263 (US survey feet)."
+    },
     {
       "name": "OBJECTID",
       "type": "int64",
@@ -80,11 +109,6 @@
       "name": "bbox",
       "type": "struct<xmin: double, ymin: double, xmax: double, ymax: double>",
       "description": "Bounding box of the geometry, for spatial filters."
-    },
-    {
-      "name": "geometry",
-      "type": "binary",
-      "description": "Feature geometry in EPSG:2263 (US survey feet)."
     }
   ],
   "pmtiles:min_zoom": 0,
@@ -103,10 +127,10 @@
     "spatial": {
       "bbox": [
         [
-          -72.28510747108754,
+          -72.2851069,
           40.950472,
           -71.9332419,
-          41.06736226807976
+          41.067362
         ]
       ]
     },
@@ -141,28 +165,21 @@
     "water-recharge-overlay": {
       "href": "./water-recharge-overlay.parquet",
       "type": "application/vnd.apache.parquet",
-      "file:size": 23614,
-      "file:checksum": "12208a85f5aec406e79bd0e224b7a7950fae7913e83a1cb817f8d1c675f861c65003",
-      "proj:code": "EPSG:2263",
+      "title": "Water Recharge Overlay District (GeoParquet)",
+      "description": "Every feature of ArcGIS layer 15, in EPSG:2263. `table:columns` describes each column.",
+      "file:size": 19534,
+      "file:checksum": "12209a0b98c49c703782ed6339ade3501d77d0fe62a9b083c09a76f67980f9cd9acb",
       "roles": [
         "data"
-      ]
-    },
-    "documentation": {
-      "href": "./README.md",
-      "type": "text/markdown",
-      "file:size": 3265,
-      "file:checksum": "122054e31b9a13b9144d53f1a49625a255d963e3e7f1fc5c5935c81f289d0191a36d",
-      "roles": [
-        "documentation"
       ]
     },
     "water-recharge-overlay-tiles": {
       "href": "./water-recharge-overlay.pmtiles",
       "type": "application/vnd.pmtiles",
-      "title": "water-recharge-overlay (vector tiles)",
-      "file:size": 10234,
-      "file:checksum": "1220d8425ce1f96bbad07288511ef1ff4da67f19f758bea0ca0f51abe3d980c1227a",
+      "title": "Water Recharge Overlay District (vector tiles)",
+      "description": "PMTiles vector tiles of the same features, in Web Mercator, for web maps.",
+      "file:size": 10242,
+      "file:checksum": "122064ae733574e490f4953a1e05b036a33b25694511aa405168bbb1a3899e94db67",
       "roles": [
         "visual"
       ]
@@ -171,6 +188,7 @@
       "href": "./styles/default.json",
       "type": "application/vnd.mapbox.style+json",
       "title": "Water Recharge Overlay District",
+      "description": "Water Recharge Overlay District in one color.",
       "file:size": 736,
       "file:checksum": "1220f4e332c0796d5b94086263325c95b25bdd6c4f00fa3235c4252148b02d92b3b4",
       "roles": [
@@ -181,11 +199,24 @@
     "thumbnail": {
       "href": "./water-recharge-overlay.thumb.jpg",
       "type": "image/jpeg",
-      "file:size": 34599,
-      "file:checksum": "1220ab6b3dfa50ad456d8319c1dce33ca6eb1964dab288ec5e7a212ff7356aa71e23",
+      "title": "Water Recharge Overlay District thumbnail",
+      "description": "Preview of the default style over the Esri World Light Gray Canvas basemap, rendered with chiitiler.",
+      "file:size": 38569,
+      "file:checksum": "12205abc8854ed68f4324ffc99c688ac29e239bbe07d6064394c95500ac1af717ef1",
       "roles": [
         "thumbnail"
       ]
+    },
+    "documentation": {
+      "href": "./README.md",
+      "type": "text/markdown",
+      "roles": [
+        "documentation"
+      ],
+      "title": "Water Recharge Overlay District README",
+      "description": "Description, schema, quick start, and provenance of this collection.",
+      "file:size": 3856,
+      "file:checksum": "12205cff1703fa08217b0fc641ec5fade970a8fac5e686fda6a4752c79c57f67601c"
     }
   }
 }

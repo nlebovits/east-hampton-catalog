@@ -1,22 +1,21 @@
 # Coastal Management
 
+[Open in data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/east-hampton-catalog/coastal/catalog.json) · [Source repository](https://github.com/nlebovits/east-hampton-catalog) · [Report a problem](https://github.com/nlebovits/east-hampton-catalog/issues) · [Hosting repository](https://source.coop/portolan-mirrors/east-hampton-catalog)
+
 ![East Hampton](https://img.shields.io/badge/East_Hampton-blue) ![coastal management](https://img.shields.io/badge/coastal_management-blue) ![LWRP](https://img.shields.io/badge/LWRP-blue) ![habitats](https://img.shields.io/badge/habitats-blue)
 
 The Coastal Erosion Overlay District, the State coastal erosion hazard line, and the habitats and reaches of the Town's Local Waterfront Revitalization Program.
 
 ## Collections
 
-### [coastal/ceha-line](coastal/coastal/ceha-line/)
-
-### [coastal/coastal-erosion-overlay](coastal/coastal/coastal-erosion-overlay/)
-
-### [coastal/ecological-complexes](coastal/coastal/ecological-complexes/)
-
-### [coastal/lwrp-reaches](coastal/coastal/lwrp-reaches/)
-
-### [coastal/scfwh-coastal-boundary](coastal/coastal/scfwh-coastal-boundary/)
-
-### [coastal/significant-coastal-habitats](coastal/coastal/significant-coastal-habitats/)
+| Collection | Holds | Docs |
+|---|---|---|
+| [Coastal Erosion Overlay District Zones](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/east-hampton-catalog/coastal/coastal-erosion-overlay/collection.json) | Shoreline segments of the Coastal Erosion Overlay District, which the Town Code sets out in § 255-3-80 and the sections after it. | [README](coastal-erosion-overlay/README.md) · [AGENTS](coastal-erosion-overlay/AGENTS.md) |
+| [Coastal Erosion Hazard Area Line](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/east-hampton-catalog/coastal/ceha-line/collection.json) | The Coastal Erosion Hazard Area (CEHA) line, 61 segments. | [README](ceha-line/README.md) · [AGENTS](ceha-line/AGENTS.md) |
+| [LWRP Reach Boundaries](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/east-hampton-catalog/coastal/lwrp-reaches/collection.json) | The geographic reaches of the Town's Local Waterfront Revitalization Program (LWRP). | [README](lwrp-reaches/README.md) · [AGENTS](lwrp-reaches/AGENTS.md) |
+| [Significant Coastal Fish and Wildlife Habitats](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/east-hampton-catalog/coastal/significant-coastal-habitats/collection.json) | Significant Coastal Fish and Wildlife Habitats (SCFWH) in the Town. | [README](significant-coastal-habitats/README.md) · [AGENTS](significant-coastal-habitats/AGENTS.md) |
+| [Ecological Complexes](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/east-hampton-catalog/coastal/ecological-complexes/collection.json) | Boundary lines of ecological complexes. | [README](ecological-complexes/README.md) · [AGENTS](ecological-complexes/AGENTS.md) |
+| [SCFWH Coastal Boundary](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/east-hampton-catalog/coastal/scfwh-coastal-boundary/collection.json) | Coastal boundary lines from the Town's LWRP habitat group. | [README](scfwh-coastal-boundary/README.md) · [AGENTS](scfwh-coastal-boundary/AGENTS.md) |
 
 ## Coverage
 

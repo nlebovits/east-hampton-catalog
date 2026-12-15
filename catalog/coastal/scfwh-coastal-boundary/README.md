@@ -1,49 +1,41 @@
 # SCFWH Coastal Boundary
 
-Three coastal boundary lines from the Town's LWRP habitat group. The layer has no attributes. Read [AGENTS.md](AGENTS.md) for the column meanings and tested queries.
+[Open in data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/east-hampton-catalog/coastal/scfwh-coastal-boundary/collection.json) · [Source repository](https://github.com/nlebovits/east-hampton-catalog) · [Report a problem](https://github.com/nlebovits/east-hampton-catalog/issues) · [Hosting repository](https://source.coop/portolan-mirrors/east-hampton-catalog)
 
-![East Hampton](https://img.shields.io/badge/East_Hampton-blue) ![coastal management](https://img.shields.io/badge/coastal_management-blue) ![LWRP](https://img.shields.io/badge/LWRP-blue) ![habitats](https://img.shields.io/badge/habitats-blue)
+Coastal boundary lines from the Town's LWRP habitat group. The layer has no attributes. Read [AGENTS.md](AGENTS.md) for the column meanings and tested queries.
+
+![East Hampton](https://img.shields.io/badge/East_Hampton-blue) ![Coastal Management](https://img.shields.io/badge/Coastal_Management-blue)
 
 ## Spatial Coverage
 
-- **Bounding Box**: [-72.272442, 40.923891775057186, -72.102528, 41.049748]
-
-## Temporal Coverage
-
-- **Start**: open
-- **End**: ongoing
+- **Bounding Box**: `[-72.272442, 40.9238919, -72.102528, 41.049748]`
 
 ## Schema
 
 | Column | Type | Description |
 |--------|------|-------------|
+| geometry | binary | Feature geometry in EPSG:2263 (US survey feet). |
 | OBJECTID | int64 | ArcGIS object ID in the source layer. |
 | bbox | struct<xmin: double, ymin: double, xmax: double, ymax: double> | Bounding box of the geometry, for spatial filters. |
-| geometry | binary | Feature geometry in EPSG:2263 (US survey feet). |
 
 ## Files
 
-| File | Size | Checksum |
-|------|------|----------|
-| ./scfwh-coastal-boundary.parquet | 18.9 KB | 122030e30c27... |
-| ./README.md | 2.6 KB | 1220a99b24c6... |
-| ./scfwh-coastal-boundary.pmtiles | 6.6 KB | 122053b9bcbd... |
-| ./styles/default.json | 598 B | 12207e446d1e... |
-| ./scfwh-coastal-boundary.thumb.jpg | 49.5 KB | 12208632b838... |
+| File | Size |
+|---|---|
+| [scfwh-coastal-boundary.parquet](https://data.source.coop/portolan-mirrors/east-hampton-catalog/coastal/scfwh-coastal-boundary/scfwh-coastal-boundary.parquet) | 16.1 KB |
+| [scfwh-coastal-boundary.pmtiles](https://data.source.coop/portolan-mirrors/east-hampton-catalog/coastal/scfwh-coastal-boundary/scfwh-coastal-boundary.pmtiles) | 6.6 KB |
+| [styles/default.json](https://data.source.coop/portolan-mirrors/east-hampton-catalog/coastal/scfwh-coastal-boundary/styles/default.json) | 598 B |
+| [scfwh-coastal-boundary.thumb.jpg](https://data.source.coop/portolan-mirrors/east-hampton-catalog/coastal/scfwh-coastal-boundary/scfwh-coastal-boundary.thumb.jpg) | 51.9 KB |
 
 ## Quick Start
 
 ```python
-import geopandas as gpd
+import duckdb
 
-gdf = gpd.read_parquet("./scfwh-coastal-boundary.parquet")
-print(gdf.head())
+con = duckdb.connect()
+con.sql("INSTALL spatial; LOAD spatial;")
+print(con.sql("SELECT * FROM read_parquet('https://data.source.coop/portolan-mirrors/east-hampton-catalog/coastal/scfwh-coastal-boundary/scfwh-coastal-boundary.parquet') LIMIT 5"))
 ```
-
-## STAC Metadata
-
-- **root**: `../../catalog.json`
-- **parent**: `../catalog.json`
 
 ## Source
 
@@ -51,7 +43,7 @@ print(gdf.head())
 
 ## Processing Notes
 
-Extracted from [ArcGIS layer 20](https://eh-gis.ehamptonny.gov/arcgis/rest/services/MapServiceForOpenGov/MapServer/20) of the Town's MapServiceForOpenGov service on 2026-10-15 with `portolan extract arcgis`. Kept in the source CRS, EPSG:2263. Removed columns that hold no data or that ArcGIS computes from the geometry: Shape. Rows sorted on a Hilbert curve with gpio. Built by `tools/build_catalog.py` in [nlebovits/east-hampton-catalog](https://github.com/nlebovits/east-hampton-catalog).
+Extracted from [ArcGIS layer 20](https://eh-gis.ehamptonny.gov/arcgis/rest/services/MapServiceForOpenGov/MapServer/20) of the Town's MapServiceForOpenGov service on 2026-12-15 with `portolan extract arcgis`. Kept in the source CRS, EPSG:2263. Removed columns that hold no data or that ArcGIS computes from the geometry: Shape. Rows sorted on a Hilbert curve with gpio. Built by `tools/build_catalog.py` in [nlebovits/east-hampton-catalog](https://github.com/nlebovits/east-hampton-catalog).
 
 ## Attribution
 
