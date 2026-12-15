@@ -18,7 +18,6 @@ Run: python3 tests/test_doc_queries.py [--local]
 Needs: duckdb (pip install duckdb)
 """
 import argparse
-import os
 import re
 import subprocess
 import sys
