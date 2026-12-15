@@ -1,49 +1,41 @@
 # Upland Areas
 
+[Open in data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/east-hampton-catalog/wetlands/upland-areas/collection.json) · [Source repository](https://github.com/nlebovits/east-hampton-catalog) · [Report a problem](https://github.com/nlebovits/east-hampton-catalog/issues) · [Hosting repository](https://source.coop/portolan-mirrors/east-hampton-catalog)
+
 Upland areas from the Town's "Town Wetlands" group, 58 polygons. The layer has no attributes. Read [AGENTS.md](AGENTS.md) for the column meanings and tested queries.
 
-![East Hampton](https://img.shields.io/badge/East_Hampton-blue) ![wetlands](https://img.shields.io/badge/wetlands-blue) ![NYSDEC](https://img.shields.io/badge/NYSDEC-blue) ![NWI](https://img.shields.io/badge/NWI-blue)
+![East Hampton](https://img.shields.io/badge/East_Hampton-blue) ![Wetlands and Watercourses](https://img.shields.io/badge/Wetlands_and_Watercourses-blue)
 
 ## Spatial Coverage
 
-- **Bounding Box**: [-72.241119, 40.989070595340614, -71.9071279, 41.04526742991645]
-
-## Temporal Coverage
-
-- **Start**: open
-- **End**: ongoing
+- **Bounding Box**: `[-72.241119, 40.989071, -71.9071279, 41.045267]`
 
 ## Schema
 
 | Column | Type | Description |
 |--------|------|-------------|
+| geometry | binary | Feature geometry in EPSG:2263 (US survey feet). |
 | OBJECTID | int64 | ArcGIS object ID in the source layer. |
 | bbox | struct<xmin: double, ymin: double, xmax: double, ymax: double> | Bounding box of the geometry, for spatial filters. |
-| geometry | binary | Feature geometry in EPSG:2263 (US survey feet). |
 
 ## Files
 
-| File | Size | Checksum |
-|------|------|----------|
-| ./upland-areas.parquet | 17.7 KB | 1220c3ce2846... |
-| ./README.md | 2.5 KB | 1220e683eebc... |
-| ./upland-areas.pmtiles | 9.4 KB | 122013970274... |
-| ./styles/default.json | 658 B | 1220788b545a... |
-| ./upland-areas.thumb.jpg | 39.5 KB | 1220a34368a0... |
+| File | Size |
+|---|---|
+| [upland-areas.parquet](https://data.source.coop/portolan-mirrors/east-hampton-catalog/wetlands/upland-areas/upland-areas.parquet) | 15.4 KB |
+| [upland-areas.pmtiles](https://data.source.coop/portolan-mirrors/east-hampton-catalog/wetlands/upland-areas/upland-areas.pmtiles) | 9.4 KB |
+| [styles/default.json](https://data.source.coop/portolan-mirrors/east-hampton-catalog/wetlands/upland-areas/styles/default.json) | 658 B |
+| [upland-areas.thumb.jpg](https://data.source.coop/portolan-mirrors/east-hampton-catalog/wetlands/upland-areas/upland-areas.thumb.jpg) | 42.9 KB |
 
 ## Quick Start
 
 ```python
-import geopandas as gpd
+import duckdb
 
-gdf = gpd.read_parquet("./upland-areas.parquet")
-print(gdf.head())
+con = duckdb.connect()
+con.sql("INSTALL spatial; LOAD spatial;")
+print(con.sql("SELECT * FROM read_parquet('https://data.source.coop/portolan-mirrors/east-hampton-catalog/wetlands/upland-areas/upland-areas.parquet') LIMIT 5"))
 ```
-
-## STAC Metadata
-
-- **root**: `../../catalog.json`
-- **parent**: `../catalog.json`
 
 ## Source
 
@@ -51,7 +43,7 @@ print(gdf.head())
 
 ## Processing Notes
 
-Extracted from [ArcGIS layer 52](https://eh-gis.ehamptonny.gov/arcgis/rest/services/MapServiceForOpenGov/MapServer/52) of the Town's MapServiceForOpenGov service on 2026-10-15 with `portolan extract arcgis`. Kept in the source CRS, EPSG:2263. Removed columns that hold no data or that ArcGIS computes from the geometry: Shape. Rows sorted on a Hilbert curve with gpio. Built by `tools/build_catalog.py` in [nlebovits/east-hampton-catalog](https://github.com/nlebovits/east-hampton-catalog).
+Extracted from [ArcGIS layer 52](https://eh-gis.ehamptonny.gov/arcgis/rest/services/MapServiceForOpenGov/MapServer/52) of the Town's MapServiceForOpenGov service on 2026-12-15 with `portolan extract arcgis`. Kept in the source CRS, EPSG:2263. Removed columns that hold no data or that ArcGIS computes from the geometry: Shape. Rows sorted on a Hilbert curve with gpio. Built by `tools/build_catalog.py` in [nlebovits/east-hampton-catalog](https://github.com/nlebovits/east-hampton-catalog).
 
 ## Attribution
 

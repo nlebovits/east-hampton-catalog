@@ -1,19 +1,22 @@
-# AGENTS.md — Zoning
+# Agent guide for `zoning`
 
-Guidance for AI agents and LLMs working with this catalog. This file supplements the README with practical, agent-oriented notes. Replace the prompts below with real content; delete anything that does not apply.
-
-## Overview
-
-<!-- What this catalog publishes and how it is organized. -->
+Use districts, overlay districts, and groundwater protection areas. The Town Code and the official Use District Map govern. These layers are not the legal zoning.
 
 ## Collections
 
-<!-- Brief description of each collection, with pointers to their AGENTS.md. -->
+| Collection | Title | Geometry | Agent guide |
+|---|---|---|---|
+| `zoning-districts` | Zoning Districts | MultiPolygon, Polygon | [AGENTS.md](zoning-districts/AGENTS.md) |
+| `harbor-protection-overlay` | Harbor Protection Overlay District | MultiPolygon, Polygon | [AGENTS.md](harbor-protection-overlay/AGENTS.md) |
+| `water-recharge-overlay` | Water Recharge Overlay District | Polygon | [AGENTS.md](water-recharge-overlay/AGENTS.md) |
+| `agricultural-overlay` | Agricultural Overlay District | MultiPolygon, Polygon | [AGENTS.md](agricultural-overlay/AGENTS.md) |
+| `recreational-overlay` | Recreational Overlay District | Polygon | [AGENTS.md](recreational-overlay/AGENTS.md) |
+| `special-groundwater-protection-areas` | Special Groundwater Protection Areas | Polygon | [AGENTS.md](special-groundwater-protection-areas/AGENTS.md) |
+| `groundwater-zone-v` | Hydrogeologic Zone V | Polygon | [AGENTS.md](groundwater-zone-v/AGENTS.md) |
+| `critical-environmental-areas` | Critical Environmental Areas | MultiPolygon, Polygon | [AGENTS.md](critical-environmental-areas/AGENTS.md) |
 
-## Data access patterns
+## Read the data
 
-<!-- Base URLs / object-store paths, CRS conventions, and code examples. -->
-
-## License
-
-<!-- License information for the catalog's data. -->
+Each collection stores its rows in one GeoParquet file at `https://data.source.coop/portolan-mirrors/east-hampton-catalog/zoning/<collection>/<collection>.parquet`.
+The [catalog guide](../AGENTS.md) explains the CRS, blank text, join rules,
+and the [terms](../LICENSE.md).

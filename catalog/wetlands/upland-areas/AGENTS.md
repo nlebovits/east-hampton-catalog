@@ -1,14 +1,10 @@
-# Upland Areas: agent guide
+# Agent guide for `upland-areas`
 
-Source: ArcGIS layer [52](https://eh-gis.ehamptonny.gov/arcgis/rest/services/MapServiceForOpenGov/MapServer/52) of the Town of East Hampton MapServiceForOpenGov service, extracted 2026-10-15. Producer: Town of East Hampton, Department of Information Technology, GIS Division.
+Upland areas from the Town's "Town Wetlands" group, 58 polygons. The layer has no attributes.
 
-## The file
+Source: ArcGIS layer [52](https://eh-gis.ehamptonny.gov/arcgis/rest/services/MapServiceForOpenGov/MapServer/52) of the Town of East Hampton MapServiceForOpenGov service. Producer: Town of East Hampton, Department of Information Technology, GIS Division.
 
-- Data: `https://data.source.coop/portolan-mirrors/east-hampton-catalog/wetlands/upland-areas/upland-areas.parquet`
-- Rows: 58, one per source feature.
-- Geometry column: `geometry`. A `bbox` struct column supports bounding-box filters.
-- CRS: EPSG:2263, NAD83 / New York Long Island, in US survey feet. Areas and lengths computed on this geometry come out in square feet and feet. Transform to EPSG:4326 before you join with longitude and latitude data.
-- Blank text: many text columns hold a single space `' '` where the source has no value. Use `trim(col) = ''` to find them.
+Data: `https://data.source.coop/portolan-mirrors/east-hampton-catalog/wetlands/upland-areas/upland-areas.parquet`. One row per source feature, multipolygon and polygon geometry in `geometry`. Read the [catalog quirks](../../AGENTS.md#quirks-that-produce-silently-wrong-answers) first. They explain the CRS units and the blank text.
 
 ## Columns
 
@@ -25,9 +21,16 @@ The source publishes no description of this layer.
 ```sql
 INSTALL spatial; LOAD spatial;
 
--- Row count. Total area in acres. The CRS unit is the US survey foot.
+-- Row count and total area in acres.
 SELECT count(*) AS n, round(sum(ST_Area(geometry)) / 43560, 1) AS acres
 FROM read_parquet('https://data.source.coop/portolan-mirrors/east-hampton-catalog/wetlands/upland-areas/upland-areas.parquet');
 ```
 
-The catalog-level [AGENTS.md](../../AGENTS.md) explains the layout and the [terms](../../LICENSE.md).
+The other layers of [Wetlands and Watercourses](../AGENTS.md) cover the same Town. Join them on geometry.
+
+<!-- To verify a number or claim in this collection's metadata, run the
+matching query below. It returns rows only if the claim is wrong. -->
+
+<!-- claim-check: row-count
+SELECT n FROM (SELECT count(*) AS n FROM read_parquet('https://data.source.coop/portolan-mirrors/east-hampton-catalog/wetlands/upland-areas/upland-areas.parquet')) WHERE n <> 58;
+-->

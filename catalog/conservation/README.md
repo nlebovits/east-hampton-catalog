@@ -1,22 +1,21 @@
 # Conservation and Recreation
 
+[Open in data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/east-hampton-catalog/conservation/catalog.json) · [Source repository](https://github.com/nlebovits/east-hampton-catalog) · [Report a problem](https://github.com/nlebovits/east-hampton-catalog/issues) · [Hosting repository](https://source.coop/portolan-mirrors/east-hampton-catalog)
+
 ![East Hampton](https://img.shields.io/badge/East_Hampton-blue) ![conservation](https://img.shields.io/badge/conservation-blue) ![trails](https://img.shields.io/badge/trails-blue) ![soils](https://img.shields.io/badge/soils-blue) ![Peconic Estuary](https://img.shields.io/badge/Peconic_Estuary-blue)
 
 Conservation easements, trails, soils, and Peconic Estuary resource areas.
 
 ## Collections
 
-### [conservation/pep-boundary](conservation/conservation/pep-boundary/)
-
-### [conservation/pep-cnras](conservation/conservation/pep-cnras/)
-
-### [conservation/protected-vegetation-buffers](conservation/conservation/protected-vegetation-buffers/)
-
-### [conservation/scenic-conservation-easements](conservation/conservation/scenic-conservation-easements/)
-
-### [conservation/soils](conservation/conservation/soils/)
-
-### [conservation/trails](conservation/conservation/trails/)
+| Collection | Holds | Docs |
+|---|---|---|
+| [Scenic and Conservation Easements](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/east-hampton-catalog/conservation/scenic-conservation-easements/collection.json) | Scenic and conservation easements that the Town digitized, 1,410 polygons. | [README](scenic-conservation-easements/README.md) · [AGENTS](scenic-conservation-easements/AGENTS.md) |
+| [Protected Vegetation Buffer Areas](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/east-hampton-catalog/conservation/protected-vegetation-buffers/collection.json) | Protected vegetation buffer areas that the Town digitized, 23 polygons. | [README](protected-vegetation-buffers/README.md) · [AGENTS](protected-vegetation-buffers/AGENTS.md) |
+| [Trails](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/east-hampton-catalog/conservation/trails/collection.json) | Trails, dirt roads, and paths in the Town, 1,112 segments. | [README](trails/README.md) · [AGENTS](trails/AGENTS.md) |
+| [Soils](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/east-hampton-catalog/conservation/soils/collection.json) | Soil map units in the Town, from the USDA soil survey of Suffolk County (survey area NY103). | [README](soils/README.md) · [AGENTS](soils/AGENTS.md) |
+| [Peconic Estuary Critical Natural Resource Areas](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/east-hampton-catalog/conservation/pep-cnras/collection.json) | Critical Natural Resource Areas (CNRA) of the Peconic Estuary Partnership. | [README](pep-cnras/README.md) · [AGENTS](pep-cnras/AGENTS.md) |
+| [Peconic Estuary Boundary](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/east-hampton-catalog/conservation/pep-boundary/collection.json) | The study area boundary of the Peconic Estuary Partnership, one polygon. | [README](pep-boundary/README.md) · [AGENTS](pep-boundary/AGENTS.md) |
 
 ## Coverage
 

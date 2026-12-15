@@ -7,8 +7,12 @@
     {
       "rel": "root",
       "href": "../../catalog.json",
-      "type": "application/json",
-      "title": "Town of East Hampton, NY GIS Layers"
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
     },
     {
       "rel": "license",
@@ -20,12 +24,6 @@
       "href": "https://eh-gis.ehamptonny.gov/arcgis/rest/services/MapServiceForOpenGov/MapServer/24",
       "type": "text/html",
       "title": "Original source"
-    },
-    {
-      "rel": "parent",
-      "href": "../catalog.json",
-      "type": "application/json",
-      "title": "Conservation and Recreation"
     },
     {
       "rel": "agents",
@@ -46,21 +44,53 @@
       "pmtiles:layers": [
         "pep-cnras"
       ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/east-hampton-catalog/conservation/pep-cnras/collection.json",
+      "type": "text/html",
+      "title": "Open in the Portolan browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/nlebovits/east-hampton-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/nlebovits/east-hampton-catalog/issues",
+      "type": "text/html",
+      "title": "Report a problem"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/east-hampton-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
     }
   ],
   "stac_extensions": [
     "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
     "https://stac-extensions.github.io/table/v1.2.0/schema.json",
     "https://stac-extensions.github.io/file/v2.1.0/schema.json",
-    "https://schemas.portolan-sdi.org/portolan/v0.2.0/schema.json",
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
     "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
   ],
-  "updated": "2026-10-15T11:43:49Z",
-  "geoparquet:geometry_type": "MultiPolygon",
+  "updated": "2026-12-15T10:19:03Z",
+  "geoparquet:geometry_type": [
+    "MultiPolygon",
+    "Polygon"
+  ],
   "geoparquet:feature_count": 17,
   "table:row_count": 17,
   "table:primary_geometry": "geometry",
   "table:columns": [
+    {
+      "name": "geometry",
+      "type": "binary",
+      "description": "Feature geometry in EPSG:2263 (US survey feet)."
+    },
     {
       "name": "OBJECTID",
       "type": "int64",
@@ -80,11 +110,6 @@
       "name": "bbox",
       "type": "struct<xmin: double, ymin: double, xmax: double, ymax: double>",
       "description": "Bounding box of the geometry, for spatial filters."
-    },
-    {
-      "name": "geometry",
-      "type": "binary",
-      "description": "Feature geometry in EPSG:2263 (US survey feet)."
     }
   ],
   "pmtiles:min_zoom": 0,
@@ -103,10 +128,10 @@
     "spatial": {
       "bbox": [
         [
-          -72.88572343270343,
+          -72.8857229,
           40.8560519,
-          -71.8257616186631,
-          41.20762327153205
+          -71.825762,
+          41.2076229
         ]
       ]
     },
@@ -147,28 +172,21 @@
     "pep-cnras": {
       "href": "./pep-cnras.parquet",
       "type": "application/vnd.apache.parquet",
-      "file:size": 38055,
-      "file:checksum": "1220c106f5953ce6286d356ba1f00ade12223f2e86600a46eb5775a12ff00f274ec6",
-      "proj:code": "EPSG:2263",
+      "title": "Peconic Estuary Critical Natural Resource Areas (GeoParquet)",
+      "description": "Every feature of ArcGIS layer 24, in EPSG:2263. `table:columns` describes each column.",
+      "file:size": 31841,
+      "file:checksum": "122063d0fca175cb9a6fd0ca8e72595d54ab4614ce5c2106239dccf143df47f882a5",
       "roles": [
         "data"
-      ]
-    },
-    "documentation": {
-      "href": "./README.md",
-      "type": "text/markdown",
-      "file:size": 3037,
-      "file:checksum": "1220722415fc49d90654f057cd6cfc266d35e7038f22b2b0e9c9627965352189d54e",
-      "roles": [
-        "documentation"
       ]
     },
     "pep-cnras-tiles": {
       "href": "./pep-cnras.pmtiles",
       "type": "application/vnd.pmtiles",
-      "title": "pep-cnras (vector tiles)",
-      "file:size": 18888,
-      "file:checksum": "1220361111c0b395f9a827d62f47580a5fe5fe6359e8e0da3f5dbb815745b2a3ea56",
+      "title": "Peconic Estuary Critical Natural Resource Areas (vector tiles)",
+      "description": "PMTiles vector tiles of the same features, in Web Mercator, for web maps.",
+      "file:size": 18897,
+      "file:checksum": "122080e4146e3579f24e9523712cae47c9acadc3124dbfbbee6645eebdd5f13315a1",
       "roles": [
         "visual"
       ]
@@ -176,9 +194,10 @@
     "styles/default": {
       "href": "./styles/default.json",
       "type": "application/vnd.mapbox.style+json",
-      "title": "Peconic Estuary Critical Natural Resource Areas",
-      "file:size": 715,
-      "file:checksum": "122005a6f2827fc4abaead7b886730b2df5aec11fe4e2dac4457d224448085c0bba0",
+      "title": "Peconic Estuary Critical Natural Resource Areas by critical natural resource area",
+      "description": "Fill color shows the `SITENAME` column. See the column description for the meaning of each code.",
+      "file:size": 1739,
+      "file:checksum": "12202dae2f77e80d3426556d15c23c9554e048cbd4514ff43f5c9eaf841fa892b1b3",
       "roles": [
         "style",
         "default"
@@ -187,11 +206,24 @@
     "thumbnail": {
       "href": "./pep-cnras.thumb.jpg",
       "type": "image/jpeg",
-      "file:size": 53331,
-      "file:checksum": "122007f0448f7f195273d41942e60afdce98e8e660d1b43e622f3e0738eb4a178faf",
+      "title": "Peconic Estuary Critical Natural Resource Areas thumbnail",
+      "description": "Preview of the default style over the Esri World Light Gray Canvas basemap, rendered with chiitiler.",
+      "file:size": 44773,
+      "file:checksum": "1220540020ec9b630d095bb18a95541f7dc7a1d294b731a527699fe48e4599cc30bb",
       "roles": [
         "thumbnail"
       ]
+    },
+    "documentation": {
+      "href": "./README.md",
+      "type": "text/markdown",
+      "roles": [
+        "documentation"
+      ],
+      "title": "Peconic Estuary Critical Natural Resource Areas README",
+      "description": "Description, schema, quick start, and provenance of this collection.",
+      "file:size": 3492,
+      "file:checksum": "1220046231d7b83063998af9c56c19316b04702347d7fb2fd195debc707f8880c42d"
     }
   }
 }

@@ -28,27 +28,33 @@ Everything outside it never is.
 | File | Source | Edit |
 |---|---|---|
 | Titles, descriptions, providers, column meanings | `tools/layers.yaml` | Yes |
+| Every number in that prose | A `measures` query in `tools/layers.yaml` | Edit the query |
 | `catalog/**/styles/*.json` | `tools/styles.py` | Edit the script |
+| `catalog/_assets/logo.png` | `tools/logo.py`, from the town boundary | Edit the script |
 | `catalog/AGENTS.md`, `catalog/LICENSE.md` | Hand-written | Yes |
-| `collection.json`, `catalog.json`, `README.md`, collection `AGENTS.md` | `portolan` and `tools/build_catalog.py` | No. Regenerate them |
+| `collection.json`, `catalog.json`, `README.md`, subcatalog and collection `AGENTS.md` | `portolan` and `tools/build_catalog.py` | No. Regenerate them |
 | Thumbnails | chiitiler, framed per `tools/thumbnails.tsv` | Re-render them |
+
+A number in `tools/layers.yaml` prose is a placeholder such as `{rows}` or
+`{name_null}`. The build fills it from a query over the data and writes the
+same query into the collection's `AGENTS.md` as a claim check.
+`tests/test_doc_queries.py` fails when a published number goes stale.
 
 ## Refresh from the source
 
 The commands run from the parent of this repository. They need
-[portolan-cli](https://github.com/portolan-sdi/portolan-cli) 0.8.0, gpio,
+[portolan-cli](https://github.com/portolan-sdi/portolan-cli) 0.10.0, gpio,
 tippecanoe, DuckDB, and uv.
 
-1. Extract the layers into `east-hampton-raw`. Pass list positions to
-   `--layers`, because of
-   [portolan-cli#1003](https://github.com/portolan-sdi/portolan-cli/issues/1003).
+1. Extract the layers into `east-hampton-raw`. `--layers` takes the ArcGIS
+   layer IDs that `tools/layers.yaml` lists.
    ```bash
    portolan extract arcgis \
      https://eh-gis.ehamptonny.gov/arcgis/rest/services/MapServiceForOpenGov/MapServer \
      east-hampton-raw --auto --id east-hampton-catalog \
      --license other \
      --license-url https://source.coop/portolan-mirrors/east-hampton-catalog/LICENSE.md \
-     --layers 0,1,2,3,4,5,6,7,8,10,11,12,13,14,15,16,17,18,19,20,21,23,24,25,26,28,32,35,36,38,39,40,43,45,46,55,56,57
+     --layers 79,77,78,2,9,10,11,56,82,14,15,67,68,16,17,23,13,30,22,21,19,20,36,33,34,35,48,51,52,27,28,29,54,55,43,31,24,25
    ```
 2. Write the styles, check them against the data, and build the staging tree.
    ```bash
@@ -69,18 +75,37 @@ tippecanoe, DuckDB, and uv.
    cd ../east-hampton-staging
    portolan readme
    ```
-5. Render the thumbnails with the `portolan-thumbnails` skill and the frames in
-   `tools/thumbnails.tsv`. Then refresh the checksums.
+5. Register the thumbnail assets, render the thumbnails with the
+   `portolan-thumbnails` skill and the frames in `tools/thumbnails.tsv`, then
+   refresh the checksums. The skill's `start_server.sh` passes flags that
+   current chiitiler rejects
+   ([portolan-skills#103](https://github.com/portolan-sdi/portolan-skills/issues/103)),
+   so start chiitiler with environment variables instead.
    ```bash
    portolan check --fix
-   portolan check
+   cd /tmp/chiitiler
+   CHIITILER_PORT=13579 CHIITILER_PROCESSES=0 \
+     npx tsx src/main.ts &
+   cd -
+   # render_one.sh <collection dir> <bbox from thumbnails.tsv>
+   portolan check --fix
    ```
-6. Copy the generated metadata into `catalog/` and run the gates.
+6. Add the navigation links, asset descriptions, README contents, and the
+   logo.
    ```bash
    cd ../east-hampton-catalog
+   uv run tools/build_catalog.py finalize
+   ```
+7. Copy the generated metadata into `catalog/` and run the gates. The
+   `--local` run checks every documented query and claim against the staged
+   files before they upload.
+   ```bash
    uv run tools/build_catalog.py sync
    python3 tests/run_all.py
+   python3 tests/test_doc_queries.py --local
    ```
+   After the upload, run `python3 tests/test_doc_queries.py` without
+   `--local` to check the published files.
 
 ## Publish
 
@@ -99,5 +124,9 @@ python3 tools/publish.py --confirm
 ## Gates
 
 `python3 tests/run_all.py` runs the link check, the publish and upload
-contracts, STAC validation, and `rashid` conformance. CI runs the same gates
-with `CI_LIGHT=1`, which skips the data files that are not in git.
+contracts, STAC validation, `rashid` conformance, and the documented queries.
+CI runs the same gates with `CI_LIGHT=1`, which skips the data files that are
+not in git and the documented queries. The Docs workflow runs the documented
+queries and claim checks against the published data every week and on pull
+requests that touch `catalog/`. A failed weekly run opens a "Documented
+queries fail" issue.

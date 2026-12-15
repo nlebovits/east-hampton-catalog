@@ -7,8 +7,12 @@
     {
       "rel": "root",
       "href": "../../catalog.json",
-      "type": "application/json",
-      "title": "Town of East Hampton, NY GIS Layers"
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
     },
     {
       "rel": "license",
@@ -20,12 +24,6 @@
       "href": "https://eh-gis.ehamptonny.gov/arcgis/rest/services/MapServiceForOpenGov/MapServer/48",
       "type": "text/html",
       "title": "Original source"
-    },
-    {
-      "rel": "parent",
-      "href": "../catalog.json",
-      "type": "application/json",
-      "title": "Wetlands and Watercourses"
     },
     {
       "rel": "agents",
@@ -46,21 +44,53 @@
       "pmtiles:layers": [
         "town-wetlands"
       ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/east-hampton-catalog/wetlands/town-wetlands/collection.json",
+      "type": "text/html",
+      "title": "Open in the Portolan browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/nlebovits/east-hampton-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/nlebovits/east-hampton-catalog/issues",
+      "type": "text/html",
+      "title": "Report a problem"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/east-hampton-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
     }
   ],
   "stac_extensions": [
     "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
     "https://stac-extensions.github.io/table/v1.2.0/schema.json",
     "https://stac-extensions.github.io/file/v2.1.0/schema.json",
-    "https://schemas.portolan-sdi.org/portolan/v0.2.0/schema.json",
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
     "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
   ],
-  "updated": "2026-10-15T11:43:49Z",
-  "geoparquet:geometry_type": "MultiPolygon",
+  "updated": "2026-12-15T10:19:03Z",
+  "geoparquet:geometry_type": [
+    "MultiPolygon",
+    "Polygon"
+  ],
   "geoparquet:feature_count": 3041,
   "table:row_count": 3041,
   "table:primary_geometry": "geometry",
   "table:columns": [
+    {
+      "name": "geometry",
+      "type": "binary",
+      "description": "Feature geometry in EPSG:2263 (US survey feet)."
+    },
     {
       "name": "OBJECTID",
       "type": "int64",
@@ -70,11 +100,6 @@
       "name": "bbox",
       "type": "struct<xmin: double, ymin: double, xmax: double, ymax: double>",
       "description": "Bounding box of the geometry, for spatial filters."
-    },
-    {
-      "name": "geometry",
-      "type": "binary",
-      "description": "Feature geometry in EPSG:2263 (US survey feet)."
     }
   ],
   "pmtiles:min_zoom": 0,
@@ -94,9 +119,9 @@
       "bbox": [
         [
           -72.2659249,
-          40.92602184517192,
+          40.9260219,
           -71.8697619,
-          41.07495326468368
+          41.0749529
         ]
       ]
     },
@@ -131,36 +156,30 @@
     "town-wetlands": {
       "href": "./town-wetlands.parquet",
       "type": "application/vnd.apache.parquet",
-      "file:size": 609651,
-      "file:checksum": "12208cb7011546749e4ee0ca620b0f2ab7d1d10089ebaebfed70fb81a836eee96588",
-      "proj:code": "EPSG:2263",
+      "title": "Town Surveyed Wetlands (GeoParquet)",
+      "description": "Every feature of ArcGIS layer 48, in EPSG:2263. `table:columns` describes each column.",
+      "file:size": 586234,
+      "file:checksum": "1220d87448f473f3360c45508a6ea7334e93c096e214b76f03a270d6cf2af67a1eb4",
       "roles": [
         "data"
-      ]
-    },
-    "documentation": {
-      "href": "./README.md",
-      "type": "text/markdown",
-      "file:size": 3001,
-      "file:checksum": "12204bb42ceb61564b63140bc3622a08d1de5905e9311f77be6e19a1957f560b81e1",
-      "roles": [
-        "documentation"
       ]
     },
     "town-wetlands-tiles": {
       "href": "./town-wetlands.pmtiles",
       "type": "application/vnd.pmtiles",
-      "title": "town-wetlands (vector tiles)",
-      "file:size": 328014,
-      "file:checksum": "1220c115f3048653bc1d49427dff7e3991e1202183c5ccaa99dfc8ea7b12a2865fd6",
+      "title": "Town Surveyed Wetlands (vector tiles)",
+      "description": "PMTiles vector tiles of the same features, in Web Mercator, for web maps.",
+      "file:size": 328024,
+      "file:checksum": "122017482a0e59ccd9f1b0ce7752176309e86d12ba18bb0939c445372a6fe0f1da21",
       "roles": [
-        "data"
+        "visual"
       ]
     },
     "styles/default": {
       "href": "./styles/default.json",
       "type": "application/vnd.mapbox.style+json",
       "title": "Town Surveyed Wetlands",
+      "description": "Town Surveyed Wetlands in one color.",
       "file:size": 681,
       "file:checksum": "12202bbbad70cb3df58ad1e4b57ef5555a003b1af0f5730a28dab9637dc99b67bb55",
       "roles": [
@@ -171,11 +190,24 @@
     "thumbnail": {
       "href": "./town-wetlands.thumb.jpg",
       "type": "image/jpeg",
-      "file:size": 115278,
-      "file:checksum": "1220e8d6969e7671469c4dd69e3708b3d93c153e5df3e25e19a6e74376b6f46cf012",
+      "title": "Town Surveyed Wetlands thumbnail",
+      "description": "Preview of the default style over the Esri World Light Gray Canvas basemap, rendered with chiitiler.",
+      "file:size": 119093,
+      "file:checksum": "1220692955493a2123be6a17308eb143f1e4c771c83afb8a64b1eb506c5b9745a75d",
       "roles": [
         "thumbnail"
       ]
+    },
+    "documentation": {
+      "href": "./README.md",
+      "type": "text/markdown",
+      "roles": [
+        "documentation"
+      ],
+      "title": "Town Surveyed Wetlands README",
+      "description": "Description, schema, quick start, and provenance of this collection.",
+      "file:size": 3552,
+      "file:checksum": "12201246c814a189c77c0699916f95185ab9031694560804ea315d6a27c1c72fb23c"
     }
   }
 }

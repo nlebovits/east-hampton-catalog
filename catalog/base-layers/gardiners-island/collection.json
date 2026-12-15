@@ -7,8 +7,12 @@
     {
       "rel": "root",
       "href": "../../catalog.json",
-      "type": "application/json",
-      "title": "Town of East Hampton, NY GIS Layers"
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
     },
     {
       "rel": "license",
@@ -20,12 +24,6 @@
       "href": "https://eh-gis.ehamptonny.gov/arcgis/rest/services/MapServiceForOpenGov/MapServer/78",
       "type": "text/html",
       "title": "Original source"
-    },
-    {
-      "rel": "parent",
-      "href": "../catalog.json",
-      "type": "application/json",
-      "title": "Boundaries and Districts"
     },
     {
       "rel": "agents",
@@ -46,21 +44,52 @@
       "pmtiles:layers": [
         "gardiners-island"
       ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/east-hampton-catalog/base-layers/gardiners-island/collection.json",
+      "type": "text/html",
+      "title": "Open in the Portolan browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/nlebovits/east-hampton-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/nlebovits/east-hampton-catalog/issues",
+      "type": "text/html",
+      "title": "Report a problem"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/east-hampton-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
     }
   ],
   "stac_extensions": [
     "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
     "https://stac-extensions.github.io/table/v1.2.0/schema.json",
     "https://stac-extensions.github.io/file/v2.1.0/schema.json",
-    "https://schemas.portolan-sdi.org/portolan/v0.2.0/schema.json",
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
     "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
   ],
-  "updated": "2026-10-15T11:43:49Z",
-  "geoparquet:geometry_type": "Polygon",
+  "updated": "2026-12-15T10:19:03Z",
+  "geoparquet:geometry_type": [
+    "Polygon"
+  ],
   "geoparquet:feature_count": 13,
   "table:row_count": 13,
   "table:primary_geometry": "geometry",
   "table:columns": [
+    {
+      "name": "geometry",
+      "type": "binary",
+      "description": "Feature geometry in EPSG:2263 (US survey feet)."
+    },
     {
       "name": "OBJECTID",
       "type": "int64",
@@ -70,11 +99,6 @@
       "name": "bbox",
       "type": "struct<xmin: double, ymin: double, xmax: double, ymax: double>",
       "description": "Bounding box of the geometry, for spatial filters."
-    },
-    {
-      "name": "geometry",
-      "type": "binary",
-      "description": "Feature geometry in EPSG:2263 (US survey feet)."
     }
   ],
   "pmtiles:min_zoom": 0,
@@ -93,9 +117,9 @@
     "spatial": {
       "bbox": [
         [
-          -72.14262029338786,
+          -72.1426199,
           41.0306149,
-          -72.07652977799515,
+          -72.07653,
           41.124776
         ]
       ]
@@ -131,28 +155,21 @@
     "gardiners-island": {
       "href": "./gardiners-island.parquet",
       "type": "application/vnd.apache.parquet",
-      "file:size": 27647,
-      "file:checksum": "1220eb0375781c3e79678696a4dd9e157a4271989c5648f478a074ebfb5348f845d0",
-      "proj:code": "EPSG:2263",
+      "title": "Gardiners Island Boundary (GeoParquet)",
+      "description": "Every feature of ArcGIS layer 78, in EPSG:2263. `table:columns` describes each column.",
+      "file:size": 23513,
+      "file:checksum": "122065affb0a64d4ed484faf62d10288d7992b1788992118a6c9f49f40970029c340",
       "roles": [
         "data"
-      ]
-    },
-    "documentation": {
-      "href": "./README.md",
-      "type": "text/markdown",
-      "file:size": 2765,
-      "file:checksum": "1220b3c08af79a851823a218d1f92fcba0597feb4da428bb6d3ceee0f4fe76f5f3f8",
-      "roles": [
-        "documentation"
       ]
     },
     "gardiners-island-tiles": {
       "href": "./gardiners-island.pmtiles",
       "type": "application/vnd.pmtiles",
-      "title": "gardiners-island (vector tiles)",
-      "file:size": 7985,
-      "file:checksum": "1220fb1481ff25aa97e5b276fe336d2099b1d14c9f38f701c1276e0703be55be4597",
+      "title": "Gardiners Island Boundary (vector tiles)",
+      "description": "PMTiles vector tiles of the same features, in Web Mercator, for web maps.",
+      "file:size": 7994,
+      "file:checksum": "1220cea65ab205fdffba31353937351454666e0d5c4f358e70d9b39e5cd200dec352",
       "roles": [
         "visual"
       ]
@@ -161,6 +178,7 @@
       "href": "./styles/default.json",
       "type": "application/vnd.mapbox.style+json",
       "title": "Gardiners Island Boundary",
+      "description": "Gardiners Island Boundary in one color.",
       "file:size": 700,
       "file:checksum": "1220c572a41dc660e6a34f243d3aea824d1b4234f5462d903b7c413b67e3480ec721",
       "roles": [
@@ -171,11 +189,24 @@
     "thumbnail": {
       "href": "./gardiners-island.thumb.jpg",
       "type": "image/jpeg",
-      "file:size": 28090,
-      "file:checksum": "1220f7d6ca0e2192f33ddf130fcfdb3be14f1a6f1244b4e266d2bd553270c6c27530",
+      "title": "Gardiners Island Boundary thumbnail",
+      "description": "Preview of the default style over the Esri World Light Gray Canvas basemap, rendered with chiitiler.",
+      "file:size": 29715,
+      "file:checksum": "1220b386f69f8c1ce4676c346e62d4f26016cf11d7cb54bbc0c9bbbc4abed6dfac10",
       "roles": [
         "thumbnail"
       ]
+    },
+    "documentation": {
+      "href": "./README.md",
+      "type": "text/markdown",
+      "roles": [
+        "documentation"
+      ],
+      "title": "Gardiners Island Boundary README",
+      "description": "Description, schema, quick start, and provenance of this collection.",
+      "file:size": 3393,
+      "file:checksum": "12209833f1c1781566e9294021de247d55888efa8fbe4e30ad7d704723378642069f"
     }
   }
 }

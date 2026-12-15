@@ -1,14 +1,10 @@
-# Limit of Moderate Wave Action, 2009: agent guide
+# Agent guide for `limwa`
 
-Source: ArcGIS layer [33](https://eh-gis.ehamptonny.gov/arcgis/rest/services/MapServiceForOpenGov/MapServer/33) of the Town of East Hampton MapServiceForOpenGov service, extracted 2026-10-15. Producer: Federal Emergency Management Agency.
+The Limit of Moderate Wave Action (LiMWA) from the 2009 Suffolk County flood map. FEMA describes the LiMWA as "the approximate landward limit of the 1.5 foot breaking wave" ([FEMA IS-727](https://emilms.fema.gov/is_0727/groups/48.html)). The layer extends across Suffolk County, beyond the Town.
 
-## The file
+Source: ArcGIS layer [33](https://eh-gis.ehamptonny.gov/arcgis/rest/services/MapServiceForOpenGov/MapServer/33) of the Town of East Hampton MapServiceForOpenGov service. Producer: Federal Emergency Management Agency.
 
-- Data: `https://data.source.coop/portolan-mirrors/east-hampton-catalog/fema-dfirm-2009/limwa/limwa.parquet`
-- Rows: 1079, one per source feature.
-- Geometry column: `geometry`. A `bbox` struct column supports bounding-box filters.
-- CRS: EPSG:2263, NAD83 / New York Long Island, in US survey feet. Areas and lengths computed on this geometry come out in square feet and feet. Transform to EPSG:4326 before you join with longitude and latitude data.
-- Blank text: many text columns hold a single space `' '` where the source has no value. Use `trim(col) = ''` to find them.
+Data: `https://data.source.coop/portolan-mirrors/east-hampton-catalog/fema-dfirm-2009/limwa/limwa.parquet`. One row per source feature, linestring and multilinestring geometry in `geometry`. Read the [catalog quirks](../../AGENTS.md#quirks-that-produce-silently-wrong-answers) first. They explain the CRS units and the blank text.
 
 ## Columns
 
@@ -24,9 +20,16 @@ Source: ArcGIS layer [33](https://eh-gis.ehamptonny.gov/arcgis/rest/services/Map
 ```sql
 INSTALL spatial; LOAD spatial;
 
--- Row count. Total length in miles. The CRS unit is the US survey foot.
+-- Row count and total length in miles.
 SELECT count(*) AS n, round(sum(ST_Length(geometry)) / 5280, 1) AS miles
 FROM read_parquet('https://data.source.coop/portolan-mirrors/east-hampton-catalog/fema-dfirm-2009/limwa/limwa.parquet');
 ```
 
-The catalog-level [AGENTS.md](../../AGENTS.md) explains the layout and the [terms](../../LICENSE.md).
+The other layers of [FEMA Flood Insurance Rate Map, 2009](../AGENTS.md) cover the same Town. Join them on geometry.
+
+<!-- To verify a number or claim in this collection's metadata, run the
+matching query below. It returns rows only if the claim is wrong. -->
+
+<!-- claim-check: row-count
+SELECT n FROM (SELECT count(*) AS n FROM read_parquet('https://data.source.coop/portolan-mirrors/east-hampton-catalog/fema-dfirm-2009/limwa/limwa.parquet')) WHERE n <> 1079;
+-->

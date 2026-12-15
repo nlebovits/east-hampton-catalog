@@ -1,51 +1,43 @@
 # Coastal Erosion Overlay District Zones
 
-Shoreline segments of the Coastal Erosion Overlay District, which the Town Code sets out in [§ 255-3-80](https://ecode360.com/10414408) and the sections after it. Each segment carries one of four zones. The zone definitions come from the legend of the Town's [Use District Map](https://ehamptonny.gov/DocumentCenter/View/1427/LegendRevisions-Sheet-PDF). Read [AGENTS.md](AGENTS.md) for the column meanings and tested queries.
+[Open in data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/east-hampton-catalog/coastal/coastal-erosion-overlay/collection.json) · [Source repository](https://github.com/nlebovits/east-hampton-catalog) · [Report a problem](https://github.com/nlebovits/east-hampton-catalog/issues) · [Hosting repository](https://source.coop/portolan-mirrors/east-hampton-catalog)
 
-![East Hampton](https://img.shields.io/badge/East_Hampton-blue) ![coastal management](https://img.shields.io/badge/coastal_management-blue) ![LWRP](https://img.shields.io/badge/LWRP-blue) ![habitats](https://img.shields.io/badge/habitats-blue)
+Shoreline segments of the Coastal Erosion Overlay District, which the Town Code sets out in [§ 255-3-80](https://ecode360.com/10414408) and the sections after it. Each segment lies in one of four zones. The zone definitions come from the legend of the Town's [Use District Map](https://ehamptonny.gov/DocumentCenter/View/1427/LegendRevisions-Sheet-PDF). Read [AGENTS.md](AGENTS.md) for the column meanings and tested queries.
+
+![East Hampton](https://img.shields.io/badge/East_Hampton-blue) ![Coastal Management](https://img.shields.io/badge/Coastal_Management-blue)
 
 ## Spatial Coverage
 
-- **Bounding Box**: [-72.2707140126064, 40.923766, -71.85609783093926, 41.124776]
-
-## Temporal Coverage
-
-- **Start**: open
-- **End**: ongoing
+- **Bounding Box**: `[-72.2707139, 40.923766, -71.8560979, 41.124776]`
 
 ## Schema
 
 | Column | Type | Description |
 |--------|------|-------------|
+| geometry | binary | Feature geometry in EPSG:2263 (US survey feet). |
 | Zone | int16 | Coastal Erosion Overlay District zone. 1 is the ocean littoral zone, mostly free of erosion control structures. 2 is the bay littoral zone, mostly free of erosion control structures. 3 is the bay littoral zone with isolated erosion control structures. 4 is the bay littoral zone with numerous erosion control structures. |
 | Object_ID | int64 | A second object ID from the source. Its origin is not published. |
 | ZoneSheets | string | Map sheet number, as text. The source does not name the map series. |
 | bbox | struct<xmin: double, ymin: double, xmax: double, ymax: double> | Bounding box of the geometry, for spatial filters. |
-| geometry | binary | Feature geometry in EPSG:2263 (US survey feet). |
 
 ## Files
 
-| File | Size | Checksum |
-|------|------|----------|
-| ./coastal-erosion-overlay.parquet | 567.6 KB | 122036c765c9... |
-| ./README.md | 3.5 KB | 122033ddb0b8... |
-| ./coastal-erosion-overlay.pmtiles | 353.5 KB | 1220a56df2ba... |
-| ./styles/default.json | 807 B | 12201ff45593... |
-| ./coastal-erosion-overlay.thumb.jpg | 45.1 KB | 1220481aca6c... |
+| File | Size |
+|---|---|
+| [coastal-erosion-overlay.parquet](https://data.source.coop/portolan-mirrors/east-hampton-catalog/coastal/coastal-erosion-overlay/coastal-erosion-overlay.parquet) | 559.7 KB |
+| [coastal-erosion-overlay.pmtiles](https://data.source.coop/portolan-mirrors/east-hampton-catalog/coastal/coastal-erosion-overlay/coastal-erosion-overlay.pmtiles) | 353.6 KB |
+| [styles/default.json](https://data.source.coop/portolan-mirrors/east-hampton-catalog/coastal/coastal-erosion-overlay/styles/default.json) | 807 B |
+| [coastal-erosion-overlay.thumb.jpg](https://data.source.coop/portolan-mirrors/east-hampton-catalog/coastal/coastal-erosion-overlay/coastal-erosion-overlay.thumb.jpg) | 49.8 KB |
 
 ## Quick Start
 
 ```python
-import geopandas as gpd
+import duckdb
 
-gdf = gpd.read_parquet("./coastal-erosion-overlay.parquet")
-print(gdf.head())
+con = duckdb.connect()
+con.sql("INSTALL spatial; LOAD spatial;")
+print(con.sql("SELECT * FROM read_parquet('https://data.source.coop/portolan-mirrors/east-hampton-catalog/coastal/coastal-erosion-overlay/coastal-erosion-overlay.parquet') LIMIT 5"))
 ```
-
-## STAC Metadata
-
-- **root**: `../../catalog.json`
-- **parent**: `../catalog.json`
 
 ## Source
 
@@ -53,7 +45,7 @@ print(gdf.head())
 
 ## Processing Notes
 
-Extracted from [ArcGIS layer 13](https://eh-gis.ehamptonny.gov/arcgis/rest/services/MapServiceForOpenGov/MapServer/13) of the Town's MapServiceForOpenGov service on 2026-10-15 with `portolan extract arcgis`. Kept in the source CRS, EPSG:2263. Removed columns that hold no data or that ArcGIS computes from the geometry: Shape. Rows sorted on a Hilbert curve with gpio. Built by `tools/build_catalog.py` in [nlebovits/east-hampton-catalog](https://github.com/nlebovits/east-hampton-catalog).
+Extracted from [ArcGIS layer 13](https://eh-gis.ehamptonny.gov/arcgis/rest/services/MapServiceForOpenGov/MapServer/13) of the Town's MapServiceForOpenGov service on 2026-12-15 with `portolan extract arcgis`. Kept in the source CRS, EPSG:2263. Removed columns that hold no data or that ArcGIS computes from the geometry: Shape. Rows sorted on a Hilbert curve with gpio. Built by `tools/build_catalog.py` in [nlebovits/east-hampton-catalog](https://github.com/nlebovits/east-hampton-catalog).
 
 ## Attribution
 
@@ -69,7 +61,7 @@ Nissim Lebovits <nissim@radiant.earth>
 
 ## Known Issues
 
-The Town publishes no license for the service. See [LICENSE.md](LICENSE.md). The service description states that it "contains draft data that may be incomplete". Text columns hold a single space where the source has no value.
+The catalog-wide caveats apply. Read the [terms](../../LICENSE.md) and the [catalog quirks](../../AGENTS.md#quirks-that-produce-silently-wrong-answers).
 
 ---
 

@@ -2,13 +2,17 @@
   "type": "Collection",
   "id": "fema-dfirm-2009/shoreline",
   "stac_version": "1.1.0",
-  "description": "The shoreline from the 2009 Suffolk County flood map. The layer covers all of Suffolk County. Read [AGENTS.md](AGENTS.md) for the column meanings and tested queries.",
+  "description": "The shoreline from the 2009 Suffolk County flood map. The layer extends across Suffolk County, beyond the Town. Read [AGENTS.md](AGENTS.md) for the column meanings and tested queries.",
   "links": [
     {
       "rel": "root",
       "href": "../../catalog.json",
-      "type": "application/json",
-      "title": "Town of East Hampton, NY GIS Layers"
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
     },
     {
       "rel": "license",
@@ -20,12 +24,6 @@
       "href": "https://eh-gis.ehamptonny.gov/arcgis/rest/services/MapServiceForOpenGov/MapServer/35",
       "type": "text/html",
       "title": "Original source"
-    },
-    {
-      "rel": "parent",
-      "href": "../catalog.json",
-      "type": "application/json",
-      "title": "FEMA Flood Insurance Rate Map, 2009"
     },
     {
       "rel": "agents",
@@ -46,21 +44,53 @@
       "pmtiles:layers": [
         "shoreline"
       ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/east-hampton-catalog/fema-dfirm-2009/shoreline/collection.json",
+      "type": "text/html",
+      "title": "Open in the Portolan browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/nlebovits/east-hampton-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/nlebovits/east-hampton-catalog/issues",
+      "type": "text/html",
+      "title": "Report a problem"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/east-hampton-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
     }
   ],
   "stac_extensions": [
     "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
     "https://stac-extensions.github.io/table/v1.2.0/schema.json",
     "https://stac-extensions.github.io/file/v2.1.0/schema.json",
-    "https://schemas.portolan-sdi.org/portolan/v0.2.0/schema.json",
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
     "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
   ],
-  "updated": "2026-10-15T11:43:49Z",
-  "geoparquet:geometry_type": "LineString",
+  "updated": "2026-12-15T10:19:03Z",
+  "geoparquet:geometry_type": [
+    "LineString",
+    "MultiLineString"
+  ],
   "geoparquet:feature_count": 803,
   "table:row_count": 803,
   "table:primary_geometry": "geometry",
   "table:columns": [
+    {
+      "name": "geometry",
+      "type": "binary",
+      "description": "Feature geometry in EPSG:2263 (US survey feet)."
+    },
     {
       "name": "OBJECTID",
       "type": "int64",
@@ -80,11 +110,6 @@
       "name": "bbox",
       "type": "struct<xmin: double, ymin: double, xmax: double, ymax: double>",
       "description": "Bounding box of the geometry, for spatial filters."
-    },
-    {
-      "name": "geometry",
-      "type": "binary",
-      "description": "Feature geometry in EPSG:2263 (US survey feet)."
     }
   ],
   "pmtiles:min_zoom": 0,
@@ -105,7 +130,7 @@
         [
           -73.4970259,
           40.6096969,
-          -71.85619674809033,
+          -71.856197,
           41.2923879
         ]
       ]
@@ -147,28 +172,21 @@
     "shoreline": {
       "href": "./shoreline.parquet",
       "type": "application/vnd.apache.parquet",
-      "file:size": 21257142,
-      "file:checksum": "1220662a2fc10d23a88844dddfcef8428956976a1da637e4134f0c3d8d20c6fcc742",
-      "proj:code": "EPSG:2263",
+      "title": "FIRM Shoreline, 2009 (GeoParquet)",
+      "description": "Every feature of ArcGIS layer 35, in EPSG:2263. `table:columns` describes each column.",
+      "file:size": 20601335,
+      "file:checksum": "122009ea7045ea28c53d7a6a4dabe9ea9d8adfa13fefb7eab61cfdad271d4eb9f1fe",
       "roles": [
         "data"
-      ]
-    },
-    "documentation": {
-      "href": "./README.md",
-      "type": "text/markdown",
-      "file:size": 2846,
-      "file:checksum": "1220e414b3891efdd53076aba82c80f803d0007b5533579751fbbdc422ba17a9d611",
-      "roles": [
-        "documentation"
       ]
     },
     "shoreline-tiles": {
       "href": "./shoreline.pmtiles",
       "type": "application/vnd.pmtiles",
-      "title": "shoreline (vector tiles)",
-      "file:size": 5901250,
-      "file:checksum": "12205bff6533f205b6b6630377692b4f84a80811d83bb322e72b14159021a8d350a4",
+      "title": "FIRM Shoreline, 2009 (vector tiles)",
+      "description": "PMTiles vector tiles of the same features, in Web Mercator, for web maps.",
+      "file:size": 5901252,
+      "file:checksum": "1220e041c576f12376a98c2cca0b1d662fd4d7f8098ad218e1f71e057363e37468fe",
       "roles": [
         "visual"
       ]
@@ -177,6 +195,7 @@
       "href": "./styles/default.json",
       "type": "application/vnd.mapbox.style+json",
       "title": "FIRM Shoreline, 2009",
+      "description": "FIRM Shoreline, 2009 in one color.",
       "file:size": 504,
       "file:checksum": "1220a124455dc585f47c688a2be1ba535c958d1abcf250551c38da7b4a5b855a0e2f",
       "roles": [
@@ -187,11 +206,24 @@
     "thumbnail": {
       "href": "./shoreline.thumb.jpg",
       "type": "image/jpeg",
-      "file:size": 63187,
-      "file:checksum": "12208a04bec9e46259add851edfce20827c5db5c9cc4ba73f7ac1bae251028cc7868",
+      "title": "FIRM Shoreline, 2009 thumbnail",
+      "description": "Preview of the default style over the Esri World Light Gray Canvas basemap, rendered with chiitiler.",
+      "file:size": 68890,
+      "file:checksum": "12200de2da634cba98de44141e4ad89f8e7a97923e9095e6fd28c5664fd91c14d26d",
       "roles": [
         "thumbnail"
       ]
+    },
+    "documentation": {
+      "href": "./README.md",
+      "type": "text/markdown",
+      "roles": [
+        "documentation"
+      ],
+      "title": "FIRM Shoreline, 2009 README",
+      "description": "Description, schema, quick start, and provenance of this collection.",
+      "file:size": 3439,
+      "file:checksum": "122049f263b696f557827673d45b7d78c73be74f9c1f95eb46d900d00027253f2c4b"
     }
   }
 }

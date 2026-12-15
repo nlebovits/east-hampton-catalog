@@ -7,8 +7,12 @@
     {
       "rel": "root",
       "href": "../../catalog.json",
-      "type": "application/json",
-      "title": "Town of East Hampton, NY GIS Layers"
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
     },
     {
       "rel": "license",
@@ -20,12 +24,6 @@
       "href": "https://eh-gis.ehamptonny.gov/arcgis/rest/services/MapServiceForOpenGov/MapServer/22",
       "type": "text/html",
       "title": "Original source"
-    },
-    {
-      "rel": "parent",
-      "href": "../catalog.json",
-      "type": "application/json",
-      "title": "Coastal Management"
     },
     {
       "rel": "agents",
@@ -46,21 +44,53 @@
       "pmtiles:layers": [
         "lwrp-reaches"
       ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/east-hampton-catalog/coastal/lwrp-reaches/collection.json",
+      "type": "text/html",
+      "title": "Open in the Portolan browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/nlebovits/east-hampton-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/nlebovits/east-hampton-catalog/issues",
+      "type": "text/html",
+      "title": "Report a problem"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/east-hampton-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
     }
   ],
   "stac_extensions": [
     "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
     "https://stac-extensions.github.io/table/v1.2.0/schema.json",
     "https://stac-extensions.github.io/file/v2.1.0/schema.json",
-    "https://schemas.portolan-sdi.org/portolan/v0.2.0/schema.json",
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
     "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
   ],
-  "updated": "2026-10-15T11:43:49Z",
-  "geoparquet:geometry_type": "MultiPolygon",
+  "updated": "2026-12-15T10:19:03Z",
+  "geoparquet:geometry_type": [
+    "MultiPolygon",
+    "Polygon"
+  ],
   "geoparquet:feature_count": 24,
   "table:row_count": 24,
   "table:primary_geometry": "geometry",
   "table:columns": [
+    {
+      "name": "geometry",
+      "type": "binary",
+      "description": "Feature geometry in EPSG:2263 (US survey feet)."
+    },
     {
       "name": "OBJECTID",
       "type": "int64",
@@ -85,11 +115,6 @@
       "name": "bbox",
       "type": "struct<xmin: double, ymin: double, xmax: double, ymax: double>",
       "description": "Bounding box of the geometry, for spatial filters."
-    },
-    {
-      "name": "geometry",
-      "type": "binary",
-      "description": "Feature geometry in EPSG:2263 (US survey feet)."
     }
   ],
   "pmtiles:min_zoom": 0,
@@ -108,10 +133,10 @@
     "spatial": {
       "bbox": [
         [
-          -72.2726403459387,
+          -72.2726399,
           40.923766,
-          -71.85609783212874,
-          41.12388991598092
+          -71.8560979,
+          41.1238899
         ]
       ]
     },
@@ -146,28 +171,21 @@
     "lwrp-reaches": {
       "href": "./lwrp-reaches.parquet",
       "type": "application/vnd.apache.parquet",
-      "file:size": 161438,
-      "file:checksum": "1220968fb261f3d80392a1fac93785f2c3a5f0f71c3fa3ade1767d3c5ff49363fb6e",
-      "proj:code": "EPSG:2263",
+      "title": "LWRP Reach Boundaries (GeoParquet)",
+      "description": "Every feature of ArcGIS layer 22, in EPSG:2263. `table:columns` describes each column.",
+      "file:size": 145550,
+      "file:checksum": "122010d25fe9980db0bde47822dc60243e1c963788e639277635a8bab8d0da881168",
       "roles": [
         "data"
-      ]
-    },
-    "documentation": {
-      "href": "./README.md",
-      "type": "text/markdown",
-      "file:size": 3231,
-      "file:checksum": "122079af4e0d241b2298ca9735e6993a49bf7af27a3030091a84bfb6b9d40b2bd848",
-      "roles": [
-        "documentation"
       ]
     },
     "lwrp-reaches-tiles": {
       "href": "./lwrp-reaches.pmtiles",
       "type": "application/vnd.pmtiles",
-      "title": "lwrp-reaches (vector tiles)",
-      "file:size": 54932,
-      "file:checksum": "1220f02f00a2356c7b69060190c1eaf731a0e1fca3b0f0b0fff8d620313cf424eb7a",
+      "title": "LWRP Reach Boundaries (vector tiles)",
+      "description": "PMTiles vector tiles of the same features, in Web Mercator, for web maps.",
+      "file:size": 54941,
+      "file:checksum": "12205867a30914f4df1d1a7ba59371266d41961ab096c02667e3957705d1fa429207",
       "roles": [
         "visual"
       ]
@@ -176,6 +194,7 @@
       "href": "./styles/default.json",
       "type": "application/vnd.mapbox.style+json",
       "title": "LWRP Reach Boundaries by lwrp reach",
+      "description": "Fill color shows the `ID` column. See the column description for the meaning of each code.",
       "file:size": 1354,
       "file:checksum": "1220b032a9b812160caa056515acb934224ad5acd70a146053c46b3a5b8c7b7969ff",
       "roles": [
@@ -186,11 +205,24 @@
     "thumbnail": {
       "href": "./lwrp-reaches.thumb.jpg",
       "type": "image/jpeg",
-      "file:size": 34160,
-      "file:checksum": "1220457fdcba27c5c29537c251990354912e74b2840494f0fd0510b8925d6c6f5754",
+      "title": "LWRP Reach Boundaries thumbnail",
+      "description": "Preview of the default style over the Esri World Light Gray Canvas basemap, rendered with chiitiler.",
+      "file:size": 38723,
+      "file:checksum": "12207f3acc289f732fd306d6a9287d91cb70ccd701ba6af08f2fa1a9a4ba3764dfd3",
       "roles": [
         "thumbnail"
       ]
+    },
+    "documentation": {
+      "href": "./README.md",
+      "type": "text/markdown",
+      "roles": [
+        "documentation"
+      ],
+      "title": "LWRP Reach Boundaries README",
+      "description": "Description, schema, quick start, and provenance of this collection.",
+      "file:size": 3721,
+      "file:checksum": "1220ff54313636eab5aa4e23ff0a289f4e702fdccee0ca22f2362412d6d30f10b423"
     }
   }
 }

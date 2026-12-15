@@ -1,50 +1,42 @@
 # Zoning Districts
 
+[Open in data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/east-hampton-catalog/zoning/zoning-districts/collection.json) · [Source repository](https://github.com/nlebovits/east-hampton-catalog) · [Report a problem](https://github.com/nlebovits/east-hampton-catalog/issues) · [Hosting repository](https://source.coop/portolan-mirrors/east-hampton-catalog)
+
 Use districts of the Town, 458 polygons. The Town states: "It was created by combining the parcel boundaries within a region demarcated by the zoning lines ... This is not the official zoning for the Town ... The Towns legal zoning is represented on the official published maps, as it is directed in the Town Code." The district codes come from [§ 255-2-10](https://ecode360.com/10414303) of the Town Code. Read [AGENTS.md](AGENTS.md) for the column meanings and tested queries.
 
-![East Hampton](https://img.shields.io/badge/East_Hampton-blue) ![zoning](https://img.shields.io/badge/zoning-blue) ![overlay districts](https://img.shields.io/badge/overlay_districts-blue) ![groundwater](https://img.shields.io/badge/groundwater-blue)
+![East Hampton](https://img.shields.io/badge/East_Hampton-blue) ![Zoning and Overlay Districts](https://img.shields.io/badge/Zoning_and_Overlay_Districts-blue)
 
 ## Spatial Coverage
 
-- **Bounding Box**: [-72.28516501631462, 40.92377652983305, -71.85611857821041, 41.124776123352916]
-
-## Temporal Coverage
-
-- **Start**: open
-- **End**: ongoing
+- **Bounding Box**: `[-72.2851649, 40.9237769, -71.8561189, 41.124776]`
 
 ## Schema
 
 | Column | Type | Description |
 |--------|------|-------------|
+| geometry | binary | Feature geometry in EPSG:2263 (US survey feet). |
 | OBJECTID | int64 | ArcGIS object ID in the source layer. |
 | Zoning | string | Use district code from Town Code § 255-2-10. PC is Park and Conservation. A10, A5, A3, A2, A, and B are single-family Residence districts. MF is Multifamily. CB is Central Business. NB is Neighborhood Business. CI is Commercial-Industrial. RS is Resort. WF is Waterfront. CS is Commercial-Service. |
 | bbox | struct<xmin: double, ymin: double, xmax: double, ymax: double> | Bounding box of the geometry, for spatial filters. |
-| geometry | binary | Feature geometry in EPSG:2263 (US survey feet). |
 
 ## Files
 
-| File | Size | Checksum |
-|------|------|----------|
-| ./zoning-districts.parquet | 790.8 KB | 1220cfaf8503... |
-| ./README.md | 3.4 KB | 12208da3eaf8... |
-| ./zoning-districts.pmtiles | 330.2 KB | 12202464f825... |
-| ./styles/default.json | 1.4 KB | 1220ad1cff44... |
-| ./zoning-districts.thumb.jpg | 71.1 KB | 12207fcf95df... |
+| File | Size |
+|---|---|
+| [zoning-districts.parquet](https://data.source.coop/portolan-mirrors/east-hampton-catalog/zoning/zoning-districts/zoning-districts.parquet) | 776.0 KB |
+| [zoning-districts.pmtiles](https://data.source.coop/portolan-mirrors/east-hampton-catalog/zoning/zoning-districts/zoning-districts.pmtiles) | 330.3 KB |
+| [styles/default.json](https://data.source.coop/portolan-mirrors/east-hampton-catalog/zoning/zoning-districts/styles/default.json) | 1.4 KB |
+| [zoning-districts.thumb.jpg](https://data.source.coop/portolan-mirrors/east-hampton-catalog/zoning/zoning-districts/zoning-districts.thumb.jpg) | 77.2 KB |
 
 ## Quick Start
 
 ```python
-import geopandas as gpd
+import duckdb
 
-gdf = gpd.read_parquet("./zoning-districts.parquet")
-print(gdf.head())
+con = duckdb.connect()
+con.sql("INSTALL spatial; LOAD spatial;")
+print(con.sql("SELECT * FROM read_parquet('https://data.source.coop/portolan-mirrors/east-hampton-catalog/zoning/zoning-districts/zoning-districts.parquet') LIMIT 5"))
 ```
-
-## STAC Metadata
-
-- **root**: `../../catalog.json`
-- **parent**: `../catalog.json`
 
 ## Source
 
@@ -52,7 +44,7 @@ print(gdf.head())
 
 ## Processing Notes
 
-Extracted from [ArcGIS layer 82](https://eh-gis.ehamptonny.gov/arcgis/rest/services/MapServiceForOpenGov/MapServer/82) of the Town's MapServiceForOpenGov service on 2026-10-15 with `portolan extract arcgis`. Kept in the source CRS, EPSG:2263. Removed columns that hold no data or that ArcGIS computes from the geometry: Shape. Rows sorted on a Hilbert curve with gpio. Built by `tools/build_catalog.py` in [nlebovits/east-hampton-catalog](https://github.com/nlebovits/east-hampton-catalog).
+Extracted from [ArcGIS layer 82](https://eh-gis.ehamptonny.gov/arcgis/rest/services/MapServiceForOpenGov/MapServer/82) of the Town's MapServiceForOpenGov service on 2026-12-15 with `portolan extract arcgis`. Kept in the source CRS, EPSG:2263. Removed columns that hold no data or that ArcGIS computes from the geometry: Shape. Rows sorted on a Hilbert curve with gpio. Built by `tools/build_catalog.py` in [nlebovits/east-hampton-catalog](https://github.com/nlebovits/east-hampton-catalog).
 
 ## Attribution
 
@@ -68,7 +60,7 @@ Nissim Lebovits <nissim@radiant.earth>
 
 ## Known Issues
 
-The Town publishes no license for the service. See [LICENSE.md](LICENSE.md). The service description states that it "contains draft data that may be incomplete". Text columns hold a single space where the source has no value.
+The catalog-wide caveats apply. Read the [terms](../../LICENSE.md) and the [catalog quirks](../../AGENTS.md#quirks-that-produce-silently-wrong-answers).
 
 ---
 

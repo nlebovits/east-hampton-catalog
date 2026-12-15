@@ -38,14 +38,11 @@ ACCEPTED: set[str] = set()
 config = load_config()
 target = ROOT / config["publish_dir"]
 
-# The floor comes from portolan-cli/pyproject.toml:54. Rules PTL-LNK-007,
-# PTL-LNK-008, PTL-LNK-009 and PTL-AST-006 do not exist below rashid 0.1.5.
-# This gate asserts all four. A rashid below the floor reports a pass for a
-# catalog that it never checked against those four rules. The upper bound stops
-# an unreviewed 0.2 rule set from changing what this gate means.
-MIN_VERSION = (0, 1, 8)
-MAX_VERSION = (0, 2, 0)
-SPEC = "rashid>=0.1.8,<0.2.0"
+# Reviewed against rashid 0.5.2 and its bundled Portolan v0.3.0 rules.
+# Take patch releases, but review a new minor rule set before widening this.
+MIN_VERSION = (0, 5, 2)
+MAX_VERSION = (0, 6, 0)
+SPEC = "rashid>=0.5.2,<0.6.0"
 INSTALL = f"python -m pip install '{SPEC}'"
 
 
@@ -66,7 +63,7 @@ def rashid_version() -> tuple[int, ...]:
         fail(f"rashid --version did not run ({exc})")
     if proc.returncode != 0:
         fail(f"rashid --version exited {proc.returncode}")
-    # rashid 0.1.6 prints "rashid, version 0.1.6". Read the first X.Y.Z in the
+    # rashid prints "rashid, version X.Y.Z". Read the first X.Y.Z in the
     # output, and fail on a string with no version in it. A gate that cannot
     # read the version must not assume the version is good.
     text = (proc.stdout + proc.stderr).strip()

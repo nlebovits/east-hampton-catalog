@@ -1,51 +1,43 @@
 # Agricultural Overlay District
 
+[Open in data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/east-hampton-catalog/zoning/agricultural-overlay/collection.json) · [Source repository](https://github.com/nlebovits/east-hampton-catalog) · [Report a problem](https://github.com/nlebovits/east-hampton-catalog/issues) · [Hosting repository](https://source.coop/portolan-mirrors/east-hampton-catalog)
+
 The Agricultural Overlay District, 20 polygons. Under [§ 255-3-30](https://ecode360.com/10414408) of the Town Code, its purpose is "to reasonably control and, to the extent possible, prevent the unnecessary loss of those currently open lands within the Town containing large and contiguous areas of prime agricultural soils". Read [AGENTS.md](AGENTS.md) for the column meanings and tested queries.
 
-![East Hampton](https://img.shields.io/badge/East_Hampton-blue) ![zoning](https://img.shields.io/badge/zoning-blue) ![overlay districts](https://img.shields.io/badge/overlay_districts-blue) ![groundwater](https://img.shields.io/badge/groundwater-blue)
+![East Hampton](https://img.shields.io/badge/East_Hampton-blue) ![Zoning and Overlay Districts](https://img.shields.io/badge/Zoning_and_Overlay_Districts-blue)
 
 ## Spatial Coverage
 
-- **Bounding Box**: [-72.262388, 40.924573937817094, -71.893669, 41.055669]
-
-## Temporal Coverage
-
-- **Start**: open
-- **End**: ongoing
+- **Bounding Box**: `[-72.262388, 40.924574, -71.893669, 41.055669]`
 
 ## Schema
 
 | Column | Type | Description |
 |--------|------|-------------|
-| OBJECTID | int64 | ArcGIS object ID in the source layer. |
-| Area_Sq_Ft | double | Area in square feet, as the Town computed it. Null in 1 row. |
-| Acres | double | Area in acres, as the Town computed it. Null in 1 row. |
-| bbox | struct<xmin: double, ymin: double, xmax: double, ymax: double> | Bounding box of the geometry, for spatial filters. |
 | geometry | binary | Feature geometry in EPSG:2263 (US survey feet). |
+| OBJECTID | int64 | ArcGIS object ID in the source layer. |
+| Area_Sq_Ft | double | Area in square feet, as the Town computed it. Null in 1 of 20 rows. |
+| Acres | double | Area in acres, as the Town computed it. Null in 1 of 20 rows. |
+| bbox | struct<xmin: double, ymin: double, xmax: double, ymax: double> | Bounding box of the geometry, for spatial filters. |
 
 ## Files
 
-| File | Size | Checksum |
-|------|------|----------|
-| ./agricultural-overlay.parquet | 26.6 KB | 1220bff7966a... |
-| ./README.md | 3.2 KB | 122063732df0... |
-| ./agricultural-overlay.pmtiles | 16.8 KB | 122019e78840... |
-| ./styles/default.json | 723 B | 1220e1036a0d... |
-| ./agricultural-overlay.thumb.jpg | 49.4 KB | 1220056263a7... |
+| File | Size |
+|---|---|
+| [agricultural-overlay.parquet](https://data.source.coop/portolan-mirrors/east-hampton-catalog/zoning/agricultural-overlay/agricultural-overlay.parquet) | 22.7 KB |
+| [agricultural-overlay.pmtiles](https://data.source.coop/portolan-mirrors/east-hampton-catalog/zoning/agricultural-overlay/agricultural-overlay.pmtiles) | 16.8 KB |
+| [styles/default.json](https://data.source.coop/portolan-mirrors/east-hampton-catalog/zoning/agricultural-overlay/styles/default.json) | 723 B |
+| [agricultural-overlay.thumb.jpg](https://data.source.coop/portolan-mirrors/east-hampton-catalog/zoning/agricultural-overlay/agricultural-overlay.thumb.jpg) | 52.7 KB |
 
 ## Quick Start
 
 ```python
-import geopandas as gpd
+import duckdb
 
-gdf = gpd.read_parquet("./agricultural-overlay.parquet")
-print(gdf.head())
+con = duckdb.connect()
+con.sql("INSTALL spatial; LOAD spatial;")
+print(con.sql("SELECT * FROM read_parquet('https://data.source.coop/portolan-mirrors/east-hampton-catalog/zoning/agricultural-overlay/agricultural-overlay.parquet') LIMIT 5"))
 ```
-
-## STAC Metadata
-
-- **root**: `../../catalog.json`
-- **parent**: `../catalog.json`
 
 ## Source
 
@@ -53,7 +45,7 @@ print(gdf.head())
 
 ## Processing Notes
 
-Extracted from [ArcGIS layer 67](https://eh-gis.ehamptonny.gov/arcgis/rest/services/MapServiceForOpenGov/MapServer/67) of the Town's MapServiceForOpenGov service on 2026-10-15 with `portolan extract arcgis`. Kept in the source CRS, EPSG:2263. Removed columns that hold no data or that ArcGIS computes from the geometry: Shape, Shape.STArea(), Shape.STLength(). Rows sorted on a Hilbert curve with gpio. Built by `tools/build_catalog.py` in [nlebovits/east-hampton-catalog](https://github.com/nlebovits/east-hampton-catalog).
+Extracted from [ArcGIS layer 67](https://eh-gis.ehamptonny.gov/arcgis/rest/services/MapServiceForOpenGov/MapServer/67) of the Town's MapServiceForOpenGov service on 2026-12-15 with `portolan extract arcgis`. Kept in the source CRS, EPSG:2263. Removed columns that hold no data or that ArcGIS computes from the geometry: Shape, Shape.STArea(), Shape.STLength(). Rows sorted on a Hilbert curve with gpio. Built by `tools/build_catalog.py` in [nlebovits/east-hampton-catalog](https://github.com/nlebovits/east-hampton-catalog).
 
 ## Attribution
 
@@ -69,7 +61,7 @@ Nissim Lebovits <nissim@radiant.earth>
 
 ## Known Issues
 
-The Town publishes no license for the service. See [LICENSE.md](LICENSE.md). The service description states that it "contains draft data that may be incomplete". Text columns hold a single space where the source has no value.
+The catalog-wide caveats apply. Read the [terms](../../LICENSE.md) and the [catalog quirks](../../AGENTS.md#quirks-that-produce-silently-wrong-answers).
 
 ---
 

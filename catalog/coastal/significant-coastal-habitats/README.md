@@ -1,55 +1,47 @@
 # Significant Coastal Fish and Wildlife Habitats
 
-Significant Coastal Fish and Wildlife Habitats (SCFWH) in the Town. The [NYS Department of State](https://dos.ny.gov/significant-coastal-fish-wildlife-habitats) designates these habitats and publishes a narrative for each one. [LWRP Section III](https://docs.dos.ny.gov/opd-lwrp/LWRP/East%20Hampton_T/Original/LWRP/Section%20III.pdf) lists sixteen State habitats in the Town and five habitats that the Town designated as locally significant. Read [AGENTS.md](AGENTS.md) for the column meanings and tested queries.
+[Open in data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/east-hampton-catalog/coastal/significant-coastal-habitats/collection.json) · [Source repository](https://github.com/nlebovits/east-hampton-catalog) · [Report a problem](https://github.com/nlebovits/east-hampton-catalog/issues) · [Hosting repository](https://source.coop/portolan-mirrors/east-hampton-catalog)
 
-![East Hampton](https://img.shields.io/badge/East_Hampton-blue) ![coastal management](https://img.shields.io/badge/coastal_management-blue) ![LWRP](https://img.shields.io/badge/LWRP-blue) ![habitats](https://img.shields.io/badge/habitats-blue)
+Significant Coastal Fish and Wildlife Habitats (SCFWH) in the Town. The [NYS Department of State](https://dos.ny.gov/significant-coastal-fish-wildlife-habitats) designates these habitats and publishes a narrative for each one. [LWRP Section III](https://docs.dos.ny.gov/opd-lwrp/LWRP/East%20Hampton_T/Original/LWRP/Section%20III.pdf) lists sixteen State habitats in the Town and five habitats that the Town designated itself. The layer holds 19 State habitat names under 17 habitat codes, and 5 Town-designated habitats. Read [AGENTS.md](AGENTS.md) for the column meanings and tested queries.
+
+![East Hampton](https://img.shields.io/badge/East_Hampton-blue) ![Coastal Management](https://img.shields.io/badge/Coastal_Management-blue)
 
 ## Spatial Coverage
 
-- **Bounding Box**: [-72.31317309642742, 40.926596, -71.78914067673409, 41.13455805708495]
-
-## Temporal Coverage
-
-- **Start**: open
-- **End**: ongoing
+- **Bounding Box**: `[-72.313173, 40.926596, -71.7891409, 41.1345579]`
 
 ## Schema
 
 | Column | Type | Description |
 |--------|------|-------------|
+| geometry | binary | Feature geometry in EPSG:2263 (US survey feet). |
 | OBJECTID | int64 | ArcGIS object ID in the source layer. |
-| NAME | string | State habitat name. A single space for a locally significant habitat. |
+| NAME | string | State habitat name. A single space for a Town-designated habitat. |
 | TXT | string | The habitat name without spaces, for example NapeagueBeach. |
-| SCFWH | string | State habitat code, for example EH-3. The value is 0 for a locally significant habitat. |
-| LOCALLYSIG | string | Name of a locally significant habitat. A single space for a State habitat. |
+| SCFWH | string | State habitat code, for example EH-3. The value is 0 for a Town-designated habitat. |
+| LOCALLYSIG | string | Name of a Town-designated habitat. A single space for a State habitat. |
 | Area_Sq_Ft | double | Area in square feet, as the Town computed it. |
 | Acres | double | Area in acres, as the Town computed it. |
 | bbox | struct<xmin: double, ymin: double, xmax: double, ymax: double> | Bounding box of the geometry, for spatial filters. |
-| geometry | binary | Feature geometry in EPSG:2263 (US survey feet). |
 
 ## Files
 
-| File | Size | Checksum |
-|------|------|----------|
-| ./significant-coastal-habitats.parquet | 145.8 KB | 12209a9e0469... |
-| ./README.md | 3.6 KB | 122021498e48... |
-| ./significant-coastal-habitats.pmtiles | 73.3 KB | 1220b7a0b77c... |
-| ./styles/default.json | 1.2 KB | 122085fa6dfd... |
-| ./significant-coastal-habitats.thumb.jpg | 40.0 KB | 1220c53c886b... |
+| File | Size |
+|---|---|
+| [significant-coastal-habitats.parquet](https://data.source.coop/portolan-mirrors/east-hampton-catalog/coastal/significant-coastal-habitats/significant-coastal-habitats.parquet) | 131.7 KB |
+| [significant-coastal-habitats.pmtiles](https://data.source.coop/portolan-mirrors/east-hampton-catalog/coastal/significant-coastal-habitats/significant-coastal-habitats.pmtiles) | 73.3 KB |
+| [styles/default.json](https://data.source.coop/portolan-mirrors/east-hampton-catalog/coastal/significant-coastal-habitats/styles/default.json) | 1.2 KB |
+| [significant-coastal-habitats.thumb.jpg](https://data.source.coop/portolan-mirrors/east-hampton-catalog/coastal/significant-coastal-habitats/significant-coastal-habitats.thumb.jpg) | 44.6 KB |
 
 ## Quick Start
 
 ```python
-import geopandas as gpd
+import duckdb
 
-gdf = gpd.read_parquet("./significant-coastal-habitats.parquet")
-print(gdf.head())
+con = duckdb.connect()
+con.sql("INSTALL spatial; LOAD spatial;")
+print(con.sql("SELECT * FROM read_parquet('https://data.source.coop/portolan-mirrors/east-hampton-catalog/coastal/significant-coastal-habitats/significant-coastal-habitats.parquet') LIMIT 5"))
 ```
-
-## STAC Metadata
-
-- **root**: `../../catalog.json`
-- **parent**: `../catalog.json`
 
 ## Source
 
@@ -57,7 +49,7 @@ print(gdf.head())
 
 ## Processing Notes
 
-Extracted from [ArcGIS layer 21](https://eh-gis.ehamptonny.gov/arcgis/rest/services/MapServiceForOpenGov/MapServer/21) of the Town's MapServiceForOpenGov service on 2026-10-15 with `portolan extract arcgis`. Kept in the source CRS, EPSG:2263. Removed columns that hold no data or that ArcGIS computes from the geometry: Shape. Rows sorted on a Hilbert curve with gpio. Built by `tools/build_catalog.py` in [nlebovits/east-hampton-catalog](https://github.com/nlebovits/east-hampton-catalog).
+Extracted from [ArcGIS layer 21](https://eh-gis.ehamptonny.gov/arcgis/rest/services/MapServiceForOpenGov/MapServer/21) of the Town's MapServiceForOpenGov service on 2026-12-15 with `portolan extract arcgis`. Kept in the source CRS, EPSG:2263. Removed columns that hold no data or that ArcGIS computes from the geometry: Shape. Rows sorted on a Hilbert curve with gpio. Built by `tools/build_catalog.py` in [nlebovits/east-hampton-catalog](https://github.com/nlebovits/east-hampton-catalog).
 
 ## Attribution
 
@@ -73,7 +65,7 @@ Nissim Lebovits <nissim@radiant.earth>
 
 ## Known Issues
 
-The Town publishes no license for the service. See [LICENSE.md](LICENSE.md). The service description states that it "contains draft data that may be incomplete". Text columns hold a single space where the source has no value.
+The catalog-wide caveats apply. Read the [terms](../../LICENSE.md) and the [catalog quirks](../../AGENTS.md#quirks-that-produce-silently-wrong-answers).
 
 ---
 

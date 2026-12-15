@@ -1,53 +1,45 @@
 # Recreational Overlay District
 
+[Open in data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/east-hampton-catalog/zoning/recreational-overlay/collection.json) · [Source repository](https://github.com/nlebovits/east-hampton-catalog) · [Report a problem](https://github.com/nlebovits/east-hampton-catalog/issues) · [Hosting repository](https://source.coop/portolan-mirrors/east-hampton-catalog)
+
 The Recreational Overlay District (ROD), one polygon. Town Code [§ 255-5-50](https://ecode360.com/10414858) lets the Planning Board approve clearing of up to 50% of a lot in this district for a major recreational facility. Read [AGENTS.md](AGENTS.md) for the column meanings and tested queries.
 
-![East Hampton](https://img.shields.io/badge/East_Hampton-blue) ![zoning](https://img.shields.io/badge/zoning-blue) ![overlay districts](https://img.shields.io/badge/overlay_districts-blue) ![groundwater](https://img.shields.io/badge/groundwater-blue)
+![East Hampton](https://img.shields.io/badge/East_Hampton-blue) ![Zoning and Overlay Districts](https://img.shields.io/badge/Zoning_and_Overlay_Districts-blue)
 
 ## Spatial Coverage
 
-- **Bounding Box**: [-72.242961, 40.96017979086054, -72.23828877140994, 40.96439]
-
-## Temporal Coverage
-
-- **Start**: open
-- **End**: ongoing
+- **Bounding Box**: `[-72.242961, 40.96018, -72.238289, 40.96439]`
 
 ## Schema
 
 | Column | Type | Description |
 |--------|------|-------------|
+| geometry | binary | Feature geometry in EPSG:2263 (US survey feet). |
 | OBJECTID | int64 | ArcGIS object ID in the source layer. |
 | BTCAMP | double | Unlabeled number from the source, 4. The meaning is not published. |
 | ZONING | string | Underlying use district code, A5. |
 | ROD | double | Unlabeled number from the source, 1. The meaning is not published. |
 | DSBL19 | string | Suffolk County tax map number (district, section, block, lot) as a 19-character string. |
 | bbox | struct<xmin: double, ymin: double, xmax: double, ymax: double> | Bounding box of the geometry, for spatial filters. |
-| geometry | binary | Feature geometry in EPSG:2263 (US survey feet). |
 
 ## Files
 
-| File | Size | Checksum |
-|------|------|----------|
-| ./recreational-overlay.parquet | 4.8 KB | 122071bad832... |
-| ./README.md | 3.1 KB | 1220a8802971... |
-| ./recreational-overlay.pmtiles | 1.9 KB | 1220ccc09c08... |
-| ./styles/default.json | 723 B | 122065e81fa0... |
-| ./recreational-overlay.thumb.jpg | 20.5 KB | 12202b139e8b... |
+| File | Size |
+|---|---|
+| [recreational-overlay.parquet](https://data.source.coop/portolan-mirrors/east-hampton-catalog/zoning/recreational-overlay/recreational-overlay.parquet) | 5.1 KB |
+| [recreational-overlay.pmtiles](https://data.source.coop/portolan-mirrors/east-hampton-catalog/zoning/recreational-overlay/recreational-overlay.pmtiles) | 1.9 KB |
+| [styles/default.json](https://data.source.coop/portolan-mirrors/east-hampton-catalog/zoning/recreational-overlay/styles/default.json) | 723 B |
+| [recreational-overlay.thumb.jpg](https://data.source.coop/portolan-mirrors/east-hampton-catalog/zoning/recreational-overlay/recreational-overlay.thumb.jpg) | 25.5 KB |
 
 ## Quick Start
 
 ```python
-import geopandas as gpd
+import duckdb
 
-gdf = gpd.read_parquet("./recreational-overlay.parquet")
-print(gdf.head())
+con = duckdb.connect()
+con.sql("INSTALL spatial; LOAD spatial;")
+print(con.sql("SELECT * FROM read_parquet('https://data.source.coop/portolan-mirrors/east-hampton-catalog/zoning/recreational-overlay/recreational-overlay.parquet') LIMIT 5"))
 ```
-
-## STAC Metadata
-
-- **root**: `../../catalog.json`
-- **parent**: `../catalog.json`
 
 ## Source
 
@@ -55,7 +47,7 @@ print(gdf.head())
 
 ## Processing Notes
 
-Extracted from [ArcGIS layer 68](https://eh-gis.ehamptonny.gov/arcgis/rest/services/MapServiceForOpenGov/MapServer/68) of the Town's MapServiceForOpenGov service on 2026-10-15 with `portolan extract arcgis`. Kept in the source CRS, EPSG:2263. Removed columns that hold no data or that ArcGIS computes from the geometry: Shape, Shape.STArea(), Shape.STLength(). Rows sorted on a Hilbert curve with gpio. Built by `tools/build_catalog.py` in [nlebovits/east-hampton-catalog](https://github.com/nlebovits/east-hampton-catalog).
+Extracted from [ArcGIS layer 68](https://eh-gis.ehamptonny.gov/arcgis/rest/services/MapServiceForOpenGov/MapServer/68) of the Town's MapServiceForOpenGov service on 2026-12-15 with `portolan extract arcgis`. Kept in the source CRS, EPSG:2263. Removed columns that hold no data or that ArcGIS computes from the geometry: Shape, Shape.STArea(), Shape.STLength(). Rows sorted on a Hilbert curve with gpio. Built by `tools/build_catalog.py` in [nlebovits/east-hampton-catalog](https://github.com/nlebovits/east-hampton-catalog).
 
 ## Attribution
 

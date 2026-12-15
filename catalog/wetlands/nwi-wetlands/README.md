@@ -1,51 +1,43 @@
 # National Wetlands Inventory
 
+[Open in data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/east-hampton-catalog/wetlands/nwi-wetlands/collection.json) · [Source repository](https://github.com/nlebovits/east-hampton-catalog) · [Report a problem](https://github.com/nlebovits/east-hampton-catalog/issues) · [Hosting repository](https://source.coop/portolan-mirrors/east-hampton-catalog)
+
 National Wetlands Inventory (NWI) polygons, clipped by the Town to the Town area. The ATTRIBUTE column is a Cowardin classification code. The [NWI classification codes](https://www.fws.gov/program/national-wetlands-inventory/classification-codes) page decodes it. Read [AGENTS.md](AGENTS.md) for the column meanings and tested queries.
 
-![East Hampton](https://img.shields.io/badge/East_Hampton-blue) ![wetlands](https://img.shields.io/badge/wetlands-blue) ![NYSDEC](https://img.shields.io/badge/NYSDEC-blue) ![NWI](https://img.shields.io/badge/NWI-blue)
+![East Hampton](https://img.shields.io/badge/East_Hampton-blue) ![Wetlands and Watercourses](https://img.shields.io/badge/Wetlands_and_Watercourses-blue)
 
 ## Spatial Coverage
 
-- **Bounding Box**: [-72.37453022745757, 40.8750999, -71.749504, 41.12511430292322]
-
-## Temporal Coverage
-
-- **Start**: open
-- **End**: ongoing
+- **Bounding Box**: `[-72.3745299, 40.8750999, -71.749504, 41.1251139]`
 
 ## Schema
 
 | Column | Type | Description |
 |--------|------|-------------|
+| geometry | binary | Feature geometry in EPSG:2263 (US survey feet). |
 | OBJECTID | int64 | ArcGIS object ID in the source layer. |
 | ATTRIBUTE | string | Cowardin classification code. The first letter is the system. E is Estuarine, P is Palustrine, M is Marine, L is Lacustrine, and R is Riverine. |
 | Acres | double | Area in acres, as the Town computed it. |
 | bbox | struct<xmin: double, ymin: double, xmax: double, ymax: double> | Bounding box of the geometry, for spatial filters. |
-| geometry | binary | Feature geometry in EPSG:2263 (US survey feet). |
 
 ## Files
 
-| File | Size | Checksum |
-|------|------|----------|
-| ./nwi-wetlands.parquet | 1.9 MB | 1220d2ee7c94... |
-| ./README.md | 3.0 KB | 1220e3a06f7a... |
-| ./nwi-wetlands.pmtiles | 1002.3 KB | 122077c035c3... |
-| ./styles/default.json | 1.2 KB | 1220e71eccf3... |
-| ./nwi-wetlands.thumb.jpg | 53.3 KB | 122068281745... |
+| File | Size |
+|---|---|
+| [nwi-wetlands.parquet](https://data.source.coop/portolan-mirrors/east-hampton-catalog/wetlands/nwi-wetlands/nwi-wetlands.parquet) | 1.8 MB |
+| [nwi-wetlands.pmtiles](https://data.source.coop/portolan-mirrors/east-hampton-catalog/wetlands/nwi-wetlands/nwi-wetlands.pmtiles) | 1002.4 KB |
+| [styles/default.json](https://data.source.coop/portolan-mirrors/east-hampton-catalog/wetlands/nwi-wetlands/styles/default.json) | 1.7 KB |
+| [nwi-wetlands.thumb.jpg](https://data.source.coop/portolan-mirrors/east-hampton-catalog/wetlands/nwi-wetlands/nwi-wetlands.thumb.jpg) | 52.6 KB |
 
 ## Quick Start
 
 ```python
-import geopandas as gpd
+import duckdb
 
-gdf = gpd.read_parquet("./nwi-wetlands.parquet")
-print(gdf.head())
+con = duckdb.connect()
+con.sql("INSTALL spatial; LOAD spatial;")
+print(con.sql("SELECT * FROM read_parquet('https://data.source.coop/portolan-mirrors/east-hampton-catalog/wetlands/nwi-wetlands/nwi-wetlands.parquet') LIMIT 5"))
 ```
-
-## STAC Metadata
-
-- **root**: `../../catalog.json`
-- **parent**: `../catalog.json`
 
 ## Source
 
@@ -53,7 +45,7 @@ print(gdf.head())
 
 ## Processing Notes
 
-Extracted from [ArcGIS layer 29](https://eh-gis.ehamptonny.gov/arcgis/rest/services/MapServiceForOpenGov/MapServer/29) of the Town's MapServiceForOpenGov service on 2026-10-15 with `portolan extract arcgis`. Kept in the source CRS, EPSG:2263. Removed columns that hold no data or that ArcGIS computes from the geometry: Shape, AREA. Rows sorted on a Hilbert curve with gpio. Built by `tools/build_catalog.py` in [nlebovits/east-hampton-catalog](https://github.com/nlebovits/east-hampton-catalog).
+Extracted from [ArcGIS layer 29](https://eh-gis.ehamptonny.gov/arcgis/rest/services/MapServiceForOpenGov/MapServer/29) of the Town's MapServiceForOpenGov service on 2026-12-15 with `portolan extract arcgis`. Kept in the source CRS, EPSG:2263. Removed columns that hold no data or that ArcGIS computes from the geometry: Shape, AREA. Rows sorted on a Hilbert curve with gpio. Built by `tools/build_catalog.py` in [nlebovits/east-hampton-catalog](https://github.com/nlebovits/east-hampton-catalog).
 
 ## Attribution
 
@@ -69,7 +61,7 @@ Nissim Lebovits <nissim@radiant.earth>
 
 ## Known Issues
 
-173 rows hold the ATTRIBUTE value U. The NWI code list does not define U as a wetland class, and the Town does not explain it.
+173 rows hold the ATTRIBUTE value U. The NWI code list does not define U as a wetland class, and the Town does not explain it. Marine (M) and U rows cover 260,242 of the 288,543 acres in the layer. The Marine system is open ocean in the Cowardin classification. Exclude M and U before you total wetland area.
 
 ---
 

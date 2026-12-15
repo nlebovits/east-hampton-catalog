@@ -7,8 +7,12 @@
     {
       "rel": "root",
       "href": "../../catalog.json",
-      "type": "application/json",
-      "title": "Town of East Hampton, NY GIS Layers"
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
     },
     {
       "rel": "license",
@@ -20,12 +24,6 @@
       "href": "https://eh-gis.ehamptonny.gov/arcgis/rest/services/MapServiceForOpenGov/MapServer/30",
       "type": "text/html",
       "title": "Original source"
-    },
-    {
-      "rel": "parent",
-      "href": "../catalog.json",
-      "type": "application/json",
-      "title": "Coastal Management"
     },
     {
       "rel": "agents",
@@ -46,21 +44,52 @@
       "pmtiles:layers": [
         "ceha-line"
       ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/east-hampton-catalog/coastal/ceha-line/collection.json",
+      "type": "text/html",
+      "title": "Open in the Portolan browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/nlebovits/east-hampton-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/nlebovits/east-hampton-catalog/issues",
+      "type": "text/html",
+      "title": "Report a problem"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/east-hampton-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
     }
   ],
   "stac_extensions": [
     "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
     "https://stac-extensions.github.io/table/v1.2.0/schema.json",
     "https://stac-extensions.github.io/file/v2.1.0/schema.json",
-    "https://schemas.portolan-sdi.org/portolan/v0.2.0/schema.json",
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
     "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
   ],
-  "updated": "2026-10-15T11:43:49Z",
-  "geoparquet:geometry_type": "LineString",
+  "updated": "2026-12-15T10:19:03Z",
+  "geoparquet:geometry_type": [
+    "LineString"
+  ],
   "geoparquet:feature_count": 61,
   "table:row_count": 61,
   "table:primary_geometry": "geometry",
   "table:columns": [
+    {
+      "name": "geometry",
+      "type": "binary",
+      "description": "Feature geometry in EPSG:2263 (US survey feet)."
+    },
     {
       "name": "OBJECTID",
       "type": "int64",
@@ -100,11 +129,6 @@
       "name": "bbox",
       "type": "struct<xmin: double, ymin: double, xmax: double, ymax: double>",
       "description": "Bounding box of the geometry, for spatial filters."
-    },
-    {
-      "name": "geometry",
-      "type": "binary",
-      "description": "Feature geometry in EPSG:2263 (US survey feet)."
     }
   ],
   "pmtiles:min_zoom": 0,
@@ -123,10 +147,10 @@
     "spatial": {
       "bbox": [
         [
-          -72.26603135643319,
-          40.924246511746105,
-          -71.85649880379994,
-          41.1098063414011
+          -72.266031,
+          40.924247,
+          -71.856499,
+          41.1098059
         ]
       ]
     },
@@ -161,38 +185,32 @@
     "ceha-line": {
       "href": "./ceha-line.parquet",
       "type": "application/vnd.apache.parquet",
-      "file:size": 62505,
-      "file:checksum": "1220bed8e888ad56668a11cce848b2317acfa6a2913dae7cea3db18bd8276233036f",
-      "proj:code": "EPSG:2263",
+      "title": "Coastal Erosion Hazard Area Line (GeoParquet)",
+      "description": "Every feature of ArcGIS layer 30, in EPSG:2263. `table:columns` describes each column.",
+      "file:size": 49902,
+      "file:checksum": "1220828263374d702a7c914ec30090ddb564d155c3405e1680e764a498e3331939f5",
       "roles": [
         "data"
-      ]
-    },
-    "documentation": {
-      "href": "./README.md",
-      "type": "text/markdown",
-      "file:size": 3344,
-      "file:checksum": "12202903ed6778bb475548885e9b7ca655479b34a30453de181ad35feaf00e9ebcfc",
-      "roles": [
-        "documentation"
       ]
     },
     "ceha-line-tiles": {
       "href": "./ceha-line.pmtiles",
       "type": "application/vnd.pmtiles",
-      "title": "ceha-line (vector tiles)",
-      "file:size": 41057,
-      "file:checksum": "12205fafa9ddda890aede34d818029923a4b87ced4b0bf0e0a49fa03d909e1195f98",
+      "title": "Coastal Erosion Hazard Area Line (vector tiles)",
+      "description": "PMTiles vector tiles of the same features, in Web Mercator, for web maps.",
+      "file:size": 41066,
+      "file:checksum": "122055eaf2d40818b8e3627204a7245b596f44131e27040b476a097195bf1c0108ee",
       "roles": [
-        "data"
+        "visual"
       ]
     },
     "styles/default": {
       "href": "./styles/default.json",
       "type": "application/vnd.mapbox.style+json",
-      "title": "Coastal Erosion Hazard Area Line",
-      "file:size": 528,
-      "file:checksum": "1220cc47dea4b09a7ceb2cb558157f0ba8d513f2d2942ae479bb663b13c98edda5b3",
+      "title": "Coastal Erosion Hazard Area Line by village",
+      "description": "Line color shows the `VILLAGE` column.",
+      "file:size": 721,
+      "file:checksum": "1220cbfa66cd4076bde6f5f02838bc01d8990ff14697747fbd3a6e371ae861935d90",
       "roles": [
         "style",
         "default"
@@ -201,11 +219,24 @@
     "thumbnail": {
       "href": "./ceha-line.thumb.jpg",
       "type": "image/jpeg",
-      "file:size": 43595,
-      "file:checksum": "1220c99373581c653b6146146f4a9ace4174dc83fa15fac8433ae1219527e99c1628",
+      "title": "Coastal Erosion Hazard Area Line thumbnail",
+      "description": "Preview of the default style over the Esri World Light Gray Canvas basemap, rendered with chiitiler.",
+      "file:size": 47203,
+      "file:checksum": "1220748118d42e2cc2cb62af945b33a26539727d3121b39e606e1ea3fa9a0e183970",
       "roles": [
         "thumbnail"
       ]
+    },
+    "documentation": {
+      "href": "./README.md",
+      "type": "text/markdown",
+      "roles": [
+        "documentation"
+      ],
+      "title": "Coastal Erosion Hazard Area Line README",
+      "description": "Description, schema, quick start, and provenance of this collection.",
+      "file:size": 3869,
+      "file:checksum": "1220827947755f5acf8ffdabb86eda3c6b2ada4fd4fd9ba90d087325fa68a69520bf"
     }
   }
 }

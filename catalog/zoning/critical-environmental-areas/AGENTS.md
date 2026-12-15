@@ -1,14 +1,10 @@
-# Critical Environmental Areas: agent guide
+# Agent guide for `critical-environmental-areas`
 
-Source: ArcGIS layer [23](https://eh-gis.ehamptonny.gov/arcgis/rest/services/MapServiceForOpenGov/MapServer/23) of the Town of East Hampton MapServiceForOpenGov service, extracted 2026-10-15. Producer: Town of East Hampton, Department of Information Technology, GIS Division.
+Critical Environmental Areas (CEA) designated under the State Environmental Quality Review Act, in and near the Town. The [NYSDEC CEA program](https://dec.ny.gov/regulatory/permits-licenses/seqr/critical-environmental-areas) lists every CEA in the State. The Peconic Bay and Environs CEA extends west of the Town.
 
-## The file
+Source: ArcGIS layer [23](https://eh-gis.ehamptonny.gov/arcgis/rest/services/MapServiceForOpenGov/MapServer/23) of the Town of East Hampton MapServiceForOpenGov service. Producer: Town of East Hampton, Department of Information Technology, GIS Division.
 
-- Data: `https://data.source.coop/portolan-mirrors/east-hampton-catalog/zoning/critical-environmental-areas/critical-environmental-areas.parquet`
-- Rows: 8, one per source feature.
-- Geometry column: `geometry`. A `bbox` struct column supports bounding-box filters.
-- CRS: EPSG:2263, NAD83 / New York Long Island, in US survey feet. Areas and lengths computed on this geometry come out in square feet and feet. Transform to EPSG:4326 before you join with longitude and latitude data.
-- Blank text: many text columns hold a single space `' '` where the source has no value. Use `trim(col) = ''` to find them.
+Data: `https://data.source.coop/portolan-mirrors/east-hampton-catalog/zoning/critical-environmental-areas/critical-environmental-areas.parquet`. One row per source feature, multipolygon and polygon geometry in `geometry`. Read the [catalog quirks](../../AGENTS.md#quirks-that-produce-silently-wrong-answers) first. They explain the CRS units and the blank text.
 
 ## Columns
 
@@ -26,9 +22,20 @@ Source: ArcGIS layer [23](https://eh-gis.ehamptonny.gov/arcgis/rest/services/Map
 ```sql
 INSTALL spatial; LOAD spatial;
 
--- Row count. Total area in acres. The CRS unit is the US survey foot.
+-- Row count and total area in acres.
 SELECT count(*) AS n, round(sum(ST_Area(geometry)) / 43560, 1) AS acres
 FROM read_parquet('https://data.source.coop/portolan-mirrors/east-hampton-catalog/zoning/critical-environmental-areas/critical-environmental-areas.parquet');
 ```
 
-The catalog-level [AGENTS.md](../../AGENTS.md) explains the layout and the [terms](../../LICENSE.md).
+The other layers of [Zoning and Overlay Districts](../AGENTS.md) cover the same Town. Join them on geometry.
+
+<!-- To verify a number or claim in this collection's metadata, run the
+matching query below. It returns rows only if the claim is wrong. -->
+
+<!-- claim-check: row-count
+SELECT n FROM (SELECT count(*) AS n FROM read_parquet('https://data.source.coop/portolan-mirrors/east-hampton-catalog/zoning/critical-environmental-areas/critical-environmental-areas.parquet')) WHERE n <> 8;
+-->
+
+<!-- claim-check: region-is-1
+SELECT REGION FROM read_parquet('https://data.source.coop/portolan-mirrors/east-hampton-catalog/zoning/critical-environmental-areas/critical-environmental-areas.parquet') WHERE CAST(REGION AS VARCHAR) IS DISTINCT FROM '1';
+-->

@@ -1,22 +1,21 @@
 # Wetlands and Watercourses
 
+[Open in data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/east-hampton-catalog/wetlands/catalog.json) · [Source repository](https://github.com/nlebovits/east-hampton-catalog) · [Report a problem](https://github.com/nlebovits/east-hampton-catalog/issues) · [Hosting repository](https://source.coop/portolan-mirrors/east-hampton-catalog)
+
 ![East Hampton](https://img.shields.io/badge/East_Hampton-blue) ![wetlands](https://img.shields.io/badge/wetlands-blue) ![NYSDEC](https://img.shields.io/badge/NYSDEC-blue) ![NWI](https://img.shields.io/badge/NWI-blue)
 
 Town-mapped wetlands from surveys, and the State and federal wetland inventories clipped to the Town.
 
 ## Collections
 
-### [wetlands/dec-freshwater-wetlands](wetlands/wetlands/dec-freshwater-wetlands/)
-
-### [wetlands/dec-tidal-wetlands](wetlands/wetlands/dec-tidal-wetlands/)
-
-### [wetlands/nwi-wetlands](wetlands/wetlands/nwi-wetlands/)
-
-### [wetlands/town-wetlands](wetlands/wetlands/town-wetlands/)
-
-### [wetlands/upland-areas](wetlands/wetlands/upland-areas/)
-
-### [wetlands/watercourses](wetlands/wetlands/watercourses/)
+| Collection | Holds | Docs |
+|---|---|---|
+| [Town Surveyed Wetlands](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/east-hampton-catalog/wetlands/town-wetlands/collection.json) | Wetland boundaries that surveys flagged in the Town. | [README](town-wetlands/README.md) · [AGENTS](town-wetlands/AGENTS.md) |
+| [Watercourses](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/east-hampton-catalog/wetlands/watercourses/collection.json) | Watercourse lines from the Town's "Town Wetlands" group. | [README](watercourses/README.md) · [AGENTS](watercourses/AGENTS.md) |
+| [Upland Areas](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/east-hampton-catalog/wetlands/upland-areas/collection.json) | Upland areas from the Town's "Town Wetlands" group, 58 polygons. | [README](upland-areas/README.md) · [AGENTS](upland-areas/AGENTS.md) |
+| [NYSDEC Tidal Wetlands](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/east-hampton-catalog/wetlands/dec-tidal-wetlands/collection.json) | Tidal wetlands mapped by NYSDEC, as the Town serves them. | [README](dec-tidal-wetlands/README.md) · [AGENTS](dec-tidal-wetlands/AGENTS.md) |
+| [NYSDEC Freshwater Wetlands](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/east-hampton-catalog/wetlands/dec-freshwater-wetlands/collection.json) | Freshwater wetlands that NYSDEC mapped, as the Town serves them. | [README](dec-freshwater-wetlands/README.md) · [AGENTS](dec-freshwater-wetlands/AGENTS.md) |
+| [National Wetlands Inventory](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/east-hampton-catalog/wetlands/nwi-wetlands/collection.json) | National Wetlands Inventory (NWI) polygons, clipped by the Town to the Town area. | [README](nwi-wetlands/README.md) · [AGENTS](nwi-wetlands/AGENTS.md) |
 
 ## Coverage
 

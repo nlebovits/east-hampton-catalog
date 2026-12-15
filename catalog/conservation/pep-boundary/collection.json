@@ -7,8 +7,12 @@
     {
       "rel": "root",
       "href": "../../catalog.json",
-      "type": "application/json",
-      "title": "Town of East Hampton, NY GIS Layers"
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
     },
     {
       "rel": "license",
@@ -20,12 +24,6 @@
       "href": "https://eh-gis.ehamptonny.gov/arcgis/rest/services/MapServiceForOpenGov/MapServer/25",
       "type": "text/html",
       "title": "Original source"
-    },
-    {
-      "rel": "parent",
-      "href": "../catalog.json",
-      "type": "application/json",
-      "title": "Conservation and Recreation"
     },
     {
       "rel": "agents",
@@ -46,21 +44,52 @@
       "pmtiles:layers": [
         "pep-boundary"
       ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/east-hampton-catalog/conservation/pep-boundary/collection.json",
+      "type": "text/html",
+      "title": "Open in the Portolan browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/nlebovits/east-hampton-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/nlebovits/east-hampton-catalog/issues",
+      "type": "text/html",
+      "title": "Report a problem"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/east-hampton-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
     }
   ],
   "stac_extensions": [
     "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
     "https://stac-extensions.github.io/table/v1.2.0/schema.json",
     "https://stac-extensions.github.io/file/v2.1.0/schema.json",
-    "https://schemas.portolan-sdi.org/portolan/v0.2.0/schema.json",
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
     "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
   ],
-  "updated": "2026-10-15T11:43:49Z",
-  "geoparquet:geometry_type": "Polygon",
+  "updated": "2026-12-15T10:19:03Z",
+  "geoparquet:geometry_type": [
+    "Polygon"
+  ],
   "geoparquet:feature_count": 1,
   "table:row_count": 1,
   "table:primary_geometry": "geometry",
   "table:columns": [
+    {
+      "name": "geometry",
+      "type": "binary",
+      "description": "Feature geometry in EPSG:2263 (US survey feet)."
+    },
     {
       "name": "OBJECTID",
       "type": "int64",
@@ -80,11 +109,6 @@
       "name": "bbox",
       "type": "struct<xmin: double, ymin: double, xmax: double, ymax: double>",
       "description": "Bounding box of the geometry, for spatial filters."
-    },
-    {
-      "name": "geometry",
-      "type": "binary",
-      "description": "Feature geometry in EPSG:2263 (US survey feet)."
     }
   ],
   "pmtiles:min_zoom": 0,
@@ -103,8 +127,8 @@
     "spatial": {
       "bbox": [
         [
-          -72.88583828288205,
-          40.86152281685236,
+          -72.8858379,
+          40.8615229,
           -71.856125,
           41.189722
         ]
@@ -147,28 +171,21 @@
     "pep-boundary": {
       "href": "./pep-boundary.parquet",
       "type": "application/vnd.apache.parquet",
-      "file:size": 40773,
-      "file:checksum": "1220c0a1d40f401d7de003d25436de1054e1ffeeafebf1379e95f465d5216a3283ba",
-      "proj:code": "EPSG:2263",
+      "title": "Peconic Estuary Boundary (GeoParquet)",
+      "description": "Every feature of ArcGIS layer 25, in EPSG:2263. `table:columns` describes each column.",
+      "file:size": 33064,
+      "file:checksum": "1220a51e2a701c14d9c7826247216b3f07949169d7a98c5bce5b3d7a026ae88cfb5c",
       "roles": [
         "data"
-      ]
-    },
-    "documentation": {
-      "href": "./README.md",
-      "type": "text/markdown",
-      "file:size": 2940,
-      "file:checksum": "1220f83ee1ff9d28fad313929e838cc15951a4257a1d5258360e92cc89f73306dd2f",
-      "roles": [
-        "documentation"
       ]
     },
     "pep-boundary-tiles": {
       "href": "./pep-boundary.pmtiles",
       "type": "application/vnd.pmtiles",
-      "title": "pep-boundary (vector tiles)",
-      "file:size": 13568,
-      "file:checksum": "122019b4403d27217ff031864d5ff1f076120af3f20eee90b6c15d5f5bfc371d60b0",
+      "title": "Peconic Estuary Boundary (vector tiles)",
+      "description": "PMTiles vector tiles of the same features, in Web Mercator, for web maps.",
+      "file:size": 13577,
+      "file:checksum": "1220be65c6af8bda3fc6b64b6eeb45830548dfa44144b2a6a2112c3a660dd446b2b9",
       "roles": [
         "visual"
       ]
@@ -177,6 +194,7 @@
       "href": "./styles/default.json",
       "type": "application/vnd.mapbox.style+json",
       "title": "Peconic Estuary Boundary",
+      "description": "Peconic Estuary Boundary in one color.",
       "file:size": 682,
       "file:checksum": "1220992efb9317c27ac1c0ccfafc7e6af2744bcdd2f79124f243535a25ce1d956006",
       "roles": [
@@ -187,11 +205,24 @@
     "thumbnail": {
       "href": "./pep-boundary.thumb.jpg",
       "type": "image/jpeg",
-      "file:size": 33836,
-      "file:checksum": "1220e1dd9738a5c72bd35ef197f78a4ececa31a849ccba2d5c1b48984497188a1d7b",
+      "title": "Peconic Estuary Boundary thumbnail",
+      "description": "Preview of the default style over the Esri World Light Gray Canvas basemap, rendered with chiitiler.",
+      "file:size": 38026,
+      "file:checksum": "12202b4a5b14573c274eda89b63dd1ae96b461616cbb7a4200026f5b6fea9bbe25e5",
       "roles": [
         "thumbnail"
       ]
+    },
+    "documentation": {
+      "href": "./README.md",
+      "type": "text/markdown",
+      "roles": [
+        "documentation"
+      ],
+      "title": "Peconic Estuary Boundary README",
+      "description": "Description, schema, quick start, and provenance of this collection.",
+      "file:size": 3428,
+      "file:checksum": "122041573b5328e6bce06c6a27df07bc21dce325e839249cb3e31788b9dae119d989"
     }
   }
 }

@@ -2,13 +2,17 @@
   "type": "Collection",
   "id": "base-layers/villages",
   "stac_version": "1.1.0",
-  "description": "The two incorporated villages that lie partly or fully in the Town: East Hampton Village and Sag Harbor Village. Each village has its own zoning code. Read [AGENTS.md](AGENTS.md) for the column meanings and tested queries.",
+  "description": "East Hampton Village and Sag Harbor Village, the incorporated villages that lie partly or fully in the Town. Each village has its own zoning code. Read [AGENTS.md](AGENTS.md) for the column meanings and tested queries.",
   "links": [
     {
       "rel": "root",
       "href": "../../catalog.json",
-      "type": "application/json",
-      "title": "Town of East Hampton, NY GIS Layers"
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
     },
     {
       "rel": "license",
@@ -20,12 +24,6 @@
       "href": "https://eh-gis.ehamptonny.gov/arcgis/rest/services/MapServiceForOpenGov/MapServer/77",
       "type": "text/html",
       "title": "Original source"
-    },
-    {
-      "rel": "parent",
-      "href": "../catalog.json",
-      "type": "application/json",
-      "title": "Boundaries and Districts"
     },
     {
       "rel": "agents",
@@ -46,21 +44,52 @@
       "pmtiles:layers": [
         "villages"
       ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/east-hampton-catalog/base-layers/villages/collection.json",
+      "type": "text/html",
+      "title": "Open in the Portolan browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/nlebovits/east-hampton-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/nlebovits/east-hampton-catalog/issues",
+      "type": "text/html",
+      "title": "Report a problem"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/east-hampton-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
     }
   ],
   "stac_extensions": [
     "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
     "https://stac-extensions.github.io/table/v1.2.0/schema.json",
     "https://stac-extensions.github.io/file/v2.1.0/schema.json",
-    "https://schemas.portolan-sdi.org/portolan/v0.2.0/schema.json",
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
     "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
   ],
-  "updated": "2026-10-15T11:43:49Z",
-  "geoparquet:geometry_type": "Polygon",
+  "updated": "2026-12-15T10:19:03Z",
+  "geoparquet:geometry_type": [
+    "Polygon"
+  ],
   "geoparquet:feature_count": 2,
   "table:row_count": 2,
   "table:primary_geometry": "geometry",
   "table:columns": [
+    {
+      "name": "geometry",
+      "type": "binary",
+      "description": "Feature geometry in EPSG:2263 (US survey feet)."
+    },
     {
       "name": "OBJECTID",
       "type": "int64",
@@ -69,7 +98,7 @@
     {
       "name": "ID",
       "type": "int32",
-      "description": "Unlabeled integer from the source. It is 0 in both rows."
+      "description": "Unlabeled integer from the source. It is 0 in every row."
     },
     {
       "name": "Village",
@@ -95,11 +124,6 @@
       "name": "bbox",
       "type": "struct<xmin: double, ymin: double, xmax: double, ymax: double>",
       "description": "Bounding box of the geometry, for spatial filters."
-    },
-    {
-      "name": "geometry",
-      "type": "binary",
-      "description": "Feature geometry in EPSG:2263 (US survey feet)."
     }
   ],
   "pmtiles:min_zoom": 0,
@@ -118,9 +142,9 @@
     "spatial": {
       "bbox": [
         [
-          -72.29602545561778,
+          -72.2960249,
           40.9300549,
-          -72.1560965784845,
+          -72.156097,
           41.005371
         ]
       ]
@@ -156,28 +180,21 @@
     "villages": {
       "href": "./villages.parquet",
       "type": "application/vnd.apache.parquet",
-      "file:size": 15367,
-      "file:checksum": "1220c2accb20bf45e355b22b866e6de7fe71599d84ad6a5f7f53cef806b25068162c",
-      "proj:code": "EPSG:2263",
+      "title": "Villages (GeoParquet)",
+      "description": "Every feature of ArcGIS layer 77, in EPSG:2263. `table:columns` describes each column.",
+      "file:size": 14565,
+      "file:checksum": "1220584afde1527d84df402c5391de2469489b4525bcf50b2752b9e106579d572bad",
       "roles": [
         "data"
-      ]
-    },
-    "documentation": {
-      "href": "./README.md",
-      "type": "text/markdown",
-      "file:size": 3083,
-      "file:checksum": "12207a6e20569bca1c5afae5b86105f9012067e96ebb30bb8d6ee2c9619c5fd98b92",
-      "roles": [
-        "documentation"
       ]
     },
     "villages-tiles": {
       "href": "./villages.pmtiles",
       "type": "application/vnd.pmtiles",
-      "title": "villages (vector tiles)",
-      "file:size": 7732,
-      "file:checksum": "1220b9b32f42342de9a010f39e05246ccbb92300fe8cc52baec793ee28074d0f2dc0",
+      "title": "Villages (vector tiles)",
+      "description": "PMTiles vector tiles of the same features, in Web Mercator, for web maps.",
+      "file:size": 7742,
+      "file:checksum": "1220d57118ae9580c9a098f0425fc9b82b459302f70b323b653f10418783740dbcc1",
       "roles": [
         "visual"
       ]
@@ -186,6 +203,7 @@
       "href": "./styles/default.json",
       "type": "application/vnd.mapbox.style+json",
       "title": "Villages by village",
+      "description": "Fill color shows the `Village` column. See the column description for the meaning of each code.",
       "file:size": 933,
       "file:checksum": "1220e2e1ddd729e3677987b28fabe07c63ae7194994fbe0c1fbf9824cc908880abe1",
       "roles": [
@@ -196,11 +214,24 @@
     "thumbnail": {
       "href": "./villages.thumb.jpg",
       "type": "image/jpeg",
-      "file:size": 52439,
-      "file:checksum": "1220cc1335f1af444232a42a6d29d078c9565daa36afe0b97cc12fd268d28c1fc06c",
+      "title": "Villages thumbnail",
+      "description": "Preview of the default style over the Esri World Light Gray Canvas basemap, rendered with chiitiler.",
+      "file:size": 55654,
+      "file:checksum": "1220279e752be1b4e8c685816da82a25cacc33bbd3bb55ff2bf59688a97a19cc2c41",
       "roles": [
         "thumbnail"
       ]
+    },
+    "documentation": {
+      "href": "./README.md",
+      "type": "text/markdown",
+      "roles": [
+        "documentation"
+      ],
+      "title": "Villages README",
+      "description": "Description, schema, quick start, and provenance of this collection.",
+      "file:size": 3637,
+      "file:checksum": "122010650a80b1705b25790d4474c9dfb822c3252aa973a4c67fbe31799e18b10f5f"
     }
   }
 }

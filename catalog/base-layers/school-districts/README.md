@@ -1,52 +1,44 @@
 # School Districts
 
-School district boundaries in the Town. Five districts are named: Amagansett, East Hampton, Montauk, Springs, and Wainscott. One polygon has no name. Read [AGENTS.md](AGENTS.md) for the column meanings and tested queries.
+[Open in data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/east-hampton-catalog/base-layers/school-districts/collection.json) · [Source repository](https://github.com/nlebovits/east-hampton-catalog) · [Report a problem](https://github.com/nlebovits/east-hampton-catalog/issues) · [Hosting repository](https://source.coop/portolan-mirrors/east-hampton-catalog)
 
-![East Hampton](https://img.shields.io/badge/East_Hampton-blue) ![boundaries](https://img.shields.io/badge/boundaries-blue) ![districts](https://img.shields.io/badge/districts-blue)
+School district boundaries in the Town, for the Amagansett, East Hampton, Montauk, Springs, and Wainscott districts. One polygon has no name. Read [AGENTS.md](AGENTS.md) for the column meanings and tested queries.
+
+![East Hampton](https://img.shields.io/badge/East_Hampton-blue) ![Boundaries and Districts](https://img.shields.io/badge/Boundaries_and_Districts-blue)
 
 ## Spatial Coverage
 
-- **Bounding Box**: [-72.28519811053927, 40.923766, -71.856093, 41.0855679]
-
-## Temporal Coverage
-
-- **Start**: open
-- **End**: ongoing
+- **Bounding Box**: `[-72.285198, 40.923766, -71.856093, 41.0855679]`
 
 ## Schema
 
 | Column | Type | Description |
 |--------|------|-------------|
+| geometry | binary | Feature geometry in EPSG:2263 (US survey feet). |
 | OBJECTID | int64 | ArcGIS object ID in the source layer. |
 | ID | string | School district name. One row is blank. |
 | Area_Sq_Ft | double | Area in square feet, as the Town computed it. |
 | Acres | double | Area in acres, as the Town computed it. |
 | bbox | struct<xmin: double, ymin: double, xmax: double, ymax: double> | Bounding box of the geometry, for spatial filters. |
-| geometry | binary | Feature geometry in EPSG:2263 (US survey feet). |
 
 ## Files
 
-| File | Size | Checksum |
-|------|------|----------|
-| ./school-districts.parquet | 148.9 KB | 12200417600c... |
-| ./README.md | 2.9 KB | 1220d6d68756... |
-| ./school-districts.pmtiles | 60.6 KB | 122062e57f18... |
-| ./styles/default.json | 1.1 KB | 1220d132151e... |
-| ./school-districts.thumb.jpg | 31.6 KB | 122003f2bf4b... |
+| File | Size |
+|---|---|
+| [school-districts.parquet](https://data.source.coop/portolan-mirrors/east-hampton-catalog/base-layers/school-districts/school-districts.parquet) | 134.3 KB |
+| [school-districts.pmtiles](https://data.source.coop/portolan-mirrors/east-hampton-catalog/base-layers/school-districts/school-districts.pmtiles) | 60.7 KB |
+| [styles/default.json](https://data.source.coop/portolan-mirrors/east-hampton-catalog/base-layers/school-districts/styles/default.json) | 1.1 KB |
+| [school-districts.thumb.jpg](https://data.source.coop/portolan-mirrors/east-hampton-catalog/base-layers/school-districts/school-districts.thumb.jpg) | 36.2 KB |
 
 ## Quick Start
 
 ```python
-import geopandas as gpd
+import duckdb
 
-gdf = gpd.read_parquet("./school-districts.parquet")
-print(gdf.head())
+con = duckdb.connect()
+con.sql("INSTALL spatial; LOAD spatial;")
+print(con.sql("SELECT * FROM read_parquet('https://data.source.coop/portolan-mirrors/east-hampton-catalog/base-layers/school-districts/school-districts.parquet') LIMIT 5"))
 ```
-
-## STAC Metadata
-
-- **root**: `../../catalog.json`
-- **parent**: `../catalog.json`
 
 ## Source
 
@@ -54,7 +46,7 @@ print(gdf.head())
 
 ## Processing Notes
 
-Extracted from [ArcGIS layer 10](https://eh-gis.ehamptonny.gov/arcgis/rest/services/MapServiceForOpenGov/MapServer/10) of the Town's MapServiceForOpenGov service on 2026-10-15 with `portolan extract arcgis`. Kept in the source CRS, EPSG:2263. Removed columns that hold no data or that ArcGIS computes from the geometry: Shape. Rows sorted on a Hilbert curve with gpio. Built by `tools/build_catalog.py` in [nlebovits/east-hampton-catalog](https://github.com/nlebovits/east-hampton-catalog).
+Extracted from [ArcGIS layer 10](https://eh-gis.ehamptonny.gov/arcgis/rest/services/MapServiceForOpenGov/MapServer/10) of the Town's MapServiceForOpenGov service on 2026-12-15 with `portolan extract arcgis`. Kept in the source CRS, EPSG:2263. Removed columns that hold no data or that ArcGIS computes from the geometry: Shape. Rows sorted on a Hilbert curve with gpio. Built by `tools/build_catalog.py` in [nlebovits/east-hampton-catalog](https://github.com/nlebovits/east-hampton-catalog).
 
 ## Attribution
 
@@ -70,7 +62,7 @@ Nissim Lebovits <nissim@radiant.earth>
 
 ## Known Issues
 
-The Town publishes no license for the service. See [LICENSE.md](LICENSE.md). The service description states that it "contains draft data that may be incomplete". Text columns hold a single space where the source has no value.
+The catalog-wide caveats apply. Read the [terms](../../LICENSE.md) and the [catalog quirks](../../AGENTS.md#quirks-that-produce-silently-wrong-answers).
 
 ---
 

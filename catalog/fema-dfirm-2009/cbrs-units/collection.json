@@ -2,13 +2,17 @@
   "type": "Collection",
   "id": "fema-dfirm-2009/cbrs-units",
   "stac_version": "1.1.0",
-  "description": "Coastal Barrier Resources System (CBRS) units, as the Town serves them with the 2009 flood map. The layer covers all of Suffolk County. The U.S. Fish and Wildlife Service publishes the [current CBRS units](https://www.fws.gov/program/coastal-barrier-resources-act). Read [AGENTS.md](AGENTS.md) for the column meanings and tested queries.",
+  "description": "Coastal Barrier Resources System (CBRS) units, as the Town serves them with the 2009 flood map. The layer extends across Suffolk County, beyond the Town. The U.S. Fish and Wildlife Service publishes the [current CBRS units](https://www.fws.gov/program/coastal-barrier-resources-act). Read [AGENTS.md](AGENTS.md) for the column meanings and tested queries.",
   "links": [
     {
       "rel": "root",
       "href": "../../catalog.json",
-      "type": "application/json",
-      "title": "Town of East Hampton, NY GIS Layers"
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
     },
     {
       "rel": "license",
@@ -20,12 +24,6 @@
       "href": "https://eh-gis.ehamptonny.gov/arcgis/rest/services/MapServiceForOpenGov/MapServer/34",
       "type": "text/html",
       "title": "Original source"
-    },
-    {
-      "rel": "parent",
-      "href": "../catalog.json",
-      "type": "application/json",
-      "title": "FEMA Flood Insurance Rate Map, 2009"
     },
     {
       "rel": "agents",
@@ -46,21 +44,53 @@
       "pmtiles:layers": [
         "cbrs-units"
       ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/east-hampton-catalog/fema-dfirm-2009/cbrs-units/collection.json",
+      "type": "text/html",
+      "title": "Open in the Portolan browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/nlebovits/east-hampton-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/nlebovits/east-hampton-catalog/issues",
+      "type": "text/html",
+      "title": "Report a problem"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/east-hampton-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
     }
   ],
   "stac_extensions": [
     "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
     "https://stac-extensions.github.io/table/v1.2.0/schema.json",
     "https://stac-extensions.github.io/file/v2.1.0/schema.json",
-    "https://schemas.portolan-sdi.org/portolan/v0.2.0/schema.json",
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
     "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
   ],
-  "updated": "2026-10-15T11:43:49Z",
-  "geoparquet:geometry_type": "MultiPolygon",
+  "updated": "2026-12-15T10:19:03Z",
+  "geoparquet:geometry_type": [
+    "MultiPolygon",
+    "Polygon"
+  ],
   "geoparquet:feature_count": 211,
   "table:row_count": 211,
   "table:primary_geometry": "geometry",
   "table:columns": [
+    {
+      "name": "geometry",
+      "type": "binary",
+      "description": "Feature geometry in EPSG:2263 (US survey feet)."
+    },
     {
       "name": "OBJECTID",
       "type": "int64",
@@ -90,11 +120,6 @@
       "name": "bbox",
       "type": "struct<xmin: double, ymin: double, xmax: double, ymax: double>",
       "description": "Bounding box of the geometry, for spatial filters."
-    },
-    {
-      "name": "geometry",
-      "type": "binary",
-      "description": "Feature geometry in EPSG:2263 (US survey feet)."
     }
   ],
   "pmtiles:min_zoom": 0,
@@ -157,36 +182,30 @@
     "cbrs-units": {
       "href": "./cbrs-units.parquet",
       "type": "application/vnd.apache.parquet",
-      "file:size": 790500,
-      "file:checksum": "1220913970fe97783df2a384e34b329ecd93cb43e9bad8012e43a3cfb268bf412f51",
-      "proj:code": "EPSG:2263",
+      "title": "Coastal Barrier Resources System Units (GeoParquet)",
+      "description": "Every feature of ArcGIS layer 34, in EPSG:2263. `table:columns` describes each column.",
+      "file:size": 786390,
+      "file:checksum": "1220e525131bd4965820640e0764ad85e67e3c84375dcf3d950a2e3b6f97f7d37d84",
       "roles": [
         "data"
-      ]
-    },
-    "documentation": {
-      "href": "./README.md",
-      "type": "text/markdown",
-      "file:size": 3537,
-      "file:checksum": "12205973f60bd226905516287912b746906c3054369e600e5ea7feee6f8764157e54",
-      "roles": [
-        "documentation"
       ]
     },
     "cbrs-units-tiles": {
       "href": "./cbrs-units.pmtiles",
       "type": "application/vnd.pmtiles",
-      "title": "cbrs-units (vector tiles)",
-      "file:size": 290414,
-      "file:checksum": "1220f9b36e9156a5c124d8037a382ad00c681c6720d56fc337712f1726a05624903c",
+      "title": "Coastal Barrier Resources System Units (vector tiles)",
+      "description": "PMTiles vector tiles of the same features, in Web Mercator, for web maps.",
+      "file:size": 290423,
+      "file:checksum": "12208b1892f6ca512b27fcdb5f32723049514f0221342ea129a82c2a17621b6d32ad",
       "roles": [
-        "data"
+        "visual"
       ]
     },
     "styles/default": {
       "href": "./styles/default.json",
       "type": "application/vnd.mapbox.style+json",
       "title": "Coastal Barrier Resources System Units by cbrs unit type",
+      "description": "Fill color shows the `CBRS_Type` column. See the column description for the meaning of each code.",
       "file:size": 979,
       "file:checksum": "12204538932d7c98c2c130dcebb81ba68388a8ef7d77776e72dc49631590de052bec",
       "roles": [
@@ -197,11 +216,24 @@
     "thumbnail": {
       "href": "./cbrs-units.thumb.jpg",
       "type": "image/jpeg",
-      "file:size": 54122,
-      "file:checksum": "1220f31e65512b48ec5f12545acc09f26a24f06a4000edaa8925a29cb0e655011e81",
+      "title": "Coastal Barrier Resources System Units thumbnail",
+      "description": "Preview of the default style over the Esri World Light Gray Canvas basemap, rendered with chiitiler.",
+      "file:size": 58551,
+      "file:checksum": "1220f31301b860cb207dcee81adc7a73cfe710618f4d75c54f835bf2b52814f27169",
       "roles": [
         "thumbnail"
       ]
+    },
+    "documentation": {
+      "href": "./README.md",
+      "type": "text/markdown",
+      "roles": [
+        "documentation"
+      ],
+      "title": "Coastal Barrier Resources System Units README",
+      "description": "Description, schema, quick start, and provenance of this collection.",
+      "file:size": 4147,
+      "file:checksum": "1220eec38516f008df855aa562a34c90439db1f1079adf094172e24f559e1de5507c"
     }
   }
 }

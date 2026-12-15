@@ -1,19 +1,20 @@
-# AGENTS.md — Coastal
+# Agent guide for `coastal`
 
-Guidance for AI agents and LLMs working with this catalog. This file supplements the README with practical, agent-oriented notes. Replace the prompts below with real content; delete anything that does not apply.
-
-## Overview
-
-<!-- What this catalog publishes and how it is organized. -->
+The Coastal Erosion Overlay District, the State coastal erosion hazard line, and the habitats and reaches of the Town's Local Waterfront Revitalization Program.
 
 ## Collections
 
-<!-- Brief description of each collection, with pointers to their AGENTS.md. -->
+| Collection | Title | Geometry | Agent guide |
+|---|---|---|---|
+| `coastal-erosion-overlay` | Coastal Erosion Overlay District Zones | LineString | [AGENTS.md](coastal-erosion-overlay/AGENTS.md) |
+| `ceha-line` | Coastal Erosion Hazard Area Line | LineString | [AGENTS.md](ceha-line/AGENTS.md) |
+| `lwrp-reaches` | LWRP Reach Boundaries | MultiPolygon, Polygon | [AGENTS.md](lwrp-reaches/AGENTS.md) |
+| `significant-coastal-habitats` | Significant Coastal Fish and Wildlife Habitats | MultiPolygon, Polygon | [AGENTS.md](significant-coastal-habitats/AGENTS.md) |
+| `ecological-complexes` | Ecological Complexes | LineString | [AGENTS.md](ecological-complexes/AGENTS.md) |
+| `scfwh-coastal-boundary` | SCFWH Coastal Boundary | LineString, MultiLineString | [AGENTS.md](scfwh-coastal-boundary/AGENTS.md) |
 
-## Data access patterns
+## Read the data
 
-<!-- Base URLs / object-store paths, CRS conventions, and code examples. -->
-
-## License
-
-<!-- License information for the catalog's data. -->
+Each collection stores its rows in one GeoParquet file at `https://data.source.coop/portolan-mirrors/east-hampton-catalog/coastal/<collection>/<collection>.parquet`.
+The [catalog guide](../AGENTS.md) explains the CRS, blank text, join rules,
+and the [terms](../LICENSE.md).

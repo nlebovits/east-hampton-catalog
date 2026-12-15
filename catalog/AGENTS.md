@@ -8,9 +8,10 @@ from, it does not belong in this file.
 
 ## What this catalog holds
 
-The catalog mirrors 38 layers of the Town of East Hampton, New York
+The catalog mirrors the layers below from the Town of East Hampton, New York
 [MapServiceForOpenGov](https://eh-gis.ehamptonny.gov/arcgis/rest/services/MapServiceForOpenGov/MapServer)
-ArcGIS service, extracted on 2026-10-15. The public root is
+ArcGIS service. Each collection's `updated` field records its last sync from
+the service. The public root is
 `https://data.source.coop/portolan-mirrors/east-hampton-catalog/catalog.json`.
 
 The Town states that the service "contains draft data that may be
@@ -29,7 +30,8 @@ one PMTiles file at `<subcatalog>/<collection>/<collection>.parquet`.
 | `wetlands` | town-wetlands, watercourses, upland-areas, dec-tidal-wetlands, dec-freshwater-wetlands, nwi-wetlands |
 | `conservation` | scenic-conservation-easements, protected-vegetation-buffers, trails, soils, pep-cnras, pep-boundary |
 
-Each collection has its own `AGENTS.md` with the column meanings.
+Each subcatalog has an `AGENTS.md` that lists its collections, and each
+collection has one with its column meanings and tested queries.
 
 The mirror omits the Town's tax parcel layers, building footprints, and pool
 points. [LICENSE.md](LICENSE.md) gives the reasons.
@@ -44,7 +46,7 @@ INSTALL spatial; LOAD spatial;
 SET VARIABLE base =
   'https://data.source.coop/portolan-mirrors/east-hampton-catalog';
 
--- Acres by zoning district (PC 13,004.2 and A5 10,412.7 lead)
+-- Acres by zoning district. PC leads, then A5.
 SELECT Zoning, round(sum(ST_Area(geometry)) / 43560, 1) AS acres
 FROM read_parquet(getvariable('base')
   || '/zoning/zoning-districts/zoning-districts.parquet')
@@ -52,10 +54,16 @@ GROUP BY Zoning ORDER BY acres DESC;
 
 -- Zoning acres inside the 2009 Special Flood Hazard Area.
 -- The flood layer covers all of Suffolk County, so clip to the Town first.
+-- town-boundary leaves out Gardiners Island, so add gardiners-island.
 WITH town AS (
   SELECT ST_Union_Agg(geometry) AS g
-  FROM read_parquet(getvariable('base')
-    || '/base-layers/town-boundary/town-boundary.parquet')
+  FROM (
+    SELECT geometry FROM read_parquet(getvariable('base')
+      || '/base-layers/town-boundary/town-boundary.parquet')
+    UNION ALL
+    SELECT geometry FROM read_parquet(getvariable('base')
+      || '/base-layers/gardiners-island/gardiners-island.parquet')
+  )
 ), sfha AS (
   SELECT f.geometry
   FROM read_parquet(getvariable('base')
@@ -70,13 +78,27 @@ FROM read_parquet(getvariable('base')
 JOIN sfha s ON ST_Intersects(z.geometry, s.geometry)
 GROUP BY z.Zoning ORDER BY sfha_acres DESC;
 
--- Open trail miles by type (Hiking Trail 147.5, Dirt Road 47.9)
+-- Open trail miles by type. Hiking Trail leads, then Dirt Road.
 SELECT Trail_Type, round(sum(Miles), 1) AS miles
 FROM read_parquet(getvariable('base')
   || '/conservation/trails/trails.parquet')
 WHERE Trail_Stat = 'Open'
 GROUP BY Trail_Type ORDER BY miles DESC;
 ```
+
+<!-- claim-check: zoning-acres-order
+INSTALL spatial; LOAD spatial;
+SELECT Zoning, r FROM (SELECT Zoning, rank() OVER (ORDER BY sum(ST_Area(geometry)) DESC) AS r FROM read_parquet('https://data.source.coop/portolan-mirrors/east-hampton-catalog/zoning/zoning-districts/zoning-districts.parquet') GROUP BY Zoning) WHERE (Zoning = 'PC' AND r <> 1) OR (Zoning = 'A5' AND r <> 2);
+-->
+
+<!-- claim-check: gardiners-outside-town-boundary
+INSTALL spatial; LOAD spatial;
+SELECT 1 FROM read_parquet('https://data.source.coop/portolan-mirrors/east-hampton-catalog/base-layers/town-boundary/town-boundary.parquet') t, read_parquet('https://data.source.coop/portolan-mirrors/east-hampton-catalog/base-layers/gardiners-island/gardiners-island.parquet') g WHERE ST_Intersects(t.geometry, g.geometry);
+-->
+
+<!-- claim-check: trail-miles-order
+SELECT Trail_Type, r FROM (SELECT Trail_Type, rank() OVER (ORDER BY sum(Miles) DESC) AS r FROM read_parquet('https://data.source.coop/portolan-mirrors/east-hampton-catalog/conservation/trails/trails.parquet') WHERE Trail_Stat = 'Open' GROUP BY Trail_Type) WHERE (Trail_Type = 'Hiking Trail' AND r <> 1) OR (Trail_Type = 'Dirt Road' AND r <> 2);
+-->
 
 ## Join keys
 
@@ -95,8 +117,11 @@ number. The parcels it points to are not in this catalog.
 - **Blank text is a single space.** Many text columns hold `' '` where the
   source has no value, not NULL. Filter with `trim(col) = ''`.
 - **The FEMA layers cover the county.** `flood-zones`, `limwa`, `cbrs-units`,
-  and `shoreline` cover all of Suffolk County. Clip to `town-boundary` before
-  you total anything for the Town.
+  and `shoreline` cover all of Suffolk County. Clip to the Town before you
+  total anything for it.
+- **`town-boundary` leaves out Gardiners Island.** The island is part of the
+  Town and is the separate `gardiners-island` layer. Clip to the union of
+  both layers, as the flood zone query does.
 - **The 2009 flood map is not current.** FEMA publishes current flood zones
   in the [National Flood Hazard Layer](https://www.fema.gov/flood-maps/national-flood-hazard-layer).
 - **`Area_Sq_Ft` and `Acres` come from the Town.** They are stored values and

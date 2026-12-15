@@ -1,55 +1,47 @@
 # FEMA Flood Zones, 2009
 
-Flood hazard zones from the Suffolk County Flood Insurance Rate Map effective September 25, 2009. The layer covers all of Suffolk County. FEMA publishes the current flood zones in the [National Flood Hazard Layer](https://www.fema.gov/flood-maps/national-flood-hazard-layer). Use it for any flood insurance or permit question. Read [AGENTS.md](AGENTS.md) for the column meanings and tested queries.
+[Open in data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/east-hampton-catalog/fema-dfirm-2009/flood-zones/collection.json) · [Source repository](https://github.com/nlebovits/east-hampton-catalog) · [Report a problem](https://github.com/nlebovits/east-hampton-catalog/issues) · [Hosting repository](https://source.coop/portolan-mirrors/east-hampton-catalog)
 
-![Suffolk County](https://img.shields.io/badge/Suffolk_County-blue) ![flood zones](https://img.shields.io/badge/flood_zones-blue) ![FEMA](https://img.shields.io/badge/FEMA-blue) ![DFIRM](https://img.shields.io/badge/DFIRM-blue)
+Flood hazard zones from the Suffolk County Flood Insurance Rate Map effective September 25, 2009. The layer extends across Suffolk County, beyond the Town. FEMA publishes the current flood zones in the [National Flood Hazard Layer](https://www.fema.gov/flood-maps/national-flood-hazard-layer). Use it for any flood insurance or permit question. Read [AGENTS.md](AGENTS.md) for the column meanings and tested queries.
+
+![East Hampton](https://img.shields.io/badge/East_Hampton-blue) ![FEMA Flood Insurance Rate Map, 2009](https://img.shields.io/badge/FEMA_Flood_Insurance_Rate_Map%2C_2009-blue)
 
 ## Spatial Coverage
 
-- **Bounding Box**: [-73.4986039, 40.608592, -71.8543639, 41.292987138815334]
-
-## Temporal Coverage
-
-- **Start**: open
-- **End**: ongoing
+- **Bounding Box**: `[-73.4986039, 40.608592, -71.8543639, 41.292987]`
 
 ## Schema
 
 | Column | Type | Description |
 |--------|------|-------------|
+| geometry | binary | Feature geometry in EPSG:2263 (US survey feet). |
 | OBJECTID | int64 | ArcGIS object ID in the source layer. |
-| FLD_ZONE | string | Flood zone. A, AE, AO, V, and VE are Special Flood Hazard Areas, the 1-percent-annual-chance flood. V and VE also carry wave action. "0.2 PCT ANNUAL CHANCE FLOOD HAZARD" lies between the 1-percent and 0.2-percent-annual-chance floods. See the [FEMA flood zone glossary](https://www.fema.gov/about/glossary/flood-zones). |
+| FLD_ZONE | string | Flood zone. A, AE, AO, V, and VE are Special Flood Hazard Areas, the 1-percent-annual-chance flood. V and VE also carry wave action. "0.2 PCT ANNUAL CHANCE FLOOD HAZARD" lies between the 1-percent and 0.2-percent-annual-chance floods. 9 rows hold OPEN WATER. See the [FEMA flood zone glossary](https://www.fema.gov/about/glossary/flood-zones). |
 | SFHA_TF | string | T when the zone is a Special Flood Hazard Area, F otherwise. |
 | STATIC_BFE | double | Base flood elevation. -9999 means no value. |
 | V_DATUM | string | Vertical datum of STATIC_BFE, NAVD88 or a single space. |
 | LEN_UNIT | string | Unit of STATIC_BFE, FEET or a single space. |
 | bbox | struct<xmin: double, ymin: double, xmax: double, ymax: double> | Bounding box of the geometry, for spatial filters. |
-| geometry | binary | Feature geometry in EPSG:2263 (US survey feet). |
 
 ## Files
 
-| File | Size | Checksum |
-|------|------|----------|
-| ./flood-zones.parquet | 20.7 MB | 1220b5afd3a8... |
-| ./README.md | 3.6 KB | 12203a2c1d0a... |
-| ./flood-zones.pmtiles | 5.2 MB | 1220f31a0259... |
-| ./styles/default.json | 1.1 KB | 1220260a1bf7... |
-| ./styles/sfha.json | 924 B | 12204d40ab15... |
-| ./flood-zones.thumb.jpg | 76.8 KB | 1220c4a8c7ca... |
+| File | Size |
+|---|---|
+| [flood-zones.parquet](https://data.source.coop/portolan-mirrors/east-hampton-catalog/fema-dfirm-2009/flood-zones/flood-zones.parquet) | 20.0 MB |
+| [flood-zones.pmtiles](https://data.source.coop/portolan-mirrors/east-hampton-catalog/fema-dfirm-2009/flood-zones/flood-zones.pmtiles) | 5.2 MB |
+| [styles/default.json](https://data.source.coop/portolan-mirrors/east-hampton-catalog/fema-dfirm-2009/flood-zones/styles/default.json) | 1.1 KB |
+| [styles/sfha.json](https://data.source.coop/portolan-mirrors/east-hampton-catalog/fema-dfirm-2009/flood-zones/styles/sfha.json) | 924 B |
+| [flood-zones.thumb.jpg](https://data.source.coop/portolan-mirrors/east-hampton-catalog/fema-dfirm-2009/flood-zones/flood-zones.thumb.jpg) | 83.1 KB |
 
 ## Quick Start
 
 ```python
-import geopandas as gpd
+import duckdb
 
-gdf = gpd.read_parquet("./flood-zones.parquet")
-print(gdf.head())
+con = duckdb.connect()
+con.sql("INSTALL spatial; LOAD spatial;")
+print(con.sql("SELECT * FROM read_parquet('https://data.source.coop/portolan-mirrors/east-hampton-catalog/fema-dfirm-2009/flood-zones/flood-zones.parquet') LIMIT 5"))
 ```
-
-## STAC Metadata
-
-- **root**: `../../catalog.json`
-- **parent**: `../catalog.json`
 
 ## Source
 
@@ -57,7 +49,7 @@ print(gdf.head())
 
 ## Processing Notes
 
-Extracted from [ArcGIS layer 36](https://eh-gis.ehamptonny.gov/arcgis/rest/services/MapServiceForOpenGov/MapServer/36) of the Town's MapServiceForOpenGov service on 2026-10-15 with `portolan extract arcgis`. Kept in the source CRS, EPSG:2263. Removed columns that hold no data or that ArcGIS computes from the geometry: Shape. Rows sorted on a Hilbert curve with gpio. Built by `tools/build_catalog.py` in [nlebovits/east-hampton-catalog](https://github.com/nlebovits/east-hampton-catalog).
+Extracted from [ArcGIS layer 36](https://eh-gis.ehamptonny.gov/arcgis/rest/services/MapServiceForOpenGov/MapServer/36) of the Town's MapServiceForOpenGov service on 2026-12-15 with `portolan extract arcgis`. Kept in the source CRS, EPSG:2263. Removed columns that hold no data or that ArcGIS computes from the geometry: Shape. Rows sorted on a Hilbert curve with gpio. Built by `tools/build_catalog.py` in [nlebovits/east-hampton-catalog](https://github.com/nlebovits/east-hampton-catalog).
 
 ## Attribution
 
@@ -73,7 +65,7 @@ Nissim Lebovits <nissim@radiant.earth>
 
 ## Known Issues
 
-The Town publishes no license for the service. See [LICENSE.md](LICENSE.md). The service description states that it "contains draft data that may be incomplete". Text columns hold a single space where the source has no value.
+The catalog-wide caveats apply. Read the [terms](../../LICENSE.md) and the [catalog quirks](../../AGENTS.md#quirks-that-produce-silently-wrong-answers).
 
 ---
 

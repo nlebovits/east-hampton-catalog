@@ -1,21 +1,17 @@
-# Villages: agent guide
+# Agent guide for `villages`
 
-Source: ArcGIS layer [77](https://eh-gis.ehamptonny.gov/arcgis/rest/services/MapServiceForOpenGov/MapServer/77) of the Town of East Hampton MapServiceForOpenGov service, extracted 2026-10-15. Producer: Town of East Hampton, Department of Information Technology, GIS Division.
+East Hampton Village and Sag Harbor Village, the incorporated villages that lie partly or fully in the Town. Each village has its own zoning code.
 
-## The file
+Source: ArcGIS layer [77](https://eh-gis.ehamptonny.gov/arcgis/rest/services/MapServiceForOpenGov/MapServer/77) of the Town of East Hampton MapServiceForOpenGov service. Producer: Town of East Hampton, Department of Information Technology, GIS Division.
 
-- Data: `https://data.source.coop/portolan-mirrors/east-hampton-catalog/base-layers/villages/villages.parquet`
-- Rows: 2, one per source feature.
-- Geometry column: `geometry`. A `bbox` struct column supports bounding-box filters.
-- CRS: EPSG:2263, NAD83 / New York Long Island, in US survey feet. Areas and lengths computed on this geometry come out in square feet and feet. Transform to EPSG:4326 before you join with longitude and latitude data.
-- Blank text: many text columns hold a single space `' '` where the source has no value. Use `trim(col) = ''` to find them.
+Data: `https://data.source.coop/portolan-mirrors/east-hampton-catalog/base-layers/villages/villages.parquet`. One row per source feature, polygon geometry in `geometry`. Read the [catalog quirks](../../AGENTS.md#quirks-that-produce-silently-wrong-answers) first. They explain the CRS units and the blank text.
 
 ## Columns
 
 | Column | Type | Meaning |
 |---|---|---|
 | `OBJECTID` | int64 | ArcGIS object ID in the source layer. |
-| `ID` | int32 | Unlabeled integer from the source. It is 0 in both rows. |
+| `ID` | int32 | Unlabeled integer from the source. It is 0 in every row. |
 | `Village` | string | Village name. |
 | `Area_Sq_Ft` | double | Area in square feet, as the Town computed it. |
 | `Perimeter` | double | Perimeter in feet, as the Town computed it. |
@@ -26,9 +22,20 @@ Source: ArcGIS layer [77](https://eh-gis.ehamptonny.gov/arcgis/rest/services/Map
 ```sql
 INSTALL spatial; LOAD spatial;
 
--- Row count. Total area in acres. The CRS unit is the US survey foot.
+-- Row count and total area in acres.
 SELECT count(*) AS n, round(sum(ST_Area(geometry)) / 43560, 1) AS acres
 FROM read_parquet('https://data.source.coop/portolan-mirrors/east-hampton-catalog/base-layers/villages/villages.parquet');
 ```
 
-The catalog-level [AGENTS.md](../../AGENTS.md) explains the layout and the [terms](../../LICENSE.md).
+The other layers of [Boundaries and Districts](../AGENTS.md) cover the same Town. Join them on geometry.
+
+<!-- To verify a number or claim in this collection's metadata, run the
+matching query below. It returns rows only if the claim is wrong. -->
+
+<!-- claim-check: row-count
+SELECT n FROM (SELECT count(*) AS n FROM read_parquet('https://data.source.coop/portolan-mirrors/east-hampton-catalog/base-layers/villages/villages.parquet')) WHERE n <> 2;
+-->
+
+<!-- claim-check: id-is-zero
+SELECT ID FROM read_parquet('https://data.source.coop/portolan-mirrors/east-hampton-catalog/base-layers/villages/villages.parquet') WHERE ID IS DISTINCT FROM 0;
+-->

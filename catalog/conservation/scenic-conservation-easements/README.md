@@ -1,49 +1,41 @@
 # Scenic and Conservation Easements
 
+[Open in data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/east-hampton-catalog/conservation/scenic-conservation-easements/collection.json) · [Source repository](https://github.com/nlebovits/east-hampton-catalog) · [Report a problem](https://github.com/nlebovits/east-hampton-catalog/issues) · [Hosting repository](https://source.coop/portolan-mirrors/east-hampton-catalog)
+
 Scenic and conservation easements that the Town digitized, 1,410 polygons. The Town's [Community Preservation Fund plan](https://ehamptonny.gov/DocumentCenter/View/1198/The-Community-Preservation-Fund-Project-Plan-PDF) lists scenic and conservation easements among its preservation tools. The layer has no attributes. Read [AGENTS.md](AGENTS.md) for the column meanings and tested queries.
 
-![East Hampton](https://img.shields.io/badge/East_Hampton-blue) ![conservation](https://img.shields.io/badge/conservation-blue) ![trails](https://img.shields.io/badge/trails-blue) ![soils](https://img.shields.io/badge/soils-blue) ![Peconic Estuary](https://img.shields.io/badge/Peconic_Estuary-blue)
+![East Hampton](https://img.shields.io/badge/East_Hampton-blue) ![Conservation and Recreation](https://img.shields.io/badge/Conservation_and_Recreation-blue)
 
 ## Spatial Coverage
 
-- **Bounding Box**: [-72.28464793952054, 40.9245769, -71.8740039, 41.0747989]
-
-## Temporal Coverage
-
-- **Start**: open
-- **End**: ongoing
+- **Bounding Box**: `[-72.2846479, 40.9245769, -71.8740039, 41.0747989]`
 
 ## Schema
 
 | Column | Type | Description |
 |--------|------|-------------|
+| geometry | binary | Feature geometry in EPSG:2263 (US survey feet). |
 | OBJECTID | int64 | ArcGIS object ID in the source layer. |
 | bbox | struct<xmin: double, ymin: double, xmax: double, ymax: double> | Bounding box of the geometry, for spatial filters. |
-| geometry | binary | Feature geometry in EPSG:2263 (US survey feet). |
 
 ## Files
 
-| File | Size | Checksum |
-|------|------|----------|
-| ./scenic-conservation-easements.parquet | 166.8 KB | 122034fe36aa... |
-| ./README.md | 3.1 KB | 1220e1450f0b... |
-| ./scenic-conservation-easements.pmtiles | 107.7 KB | 122089da93f1... |
-| ./styles/default.json | 767 B | 12203e5b1943... |
-| ./scenic-conservation-easements.thumb.jpg | 109.7 KB | 1220c00a74d8... |
+| File | Size |
+|---|---|
+| [scenic-conservation-easements.parquet](https://data.source.coop/portolan-mirrors/east-hampton-catalog/conservation/scenic-conservation-easements/scenic-conservation-easements.parquet) | 152.6 KB |
+| [scenic-conservation-easements.pmtiles](https://data.source.coop/portolan-mirrors/east-hampton-catalog/conservation/scenic-conservation-easements/scenic-conservation-easements.pmtiles) | 107.7 KB |
+| [styles/default.json](https://data.source.coop/portolan-mirrors/east-hampton-catalog/conservation/scenic-conservation-easements/styles/default.json) | 767 B |
+| [scenic-conservation-easements.thumb.jpg](https://data.source.coop/portolan-mirrors/east-hampton-catalog/conservation/scenic-conservation-easements/scenic-conservation-easements.thumb.jpg) | 113.3 KB |
 
 ## Quick Start
 
 ```python
-import geopandas as gpd
+import duckdb
 
-gdf = gpd.read_parquet("./scenic-conservation-easements.parquet")
-print(gdf.head())
+con = duckdb.connect()
+con.sql("INSTALL spatial; LOAD spatial;")
+print(con.sql("SELECT * FROM read_parquet('https://data.source.coop/portolan-mirrors/east-hampton-catalog/conservation/scenic-conservation-easements/scenic-conservation-easements.parquet') LIMIT 5"))
 ```
-
-## STAC Metadata
-
-- **root**: `../../catalog.json`
-- **parent**: `../catalog.json`
 
 ## Source
 
@@ -51,7 +43,7 @@ print(gdf.head())
 
 ## Processing Notes
 
-Extracted from [ArcGIS layer 54](https://eh-gis.ehamptonny.gov/arcgis/rest/services/MapServiceForOpenGov/MapServer/54) of the Town's MapServiceForOpenGov service on 2026-10-15 with `portolan extract arcgis`. Kept in the source CRS, EPSG:2263. Removed columns that hold no data or that ArcGIS computes from the geometry: Shape. Rows sorted on a Hilbert curve with gpio. Built by `tools/build_catalog.py` in [nlebovits/east-hampton-catalog](https://github.com/nlebovits/east-hampton-catalog).
+Extracted from [ArcGIS layer 54](https://eh-gis.ehamptonny.gov/arcgis/rest/services/MapServiceForOpenGov/MapServer/54) of the Town's MapServiceForOpenGov service on 2026-12-15 with `portolan extract arcgis`. Kept in the source CRS, EPSG:2263. Removed columns that hold no data or that ArcGIS computes from the geometry: Shape. Rows sorted on a Hilbert curve with gpio. Built by `tools/build_catalog.py` in [nlebovits/east-hampton-catalog](https://github.com/nlebovits/east-hampton-catalog).
 
 ## Attribution
 
@@ -67,7 +59,7 @@ Nissim Lebovits <nissim@radiant.earth>
 
 ## Known Issues
 
-The Town publishes no license for the service. See [LICENSE.md](LICENSE.md). The service description states that it "contains draft data that may be incomplete". Text columns hold a single space where the source has no value.
+The catalog-wide caveats apply. Read the [terms](../../LICENSE.md) and the [catalog quirks](../../AGENTS.md#quirks-that-produce-silently-wrong-answers).
 
 ---
 

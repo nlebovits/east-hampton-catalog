@@ -2,13 +2,17 @@
   "type": "Collection",
   "id": "conservation/trails",
   "stac_version": "1.1.0",
-  "description": "Trails, dirt roads, and paths in the Town, 1,108 segments. The Town states that it collected the data from 2012 and that the data \"is thus considered DRAFT and constantly evolving\". The Town's [Trail Maps](https://www.ehamptonny.gov/532/Trail-Maps) page has the printed trail guides. Read [AGENTS.md](AGENTS.md) for the column meanings and tested queries.",
+  "description": "Trails, dirt roads, and paths in the Town, 1,112 segments. The Town states that it collected the data from 2012. It calls the data \"DRAFT\" and says the data keeps changing. The Town's [Trail Maps](https://www.ehamptonny.gov/532/Trail-Maps) page has the printed trail guides. Read [AGENTS.md](AGENTS.md) for the column meanings and tested queries.",
   "links": [
     {
       "rel": "root",
       "href": "../../catalog.json",
-      "type": "application/json",
-      "title": "Town of East Hampton, NY GIS Layers"
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
     },
     {
       "rel": "license",
@@ -20,12 +24,6 @@
       "href": "https://eh-gis.ehamptonny.gov/arcgis/rest/services/MapServiceForOpenGov/MapServer/43",
       "type": "text/html",
       "title": "Original source"
-    },
-    {
-      "rel": "parent",
-      "href": "../catalog.json",
-      "type": "application/json",
-      "title": "Conservation and Recreation"
     },
     {
       "rel": "agents",
@@ -46,21 +44,53 @@
       "pmtiles:layers": [
         "trails"
       ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/east-hampton-catalog/conservation/trails/collection.json",
+      "type": "text/html",
+      "title": "Open in the Portolan browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/nlebovits/east-hampton-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/nlebovits/east-hampton-catalog/issues",
+      "type": "text/html",
+      "title": "Report a problem"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/east-hampton-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
     }
   ],
   "stac_extensions": [
     "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
     "https://stac-extensions.github.io/table/v1.2.0/schema.json",
     "https://stac-extensions.github.io/file/v2.1.0/schema.json",
-    "https://schemas.portolan-sdi.org/portolan/v0.2.0/schema.json",
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
     "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
   ],
-  "updated": "2026-10-15T11:43:49Z",
-  "geoparquet:geometry_type": "LineString",
-  "geoparquet:feature_count": 1108,
-  "table:row_count": 1108,
+  "updated": "2026-12-15T10:19:03Z",
+  "geoparquet:geometry_type": [
+    "LineString",
+    "MultiLineString"
+  ],
+  "geoparquet:feature_count": 1112,
+  "table:row_count": 1112,
   "table:primary_geometry": "geometry",
   "table:columns": [
+    {
+      "name": "geometry",
+      "type": "binary",
+      "description": "Feature geometry in EPSG:2263 (US survey feet)."
+    },
     {
       "name": "OBJECTID",
       "type": "int64",
@@ -69,7 +99,7 @@
     {
       "name": "Trail_Name",
       "type": "string",
-      "description": "Trail name. Null for 230 segments."
+      "description": "Trail name. Null for 234 segments."
     },
     {
       "name": "Trail_Loca",
@@ -79,7 +109,7 @@
     {
       "name": "Trail_Type",
       "type": "string",
-      "description": "Trail type, for example Hiking Trail or Dirt Road."
+      "description": "Trail type, for example Hiking Trail or Dirt Road. Null for 13 segments and blank text for 8."
     },
     {
       "name": "Trail_Blaz",
@@ -105,11 +135,6 @@
       "name": "bbox",
       "type": "struct<xmin: double, ymin: double, xmax: double, ymax: double>",
       "description": "Bounding box of the geometry, for spatial filters."
-    },
-    {
-      "name": "geometry",
-      "type": "binary",
-      "description": "Feature geometry in EPSG:2263 (US survey feet)."
     }
   ],
   "pmtiles:min_zoom": 0,
@@ -128,9 +153,9 @@
     "spatial": {
       "bbox": [
         [
-          -72.28508046945872,
+          -72.2850799,
           40.9512199,
-          -71.856304647794,
+          -71.8563049,
           41.082235
         ]
       ]
@@ -166,28 +191,21 @@
     "trails": {
       "href": "./trails.parquet",
       "type": "application/vnd.apache.parquet",
-      "file:size": 2032487,
-      "file:checksum": "12203b1837668d7c44f75bd0f52e0acf79fc54f0845b6d043ba34dedbe34fe97483f",
-      "proj:code": "EPSG:2263",
+      "title": "Trails (GeoParquet)",
+      "description": "Every feature of ArcGIS layer 43, in EPSG:2263. `table:columns` describes each column.",
+      "file:size": 2022176,
+      "file:checksum": "1220f58eb82ce87299d4d817dd31e8895b412ca4fa13bcfc57b78113bf1107e5fb0a",
       "roles": [
         "data"
-      ]
-    },
-    "documentation": {
-      "href": "./README.md",
-      "type": "text/markdown",
-      "file:size": 3335,
-      "file:checksum": "1220f6a9bf08fd48cd75fc872ebb47b964db1643793dba29836fbb9a264eb1f6ab81",
-      "roles": [
-        "documentation"
       ]
     },
     "trails-tiles": {
       "href": "./trails.pmtiles",
       "type": "application/vnd.pmtiles",
-      "title": "trails (vector tiles)",
-      "file:size": 1176605,
-      "file:checksum": "1220ea8d73b0ed53363c17d13021df7d5de0458d6e5f0be40b8f9a109b9969de4486",
+      "title": "Trails (vector tiles)",
+      "description": "PMTiles vector tiles of the same features, in Web Mercator, for web maps.",
+      "file:size": 1178011,
+      "file:checksum": "1220736cf861d4e90b356bc95397c706fe8dc67e35381b12ac3046570678c318128b",
       "roles": [
         "visual"
       ]
@@ -196,6 +214,7 @@
       "href": "./styles/default.json",
       "type": "application/vnd.mapbox.style+json",
       "title": "Trails by trail type",
+      "description": "Line color shows the `Trail_Type` column.",
       "file:size": 1018,
       "file:checksum": "1220edf46bb75891be9479d39becf971e82c04dc75dc40d45df00fffa0a9347d0b38",
       "roles": [
@@ -207,6 +226,7 @@
       "href": "./styles/status.json",
       "type": "application/vnd.mapbox.style+json",
       "title": "Trails: trail status",
+      "description": "Color shows the `Trail_Stat` column. Trail status.",
       "file:size": 871,
       "file:checksum": "1220356ae209f865e32cb0e6280d06c3298cae571a901424edc87498a47f1631d9a6",
       "roles": [
@@ -216,11 +236,24 @@
     "thumbnail": {
       "href": "./trails.thumb.jpg",
       "type": "image/jpeg",
-      "file:size": 61949,
-      "file:checksum": "12200043fc01cab77f4b4987b3aac2d0af1e59b39c61069fe176c814a2c37f1ad93e",
+      "title": "Trails thumbnail",
+      "description": "Preview of the default style over the Esri World Light Gray Canvas basemap, rendered with chiitiler.",
+      "file:size": 66678,
+      "file:checksum": "12203c267337b7cbbe44bc1c7b0900c0511b8feaf265d52c9ac17ae9c63a94089dbe",
       "roles": [
         "thumbnail"
       ]
+    },
+    "documentation": {
+      "href": "./README.md",
+      "type": "text/markdown",
+      "roles": [
+        "documentation"
+      ],
+      "title": "Trails README",
+      "description": "Description, schema, quick start, and provenance of this collection.",
+      "file:size": 3963,
+      "file:checksum": "1220b24e48330c30cc83c22b24bd7b7234c2dfced33ec7f8bbd757a55ba5dab01a40"
     }
   }
 }

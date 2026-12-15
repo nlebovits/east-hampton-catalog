@@ -2,13 +2,17 @@
   "type": "Collection",
   "id": "zoning/zoning-districts",
   "stac_version": "1.1.0",
-  "description": "Use districts of the Town, 458 polygons. The Town states: \"It was created by combining the parcel boundaries within a region demarcated by the zoning lines ... This is not the official zoning for the Town ... The Towns legal zoning is represented on the official published maps, as it is directed in the Town Code.\" The district codes come from [§ 255-2-10](https://ecode360.com/10414303) of the Town Code. Read [AGENTS.md](AGENTS.md) for the column meanings and tested queries.",
+  "description": "Use districts of the Town, 458 polygons. The Town states: \"It was created by combining the parcel boundaries within a region demarcated by the zoning lines ... This is not the official zoning for the Town ... The Towns legal zoning is represented on the official published maps, as it is directed in the Town Code.\" The district codes come from [\u00a7 255-2-10](https://ecode360.com/10414303) of the Town Code. Read [AGENTS.md](AGENTS.md) for the column meanings and tested queries.",
   "links": [
     {
       "rel": "root",
       "href": "../../catalog.json",
-      "type": "application/json",
-      "title": "Town of East Hampton, NY GIS Layers"
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
     },
     {
       "rel": "license",
@@ -20,12 +24,6 @@
       "href": "https://eh-gis.ehamptonny.gov/arcgis/rest/services/MapServiceForOpenGov/MapServer/82",
       "type": "text/html",
       "title": "Original source"
-    },
-    {
-      "rel": "parent",
-      "href": "../catalog.json",
-      "type": "application/json",
-      "title": "Zoning and Overlay Districts"
     },
     {
       "rel": "agents",
@@ -46,21 +44,53 @@
       "pmtiles:layers": [
         "zoning-districts"
       ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/east-hampton-catalog/zoning/zoning-districts/collection.json",
+      "type": "text/html",
+      "title": "Open in the Portolan browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/nlebovits/east-hampton-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/nlebovits/east-hampton-catalog/issues",
+      "type": "text/html",
+      "title": "Report a problem"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/east-hampton-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
     }
   ],
   "stac_extensions": [
     "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
     "https://stac-extensions.github.io/table/v1.2.0/schema.json",
     "https://stac-extensions.github.io/file/v2.1.0/schema.json",
-    "https://schemas.portolan-sdi.org/portolan/v0.2.0/schema.json",
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
     "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
   ],
-  "updated": "2026-10-15T11:43:49Z",
-  "geoparquet:geometry_type": "MultiPolygon",
+  "updated": "2026-12-15T10:19:03Z",
+  "geoparquet:geometry_type": [
+    "MultiPolygon",
+    "Polygon"
+  ],
   "geoparquet:feature_count": 458,
   "table:row_count": 458,
   "table:primary_geometry": "geometry",
   "table:columns": [
+    {
+      "name": "geometry",
+      "type": "binary",
+      "description": "Feature geometry in EPSG:2263 (US survey feet)."
+    },
     {
       "name": "OBJECTID",
       "type": "int64",
@@ -69,17 +99,12 @@
     {
       "name": "Zoning",
       "type": "string",
-      "description": "Use district code from Town Code § 255-2-10. PC is Park and Conservation. A10, A5, A3, A2, A, and B are single-family Residence districts. MF is Multifamily. CB is Central Business. NB is Neighborhood Business. CI is Commercial-Industrial. RS is Resort. WF is Waterfront. CS is Commercial-Service."
+      "description": "Use district code from Town Code \u00a7 255-2-10. PC is Park and Conservation. A10, A5, A3, A2, A, and B are single-family Residence districts. MF is Multifamily. CB is Central Business. NB is Neighborhood Business. CI is Commercial-Industrial. RS is Resort. WF is Waterfront. CS is Commercial-Service."
     },
     {
       "name": "bbox",
       "type": "struct<xmin: double, ymin: double, xmax: double, ymax: double>",
       "description": "Bounding box of the geometry, for spatial filters."
-    },
-    {
-      "name": "geometry",
-      "type": "binary",
-      "description": "Feature geometry in EPSG:2263 (US survey feet)."
     }
   ],
   "pmtiles:min_zoom": 0,
@@ -98,10 +123,10 @@
     "spatial": {
       "bbox": [
         [
-          -72.28516501631462,
-          40.92377652983305,
-          -71.85611857821041,
-          41.124776123352916
+          -72.2851649,
+          40.9237769,
+          -71.8561189,
+          41.124776
         ]
       ]
     },
@@ -136,36 +161,30 @@
     "zoning-districts": {
       "href": "./zoning-districts.parquet",
       "type": "application/vnd.apache.parquet",
-      "file:size": 809760,
-      "file:checksum": "1220cfaf850317e608c61c2788f93676293d70d3ce4e578720e59258a42a72337069",
-      "proj:code": "EPSG:2263",
+      "title": "Zoning Districts (GeoParquet)",
+      "description": "Every feature of ArcGIS layer 82, in EPSG:2263. `table:columns` describes each column.",
+      "file:size": 794590,
+      "file:checksum": "1220ffb6df55b3ada84cbb5fa2617979984b74351ce2c2ea1bfc2c8ab4b44ce91396",
       "roles": [
         "data"
-      ]
-    },
-    "documentation": {
-      "href": "./README.md",
-      "type": "text/markdown",
-      "file:size": 3445,
-      "file:checksum": "1220dae506c32f98b81441c86e7ce60a42e4b2129b9d7c68ecfa09de5b899c32ebba",
-      "roles": [
-        "documentation"
       ]
     },
     "zoning-districts-tiles": {
       "href": "./zoning-districts.pmtiles",
       "type": "application/vnd.pmtiles",
-      "title": "zoning-districts (vector tiles)",
-      "file:size": 338129,
-      "file:checksum": "12202464f825644137f513459bad8633537df60a8f51f355f0468e04818bdb7697c3",
+      "title": "Zoning Districts (vector tiles)",
+      "description": "PMTiles vector tiles of the same features, in Web Mercator, for web maps.",
+      "file:size": 338212,
+      "file:checksum": "12206dec5780ff20b5f9034aff940cad9438124d4977578688e2b72fad27a3356732",
       "roles": [
-        "data"
+        "visual"
       ]
     },
     "styles/default": {
       "href": "./styles/default.json",
       "type": "application/vnd.mapbox.style+json",
       "title": "Zoning Districts by use district",
+      "description": "Fill color shows the `Zoning` column. See the column description for the meaning of each code.",
       "file:size": 1385,
       "file:checksum": "1220ad1cff44ef4e3dc865bccf8237162d71b3aa093e1ae1e73c455eea68022b5beb",
       "roles": [
@@ -176,11 +195,24 @@
     "thumbnail": {
       "href": "./zoning-districts.thumb.jpg",
       "type": "image/jpeg",
-      "file:size": 72839,
-      "file:checksum": "12207fcf95dffaf1850c2782f4c4a996b6ca7268584392ecac66189d8828a49eacde",
+      "title": "Zoning Districts thumbnail",
+      "description": "Preview of the default style over the Esri World Light Gray Canvas basemap, rendered with chiitiler.",
+      "file:size": 79002,
+      "file:checksum": "1220d2603533f26b1ec17aebe936b9042e408fbd09c8fe1b91f6c943d2b43757a128",
       "roles": [
         "thumbnail"
       ]
+    },
+    "documentation": {
+      "href": "./README.md",
+      "type": "text/markdown",
+      "roles": [
+        "documentation"
+      ],
+      "title": "Zoning Districts README",
+      "description": "Description, schema, quick start, and provenance of this collection.",
+      "file:size": 3967,
+      "file:checksum": "122007fea646a58e72296ce64e73a4a85772be10727647a6445778f5c2964497632a"
     }
   }
 }

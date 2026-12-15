@@ -1,14 +1,10 @@
-# LWRP Reach Boundaries: agent guide
+# Agent guide for `lwrp-reaches`
 
-Source: ArcGIS layer [22](https://eh-gis.ehamptonny.gov/arcgis/rest/services/MapServiceForOpenGov/MapServer/22) of the Town of East Hampton MapServiceForOpenGov service, extracted 2026-10-15. Producer: Town of East Hampton, Department of Information Technology, GIS Division.
+The geographic reaches of the Town's [Local Waterfront Revitalization Program](https://dos.ny.gov/location/town-east-hampton-local-waterfront-revitalization-program) (LWRP). The LWRP divides the Town's coast into twelve reaches. [Section I](https://docs.dos.ny.gov/opd-lwrp/LWRP/East%20Hampton_T/Original/LWRP/Section%20I.pdf) of the LWRP names them.
 
-## The file
+Source: ArcGIS layer [22](https://eh-gis.ehamptonny.gov/arcgis/rest/services/MapServiceForOpenGov/MapServer/22) of the Town of East Hampton MapServiceForOpenGov service. Producer: Town of East Hampton, Department of Information Technology, GIS Division.
 
-- Data: `https://data.source.coop/portolan-mirrors/east-hampton-catalog/coastal/lwrp-reaches/lwrp-reaches.parquet`
-- Rows: 24, one per source feature.
-- Geometry column: `geometry`. A `bbox` struct column supports bounding-box filters.
-- CRS: EPSG:2263, NAD83 / New York Long Island, in US survey feet. Areas and lengths computed on this geometry come out in square feet and feet. Transform to EPSG:4326 before you join with longitude and latitude data.
-- Blank text: many text columns hold a single space `' '` where the source has no value. Use `trim(col) = ''` to find them.
+Data: `https://data.source.coop/portolan-mirrors/east-hampton-catalog/coastal/lwrp-reaches/lwrp-reaches.parquet`. One row per source feature, multipolygon and polygon geometry in `geometry`. Read the [catalog quirks](../../AGENTS.md#quirks-that-produce-silently-wrong-answers) first. They explain the CRS units and the blank text.
 
 ## Columns
 
@@ -24,9 +20,20 @@ Source: ArcGIS layer [22](https://eh-gis.ehamptonny.gov/arcgis/rest/services/Map
 ```sql
 INSTALL spatial; LOAD spatial;
 
--- Row count. Total area in acres. The CRS unit is the US survey foot.
+-- Row count and total area in acres.
 SELECT count(*) AS n, round(sum(ST_Area(geometry)) / 43560, 1) AS acres
 FROM read_parquet('https://data.source.coop/portolan-mirrors/east-hampton-catalog/coastal/lwrp-reaches/lwrp-reaches.parquet');
 ```
 
-The catalog-level [AGENTS.md](../../AGENTS.md) explains the layout and the [terms](../../LICENSE.md).
+The other layers of [Coastal Management](../AGENTS.md) cover the same Town. Join them on geometry.
+
+<!-- To verify a number or claim in this collection's metadata, run the
+matching query below. It returns rows only if the claim is wrong. -->
+
+<!-- claim-check: row-count
+SELECT n FROM (SELECT count(*) AS n FROM read_parquet('https://data.source.coop/portolan-mirrors/east-hampton-catalog/coastal/lwrp-reaches/lwrp-reaches.parquet')) WHERE n <> 24;
+-->
+
+<!-- claim-check: reach-ids
+SELECT ID FROM read_parquet('https://data.source.coop/portolan-mirrors/east-hampton-catalog/coastal/lwrp-reaches/lwrp-reaches.parquet') WHERE ID IS NULL OR ID NOT IN (SELECT 'REACH ' || i FROM range(1, 13) AS r(i));
+-->

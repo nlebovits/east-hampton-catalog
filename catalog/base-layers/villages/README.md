@@ -1,54 +1,46 @@
 # Villages
 
-The two incorporated villages that lie partly or fully in the Town: East Hampton Village and Sag Harbor Village. Each village has its own zoning code. Read [AGENTS.md](AGENTS.md) for the column meanings and tested queries.
+[Open in data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/east-hampton-catalog/base-layers/villages/collection.json) · [Source repository](https://github.com/nlebovits/east-hampton-catalog) · [Report a problem](https://github.com/nlebovits/east-hampton-catalog/issues) · [Hosting repository](https://source.coop/portolan-mirrors/east-hampton-catalog)
 
-![East Hampton](https://img.shields.io/badge/East_Hampton-blue) ![boundaries](https://img.shields.io/badge/boundaries-blue) ![districts](https://img.shields.io/badge/districts-blue)
+East Hampton Village and Sag Harbor Village, the incorporated villages that lie partly or fully in the Town. Each village has its own zoning code. Read [AGENTS.md](AGENTS.md) for the column meanings and tested queries.
+
+![East Hampton](https://img.shields.io/badge/East_Hampton-blue) ![Boundaries and Districts](https://img.shields.io/badge/Boundaries_and_Districts-blue)
 
 ## Spatial Coverage
 
-- **Bounding Box**: [-72.29602545561778, 40.9300549, -72.1560965784845, 41.005371]
-
-## Temporal Coverage
-
-- **Start**: open
-- **End**: ongoing
+- **Bounding Box**: `[-72.2960249, 40.9300549, -72.156097, 41.005371]`
 
 ## Schema
 
 | Column | Type | Description |
 |--------|------|-------------|
+| geometry | binary | Feature geometry in EPSG:2263 (US survey feet). |
 | OBJECTID | int64 | ArcGIS object ID in the source layer. |
-| ID | int32 | Unlabeled integer from the source. It is 0 in both rows. |
+| ID | int32 | Unlabeled integer from the source. It is 0 in every row. |
 | Village | string | Village name. |
 | Area_Sq_Ft | double | Area in square feet, as the Town computed it. |
 | Perimeter | double | Perimeter in feet, as the Town computed it. |
 | Acres | double | Area in acres, as the Town computed it. |
 | bbox | struct<xmin: double, ymin: double, xmax: double, ymax: double> | Bounding box of the geometry, for spatial filters. |
-| geometry | binary | Feature geometry in EPSG:2263 (US survey feet). |
 
 ## Files
 
-| File | Size | Checksum |
-|------|------|----------|
-| ./villages.parquet | 15.0 KB | 1220c2accb20... |
-| ./README.md | 3.0 KB | 122094e12829... |
-| ./villages.pmtiles | 7.6 KB | 1220b9b32f42... |
-| ./styles/default.json | 933 B | 1220e2e1ddd7... |
-| ./villages.thumb.jpg | 51.2 KB | 1220cc1335f1... |
+| File | Size |
+|---|---|
+| [villages.parquet](https://data.source.coop/portolan-mirrors/east-hampton-catalog/base-layers/villages/villages.parquet) | 14.2 KB |
+| [villages.pmtiles](https://data.source.coop/portolan-mirrors/east-hampton-catalog/base-layers/villages/villages.pmtiles) | 7.6 KB |
+| [styles/default.json](https://data.source.coop/portolan-mirrors/east-hampton-catalog/base-layers/villages/styles/default.json) | 933 B |
+| [villages.thumb.jpg](https://data.source.coop/portolan-mirrors/east-hampton-catalog/base-layers/villages/villages.thumb.jpg) | 54.3 KB |
 
 ## Quick Start
 
 ```python
-import geopandas as gpd
+import duckdb
 
-gdf = gpd.read_parquet("./villages.parquet")
-print(gdf.head())
+con = duckdb.connect()
+con.sql("INSTALL spatial; LOAD spatial;")
+print(con.sql("SELECT * FROM read_parquet('https://data.source.coop/portolan-mirrors/east-hampton-catalog/base-layers/villages/villages.parquet') LIMIT 5"))
 ```
-
-## STAC Metadata
-
-- **root**: `../../catalog.json`
-- **parent**: `../catalog.json`
 
 ## Source
 
@@ -56,7 +48,7 @@ print(gdf.head())
 
 ## Processing Notes
 
-Extracted from [ArcGIS layer 77](https://eh-gis.ehamptonny.gov/arcgis/rest/services/MapServiceForOpenGov/MapServer/77) of the Town's MapServiceForOpenGov service on 2026-10-15 with `portolan extract arcgis`. Kept in the source CRS, EPSG:2263. Removed columns that hold no data or that ArcGIS computes from the geometry: Shape, Shape.STArea(), Shape.STLength(). Rows sorted on a Hilbert curve with gpio. Built by `tools/build_catalog.py` in [nlebovits/east-hampton-catalog](https://github.com/nlebovits/east-hampton-catalog).
+Extracted from [ArcGIS layer 77](https://eh-gis.ehamptonny.gov/arcgis/rest/services/MapServiceForOpenGov/MapServer/77) of the Town's MapServiceForOpenGov service on 2026-12-15 with `portolan extract arcgis`. Kept in the source CRS, EPSG:2263. Removed columns that hold no data or that ArcGIS computes from the geometry: Shape, Shape.STArea(), Shape.STLength(). Rows sorted on a Hilbert curve with gpio. Built by `tools/build_catalog.py` in [nlebovits/east-hampton-catalog](https://github.com/nlebovits/east-hampton-catalog).
 
 ## Attribution
 
@@ -72,7 +64,7 @@ Nissim Lebovits <nissim@radiant.earth>
 
 ## Known Issues
 
-The Town publishes no license for the service. See [LICENSE.md](LICENSE.md). The service description states that it "contains draft data that may be incomplete". Text columns hold a single space where the source has no value.
+The catalog-wide caveats apply. Read the [terms](../../LICENSE.md) and the [catalog quirks](../../AGENTS.md#quirks-that-produce-silently-wrong-answers).
 
 ---
 

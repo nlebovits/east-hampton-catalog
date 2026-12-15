@@ -1,8 +1,8 @@
 {
   "version": 8,
-  "name": "Municipal Boundary Lines",
+  "name": "Municipal Boundary Lines by boundary",
   "metadata": {
-    "description": "Municipal Boundary Lines in one color."
+    "description": "Line color shows the `Descrip` column."
   },
   "sources": {
     "data": {
@@ -20,12 +20,21 @@
         "line-join": "round"
       },
       "paint": {
-        "line-color": "#252525",
-        "line-width": 3.0,
-        "line-dasharray": [
-          3,
-          1.5
-        ]
+        "line-color": [
+          "match",
+          [
+            "get",
+            "Descrip"
+          ],
+          "EH Town and Southampton Town Boundary",
+          "#252525",
+          "SH Town and Shelter Island Town Boundary",
+          "#6a51a3",
+          "EH Town, SH Town, and Shelter Island Town Boundary",
+          "#d94801",
+          "#bdbdbd"
+        ],
+        "line-width": 1.6
       }
     }
   ]

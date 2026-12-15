@@ -91,12 +91,35 @@ CATEGORICAL_FILLS = {
         ("Suffolk County", "#fdae6b"), ("Long Island Regional Planning", "#9ecae1"),
         ("East Hampton, Town of", "#a1d99b"),
     ]),
+    "pep-cnras": ("SITENAME", "Critical natural resource area", [
+        (name, c) for name, c in zip([
+            "Jessups Neck", "Shelter Island", "Cedar Beach", "Gardiners Island",
+            "Robins Island", "Cow Neck", "Richmond Creek/Jockey Creek", "Orient",
+            "Three Mile Harbor/Accabonac Harbor", "Flanders Bay", "Plum Island",
+            "Long Island Pine Barrens", "Montauk", "Long Pond Greenbelt",
+            "Cutchogue", "Northwest Harbor", "Arshamonaque",
+        ], [
+            "#1f77b4", "#aec7e8", "#ff7f0e", "#ffbb78", "#2ca02c", "#98df8a",
+            "#d62728", "#ff9896", "#9467bd", "#c5b0d5", "#8c564b", "#c49c94",
+            "#e377c2", "#f7b6d2", "#7f7f7f", "#bcbd22", "#17becf",
+        ])
+    ]),
+    "special-groundwater-protection-areas": ("LOCATION", "Area", [
+        ("South Fork", "#6baed6"), ("Hither Hills", "#08519c"),
+    ]),
     "lwrp-reaches": ("ID", "LWRP reach", [
         (f"REACH {n}", c) for n, c in zip(range(1, 13), [
             "#8dd3c7", "#ffffb3", "#bebada", "#fb8072", "#80b1d3", "#fdb462",
             "#b3de69", "#fccde5", "#d9d9d9", "#bc80bd", "#ccebc5", "#ffed6f",
         ])
     ]),
+}
+
+# Classes drawn faint so the wetlands under them stay visible: open water,
+# regulated upland, and holes. Their areas dwarf the marsh polygons.
+MUTED = {
+    "dec-tidal-wetlands": (["get", "TWCAT74"], ["LZ", "AA", "HL"]),
+    "nwi-wetlands": (["slice", ["get", "ATTRIBUTE"], 0, 1], ["M", "U"]),
 }
 
 # Fallback fill for features whose value is not in the match list.
@@ -106,6 +129,14 @@ FALLBACK = {"significant-coastal-habitats": "#238b45"}
 CATEGORICAL_LINES = {
     "coastal-erosion-overlay": ("Zone", "Erosion zone", [
         (1, "#d73027"), (2, "#fc8d59"), (3, "#91bfdb"), (4, "#4575b4"),
+    ]),
+    "municipal-boundary-lines": ("Descrip", "Boundary", [
+        ("EH Town and Southampton Town Boundary", "#252525"),
+        ("SH Town and Shelter Island Town Boundary", "#6a51a3"),
+        ("EH Town, SH Town, and Shelter Island Town Boundary", "#d94801"),
+    ]),
+    "ceha-line": ("VILLAGE", "Village", [
+        ("East Hampton", "#7a0177"), (" ", "#e31a1c"),
     ]),
     "trails": ("Trail_Type", "Trail type", [
         ("Hiking Trail", "#1a9850"), ("Dirt Road", "#a6761d"),
@@ -123,22 +154,18 @@ SINGLE_FILLS = {
     "water-recharge-overlay": ("#7fcdbb", "#225ea8", 0.55),
     "agricultural-overlay": ("#78c679", "#238443", 0.8),
     "recreational-overlay": ("#fdbb84", "#d7301f", 0.8),
-    "special-groundwater-protection-areas": ("#6baed6", "#08519c", 0.45),
-    "groundwater-zone-v": ("#41ab5d", "#006d2c", 0.45),
+    "groundwater-zone-v": ("#dd3497", "#7a0177", 0.45),
     "town-wetlands": ("#41ae76", "#005824", 0.8),
     "upland-areas": ("#bf812d", "#8c510a", 0.85),
     "scenic-conservation-easements": ("#74c476", "#006d2c", 0.8),
-    "protected-vegetation-buffers": ("#31a354", "#00441b", 0.9),
+    "protected-vegetation-buffers": ("#807dba", "#3f007d", 0.9),
     "pep-boundary": ("#6baed6", "#3182bd", 0.35),
-    "pep-cnras": ("#fc9272", "#cb181d", 0.6),
 }
 
 SINGLE_LINES = {
-    "ceha-line": ("#e31a1c", 2.0, None),
     "limwa": ("#ff7f00", 1.5, None),
     "shoreline": ("#08519c", 1.0, None),
     "watercourses": ("#2171b5", 2.5, None),
-    "municipal-boundary-lines": ("#252525", 3.0, [3, 1.5]),
     "ecological-complexes": ("#31a354", 2.0, None),
     "scfwh-coastal-boundary": ("#006d2c", 2.0, [3, 2]),
 }
@@ -148,6 +175,8 @@ EXTRA = {
     "flood-zones": ("sfha", "Special Flood Hazard Area", "SFHA_TF",
                     "In a Special Flood Hazard Area (T) or not (F)",
                     [("T", "#d7301f"), ("F", "#d9d9d9")], "fill"),
+    "soils": ("slope", "Slope class", ["slice", ["get", "MUSYM"], 2, 3], "The third letter of MUSYM: A is 0 to 2 percent slopes, B is 3 to 8 percent. Other symbols carry no slope class",
+              [("A", "#c7e9c0"), ("B", "#41ab5d")], "fill"),
     "trails": ("status", "Trail status", "Trail_Stat", "Trail status",
                [("Open", "#1a9850"), ("Closed", "#d73027"),
                 ("NotPublic", "#fdae61"), ("Proposed", "#4575b4"),
@@ -180,7 +209,14 @@ def match(input_expr, pairs, fallback):
     return expr + [fallback]
 
 
-def fill_layers(layer: str, color, outline: str, opacity: float = 0.75) -> list[dict]:
+def muted_opacity(cid: str, opacity: float = 0.75):
+    if cid not in MUTED:
+        return opacity
+    getter, values = MUTED[cid]
+    return ["match", getter, values, 0.15, opacity]
+
+
+def fill_layers(layer: str, color, outline: str, opacity=0.75) -> list[dict]:
     return [
         {
             "id": f"{layer}-fill",
@@ -194,7 +230,8 @@ def fill_layers(layer: str, color, outline: str, opacity: float = 0.75) -> list[
             "type": "line",
             "source": "data",
             "source-layer": layer,
-            "paint": {"line-color": outline, "line-width": 0.6, "line-opacity": 0.8},
+            "paint": {"line-color": outline, "line-width": 0.6, "line-opacity": (
+                [*opacity[:3], 0, 0.8] if isinstance(opacity, list) else 0.8)},
         },
     ]
 
@@ -222,8 +259,9 @@ def build(cid: str, title: str) -> dict[str, dict]:
         out["default"] = style(
             f"{title} by {label.lower()}",
             f"Fill color shows the `{column}` column. See the column "
-            f"description for the meaning of each code.",
-            fill_layers(cid, color, "#ffffff"),
+            f"description for the meaning of each code."
+            + (f" {', '.join(MUTED[cid][1])} are drawn faint." if cid in MUTED else ""),
+            fill_layers(cid, color, "#ffffff", muted_opacity(cid)),
         )
     elif cid in CATEGORICAL_LINES:
         column, label, pairs = CATEGORICAL_LINES[cid]
@@ -238,8 +276,9 @@ def build(cid: str, title: str) -> dict[str, dict]:
         out["default"] = style(
             f"{title} by Cowardin system",
             "Fill color shows the first letter of `ATTRIBUTE`: P Palustrine, "
-            "E Estuarine, M Marine, L Lacustrine, R Riverine, U undefined.",
-            fill_layers(cid, color, "#ffffff"),
+            "E Estuarine, M Marine, L Lacustrine, R Riverine, U undefined. "
+            "Marine and U polygons are drawn faint.",
+            fill_layers(cid, color, "#ffffff", muted_opacity(cid)),
         )
     elif cid in SINGLE_FILLS:
         fill, outline, opacity = SINGLE_FILLS[cid]
@@ -254,7 +293,9 @@ def build(cid: str, title: str) -> dict[str, dict]:
 
     if cid in EXTRA:
         stem, name, column, label, pairs, kind = EXTRA[cid]
-        color = match(["get", column], pairs, "#bdbdbd")
+        getter = column if isinstance(column, list) else ["get", column]
+        color = match(getter, pairs, "#bdbdbd")
+        column = "MUSYM" if isinstance(column, list) else column
         layers = (fill_layers(cid, color, "#ffffff") if kind == "fill"
                   else line_layers(cid, color, 1.6))
         out[stem] = style(f"{title}: {name.lower()}",

@@ -1,8 +1,21 @@
 # Town of East Hampton, NY GIS Layers
 
+[Open in data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/east-hampton-catalog/catalog.json) · [Source repository](https://github.com/nlebovits/east-hampton-catalog) · [Report a problem](https://github.com/nlebovits/east-hampton-catalog/issues) · [Hosting repository](https://source.coop/portolan-mirrors/east-hampton-catalog)
+
 ![East Hampton](https://img.shields.io/badge/East_Hampton-blue) ![Suffolk County](https://img.shields.io/badge/Suffolk_County-blue) ![New York](https://img.shields.io/badge/New_York-blue) ![Long Island](https://img.shields.io/badge/Long_Island-blue) ![zoning](https://img.shields.io/badge/zoning-blue) ![wetlands](https://img.shields.io/badge/wetlands-blue) ![coastal management](https://img.shields.io/badge/coastal_management-blue) ![flood zones](https://img.shields.io/badge/flood_zones-blue)
 
 A mirror of 38 layers from the Town of East Hampton, New York [MapServiceForOpenGov](https://eh-gis.ehamptonny.gov/arcgis/rest/services/MapServiceForOpenGov/MapServer) ArcGIS service: zoning and overlay districts, wetlands, coastal management areas, FEMA flood zones, trails, and conservation easements. Each layer is a GeoParquet file in the Town's coordinate system (EPSG:2263) with PMTiles for the map. The Town states that the service "contains draft data that may be incomplete". Read the [terms](LICENSE.md) before you use the data, and read [AGENTS.md](AGENTS.md) before you query it.
+
+## Contents
+
+| Subcatalog | Holds | Docs |
+|---|---|---|
+| [Boundaries and Districts](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/east-hampton-catalog/base-layers/catalog.json) | Town, village, and service district boundaries from the Town's "EH Base Layers" group and the related top-level layers. | [README](base-layers/README.md) · [AGENTS](base-layers/AGENTS.md) |
+| [Zoning and Overlay Districts](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/east-hampton-catalog/zoning/catalog.json) | Use districts, overlay districts, and groundwater protection areas. | [README](zoning/README.md) · [AGENTS](zoning/AGENTS.md) |
+| [Coastal Management](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/east-hampton-catalog/coastal/catalog.json) | The Coastal Erosion Overlay District, the State coastal erosion hazard line, and the habitats and reaches of the Town's Local Waterfront Revitalization Program. | [README](coastal/README.md) · [AGENTS](coastal/AGENTS.md) |
+| [FEMA Flood Insurance Rate Map, 2009](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/east-hampton-catalog/fema-dfirm-2009/catalog.json) | The Suffolk County Digital Flood Insurance Rate Map effective September 25, 2009, as the Town serves it. | [README](fema-dfirm-2009/README.md) · [AGENTS](fema-dfirm-2009/AGENTS.md) |
+| [Wetlands and Watercourses](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/east-hampton-catalog/wetlands/catalog.json) | Town-mapped wetlands from surveys, and the State and federal wetland inventories clipped to the Town. | [README](wetlands/README.md) · [AGENTS](wetlands/AGENTS.md) |
+| [Conservation and Recreation](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/east-hampton-catalog/conservation/catalog.json) | Conservation easements, trails, soils, and Peconic Estuary resource areas. | [README](conservation/README.md) · [AGENTS](conservation/AGENTS.md) |
 
 ## Source
 
@@ -10,7 +23,7 @@ A mirror of 38 layers from the Town of East Hampton, New York [MapServiceForOpen
 
 ## Processing Notes
 
-Extracted on 2026-10-15 with `portolan extract arcgis` (portolan-cli 0.8.0). 38 of the service's 53 feature layers are mirrored. The mirror omits the tax parcel layers (EHTaxMap, AHO & LBO, and the parcel-shaped Town property layers 70 to 75) because the Suffolk County Real Property Tax Service Agency holds the parcel linework copyright. It omits Building Footprints and Pool Points because they derive from licensed Pictometry imagery. It omits duplicate layers (81, 37, 80) and layers the Town marks as not georeferenced or draft (49, 50). The `--layers` filter of portolan-cli 0.8.0 matches list positions, not layer IDs ([portolan-cli#1003](https://github.com/portolan-sdi/portolan-cli/issues/1003)), so the extraction passed list positions. Each collection's processing notes name its source layer. Thumbnails render each default style with chiitiler over the Esri World Light Gray Canvas basemap. Basemap sources: Esri, HERE, Garmin, © OpenStreetMap contributors, and the GIS user community.
+Extracted on 2026-12-15 with `portolan extract arcgis` (portolan-cli 0.10.0). 38 of the service's 53 feature layers are mirrored. The mirror omits the tax parcel layers (EHTaxMap, AHO & LBO, and the parcel-shaped Town property layers 70 to 75) because the Suffolk County Real Property Tax Service Agency holds the parcel linework copyright. It omits Building Footprints and Pool Points because they derive from licensed Pictometry imagery. It omits duplicate layers (81, 37, 80) and layers the Town marks as not georeferenced or draft (49, 50). Each collection's processing notes name its source layer. Thumbnails render each default style with chiitiler over the Esri World Light Gray Canvas basemap. Basemap sources: Esri, HERE, Garmin, © OpenStreetMap contributors, and the GIS user community.
 
 ## Attribution
 

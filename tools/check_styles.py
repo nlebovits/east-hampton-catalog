@@ -28,7 +28,10 @@ def matches(node):
     """Yield (input expression, values) for every match expression in node."""
     if isinstance(node, list):
         if node and node[0] == "match":
-            values = [node[i] for i in range(2, len(node) - 1, 2)]
+            values = []
+            for i in range(2, len(node) - 1, 2):
+                # A label can be an array of values, as MapLibre allows.
+                values += node[i] if isinstance(node[i], list) else [node[i]]
             yield node[1], values
         for child in node:
             yield from matches(child)

@@ -2,13 +2,17 @@
   "type": "Collection",
   "id": "base-layers/school-districts",
   "stac_version": "1.1.0",
-  "description": "School district boundaries in the Town. Five districts are named: Amagansett, East Hampton, Montauk, Springs, and Wainscott. One polygon has no name. Read [AGENTS.md](AGENTS.md) for the column meanings and tested queries.",
+  "description": "School district boundaries in the Town, for the Amagansett, East Hampton, Montauk, Springs, and Wainscott districts. One polygon has no name. Read [AGENTS.md](AGENTS.md) for the column meanings and tested queries.",
   "links": [
     {
       "rel": "root",
       "href": "../../catalog.json",
-      "type": "application/json",
-      "title": "Town of East Hampton, NY GIS Layers"
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
     },
     {
       "rel": "license",
@@ -20,12 +24,6 @@
       "href": "https://eh-gis.ehamptonny.gov/arcgis/rest/services/MapServiceForOpenGov/MapServer/10",
       "type": "text/html",
       "title": "Original source"
-    },
-    {
-      "rel": "parent",
-      "href": "../catalog.json",
-      "type": "application/json",
-      "title": "Boundaries and Districts"
     },
     {
       "rel": "agents",
@@ -46,21 +44,53 @@
       "pmtiles:layers": [
         "school-districts"
       ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/east-hampton-catalog/base-layers/school-districts/collection.json",
+      "type": "text/html",
+      "title": "Open in the Portolan browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/nlebovits/east-hampton-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/nlebovits/east-hampton-catalog/issues",
+      "type": "text/html",
+      "title": "Report a problem"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/east-hampton-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
     }
   ],
   "stac_extensions": [
     "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
     "https://stac-extensions.github.io/table/v1.2.0/schema.json",
     "https://stac-extensions.github.io/file/v2.1.0/schema.json",
-    "https://schemas.portolan-sdi.org/portolan/v0.2.0/schema.json",
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
     "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
   ],
-  "updated": "2026-10-15T11:43:49Z",
-  "geoparquet:geometry_type": "MultiPolygon",
+  "updated": "2026-12-15T10:19:03Z",
+  "geoparquet:geometry_type": [
+    "MultiPolygon",
+    "Polygon"
+  ],
   "geoparquet:feature_count": 6,
   "table:row_count": 6,
   "table:primary_geometry": "geometry",
   "table:columns": [
+    {
+      "name": "geometry",
+      "type": "binary",
+      "description": "Feature geometry in EPSG:2263 (US survey feet)."
+    },
     {
       "name": "OBJECTID",
       "type": "int64",
@@ -85,11 +115,6 @@
       "name": "bbox",
       "type": "struct<xmin: double, ymin: double, xmax: double, ymax: double>",
       "description": "Bounding box of the geometry, for spatial filters."
-    },
-    {
-      "name": "geometry",
-      "type": "binary",
-      "description": "Feature geometry in EPSG:2263 (US survey feet)."
     }
   ],
   "pmtiles:min_zoom": 0,
@@ -108,7 +133,7 @@
     "spatial": {
       "bbox": [
         [
-          -72.28519811053927,
+          -72.285198,
           40.923766,
           -71.856093,
           41.0855679
@@ -146,36 +171,30 @@
     "school-districts": {
       "href": "./school-districts.parquet",
       "type": "application/vnd.apache.parquet",
-      "file:size": 152428,
-      "file:checksum": "12200417600cbf1fb5a8fc217b61a1bc9a818267e78efc772ea3ecdc7a2a84cb30c5",
-      "proj:code": "EPSG:2263",
+      "title": "School Districts (GeoParquet)",
+      "description": "Every feature of ArcGIS layer 10, in EPSG:2263. `table:columns` describes each column.",
+      "file:size": 137517,
+      "file:checksum": "122067a1c4bae08139a74dae3a1307081d0af65293682f79659b01ee04f53374efba",
       "roles": [
         "data"
-      ]
-    },
-    "documentation": {
-      "href": "./README.md",
-      "type": "text/markdown",
-      "file:size": 2962,
-      "file:checksum": "12201ac61fa3973593a5827826be220627a086fc646c7489a5270db4f0e232736a05",
-      "roles": [
-        "documentation"
       ]
     },
     "school-districts-tiles": {
       "href": "./school-districts.pmtiles",
       "type": "application/vnd.pmtiles",
-      "title": "school-districts (vector tiles)",
-      "file:size": 62098,
-      "file:checksum": "122062e57f18d1e76ffb84aa5928262e068e1a34caddf71c159e0f9666178192f706",
+      "title": "School Districts (vector tiles)",
+      "description": "PMTiles vector tiles of the same features, in Web Mercator, for web maps.",
+      "file:size": 62106,
+      "file:checksum": "1220be91518caca7a9514fdcf62d5fc3a3e7186ab96d9261cd26d7022e63c0edc2b5",
       "roles": [
-        "data"
+        "visual"
       ]
     },
     "styles/default": {
       "href": "./styles/default.json",
       "type": "application/vnd.mapbox.style+json",
       "title": "School Districts by school district",
+      "description": "Fill color shows the `ID` column. See the column description for the meaning of each code.",
       "file:size": 1098,
       "file:checksum": "1220d132151e8e610292420e8e49071e83fbca59e595947fbbfef1ac2cc5879ce937",
       "roles": [
@@ -186,11 +205,24 @@
     "thumbnail": {
       "href": "./school-districts.thumb.jpg",
       "type": "image/jpeg",
-      "file:size": 32312,
-      "file:checksum": "122003f2bf4bb9ff201e24f6d3517db02fe52f6ac45a0dfa61fe8586bd8d74e0364a",
+      "title": "School Districts thumbnail",
+      "description": "Preview of the default style over the Esri World Light Gray Canvas basemap, rendered with chiitiler.",
+      "file:size": 37079,
+      "file:checksum": "1220a63fb13917ac03d522fc94e7c7a7f059512abdba548f81f19b0663d88025e43c",
       "roles": [
         "thumbnail"
       ]
+    },
+    "documentation": {
+      "href": "./README.md",
+      "type": "text/markdown",
+      "roles": [
+        "documentation"
+      ],
+      "title": "School Districts README",
+      "description": "Description, schema, quick start, and provenance of this collection.",
+      "file:size": 3590,
+      "file:checksum": "122069366c9c4549d60a779cde7ca9c0818b5d99c90b5915d635c937759bf0d1b7e5"
     }
   }
 }

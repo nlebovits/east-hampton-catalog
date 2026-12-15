@@ -1,19 +1,20 @@
-# AGENTS.md — Conservation
+# Agent guide for `conservation`
 
-Guidance for AI agents and LLMs working with this catalog. This file supplements the README with practical, agent-oriented notes. Replace the prompts below with real content; delete anything that does not apply.
-
-## Overview
-
-<!-- What this catalog publishes and how it is organized. -->
+Conservation easements, trails, soils, and Peconic Estuary resource areas.
 
 ## Collections
 
-<!-- Brief description of each collection, with pointers to their AGENTS.md. -->
+| Collection | Title | Geometry | Agent guide |
+|---|---|---|---|
+| `scenic-conservation-easements` | Scenic and Conservation Easements | MultiPolygon, Polygon | [AGENTS.md](scenic-conservation-easements/AGENTS.md) |
+| `protected-vegetation-buffers` | Protected Vegetation Buffer Areas | Polygon | [AGENTS.md](protected-vegetation-buffers/AGENTS.md) |
+| `trails` | Trails | LineString, MultiLineString | [AGENTS.md](trails/AGENTS.md) |
+| `soils` | Soils | Polygon | [AGENTS.md](soils/AGENTS.md) |
+| `pep-cnras` | Peconic Estuary Critical Natural Resource Areas | MultiPolygon, Polygon | [AGENTS.md](pep-cnras/AGENTS.md) |
+| `pep-boundary` | Peconic Estuary Boundary | Polygon | [AGENTS.md](pep-boundary/AGENTS.md) |
 
-## Data access patterns
+## Read the data
 
-<!-- Base URLs / object-store paths, CRS conventions, and code examples. -->
-
-## License
-
-<!-- License information for the catalog's data. -->
+Each collection stores its rows in one GeoParquet file at `https://data.source.coop/portolan-mirrors/east-hampton-catalog/conservation/<collection>/<collection>.parquet`.
+The [catalog guide](../AGENTS.md) explains the CRS, blank text, join rules,
+and the [terms](../LICENSE.md).

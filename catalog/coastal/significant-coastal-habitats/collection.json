@@ -2,13 +2,17 @@
   "type": "Collection",
   "id": "coastal/significant-coastal-habitats",
   "stac_version": "1.1.0",
-  "description": "Significant Coastal Fish and Wildlife Habitats (SCFWH) in the Town. The [NYS Department of State](https://dos.ny.gov/significant-coastal-fish-wildlife-habitats) designates these habitats and publishes a narrative for each one. [LWRP Section III](https://docs.dos.ny.gov/opd-lwrp/LWRP/East%20Hampton_T/Original/LWRP/Section%20III.pdf) lists sixteen State habitats in the Town and five habitats that the Town designated as locally significant. Read [AGENTS.md](AGENTS.md) for the column meanings and tested queries.",
+  "description": "Significant Coastal Fish and Wildlife Habitats (SCFWH) in the Town. The [NYS Department of State](https://dos.ny.gov/significant-coastal-fish-wildlife-habitats) designates these habitats and publishes a narrative for each one. [LWRP Section III](https://docs.dos.ny.gov/opd-lwrp/LWRP/East%20Hampton_T/Original/LWRP/Section%20III.pdf) lists sixteen State habitats in the Town and five habitats that the Town designated itself. The layer holds 19 State habitat names under 17 habitat codes, and 5 Town-designated habitats. Read [AGENTS.md](AGENTS.md) for the column meanings and tested queries.",
   "links": [
     {
       "rel": "root",
       "href": "../../catalog.json",
-      "type": "application/json",
-      "title": "Town of East Hampton, NY GIS Layers"
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
     },
     {
       "rel": "license",
@@ -20,12 +24,6 @@
       "href": "https://eh-gis.ehamptonny.gov/arcgis/rest/services/MapServiceForOpenGov/MapServer/21",
       "type": "text/html",
       "title": "Original source"
-    },
-    {
-      "rel": "parent",
-      "href": "../catalog.json",
-      "type": "application/json",
-      "title": "Coastal Management"
     },
     {
       "rel": "agents",
@@ -46,21 +44,53 @@
       "pmtiles:layers": [
         "significant-coastal-habitats"
       ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/east-hampton-catalog/coastal/significant-coastal-habitats/collection.json",
+      "type": "text/html",
+      "title": "Open in the Portolan browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/nlebovits/east-hampton-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/nlebovits/east-hampton-catalog/issues",
+      "type": "text/html",
+      "title": "Report a problem"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/east-hampton-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
     }
   ],
   "stac_extensions": [
     "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
     "https://stac-extensions.github.io/table/v1.2.0/schema.json",
     "https://stac-extensions.github.io/file/v2.1.0/schema.json",
-    "https://schemas.portolan-sdi.org/portolan/v0.2.0/schema.json",
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
     "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
   ],
-  "updated": "2026-10-15T11:43:49Z",
-  "geoparquet:geometry_type": "MultiPolygon",
+  "updated": "2026-12-15T10:19:03Z",
+  "geoparquet:geometry_type": [
+    "MultiPolygon",
+    "Polygon"
+  ],
   "geoparquet:feature_count": 24,
   "table:row_count": 24,
   "table:primary_geometry": "geometry",
   "table:columns": [
+    {
+      "name": "geometry",
+      "type": "binary",
+      "description": "Feature geometry in EPSG:2263 (US survey feet)."
+    },
     {
       "name": "OBJECTID",
       "type": "int64",
@@ -69,7 +99,7 @@
     {
       "name": "NAME",
       "type": "string",
-      "description": "State habitat name. A single space for a locally significant habitat."
+      "description": "State habitat name. A single space for a Town-designated habitat."
     },
     {
       "name": "TXT",
@@ -79,12 +109,12 @@
     {
       "name": "SCFWH",
       "type": "string",
-      "description": "State habitat code, for example EH-3. The value is 0 for a locally significant habitat."
+      "description": "State habitat code, for example EH-3. The value is 0 for a Town-designated habitat."
     },
     {
       "name": "LOCALLYSIG",
       "type": "string",
-      "description": "Name of a locally significant habitat. A single space for a State habitat."
+      "description": "Name of a Town-designated habitat. A single space for a State habitat."
     },
     {
       "name": "Area_Sq_Ft",
@@ -100,11 +130,6 @@
       "name": "bbox",
       "type": "struct<xmin: double, ymin: double, xmax: double, ymax: double>",
       "description": "Bounding box of the geometry, for spatial filters."
-    },
-    {
-      "name": "geometry",
-      "type": "binary",
-      "description": "Feature geometry in EPSG:2263 (US survey feet)."
     }
   ],
   "pmtiles:min_zoom": 0,
@@ -123,10 +148,10 @@
     "spatial": {
       "bbox": [
         [
-          -72.31317309642742,
+          -72.313173,
           40.926596,
-          -71.78914067673409,
-          41.13455805708495
+          -71.7891409,
+          41.1345579
         ]
       ]
     },
@@ -161,36 +186,30 @@
     "significant-coastal-habitats": {
       "href": "./significant-coastal-habitats.parquet",
       "type": "application/vnd.apache.parquet",
-      "file:size": 149301,
-      "file:checksum": "12209a9e0469dbd7f7066acde6fd0cd6af04f10ff8f4cf804da300dbb05c4f10af56",
-      "proj:code": "EPSG:2263",
+      "title": "Significant Coastal Fish and Wildlife Habitats (GeoParquet)",
+      "description": "Every feature of ArcGIS layer 21, in EPSG:2263. `table:columns` describes each column.",
+      "file:size": 134903,
+      "file:checksum": "1220f41c5b88cfac49c0060cf560ce106356e5ddd15aa271984ea769a06b7f9f096a",
       "roles": [
         "data"
-      ]
-    },
-    "documentation": {
-      "href": "./README.md",
-      "type": "text/markdown",
-      "file:size": 3730,
-      "file:checksum": "122061d6f1395b714663b9f0ae1d40cd8343fa72797db3bca45b10a4abd91cc454d9",
-      "roles": [
-        "documentation"
       ]
     },
     "significant-coastal-habitats-tiles": {
       "href": "./significant-coastal-habitats.pmtiles",
       "type": "application/vnd.pmtiles",
-      "title": "significant-coastal-habitats (vector tiles)",
-      "file:size": 75039,
-      "file:checksum": "1220b7a0b77c5e2ccf6a193575a8ae5ed4c37ff1a2613f14dc365d40c310e24f2401",
+      "title": "Significant Coastal Fish and Wildlife Habitats (vector tiles)",
+      "description": "PMTiles vector tiles of the same features, in Web Mercator, for web maps.",
+      "file:size": 75046,
+      "file:checksum": "12203877fd51d5462c4b69c3c93b664a90d9e9ef9b4b624cc973612557e2564080b1",
       "roles": [
-        "data"
+        "visual"
       ]
     },
     "styles/default": {
       "href": "./styles/default.json",
       "type": "application/vnd.mapbox.style+json",
       "title": "Significant Coastal Fish and Wildlife Habitats by locally significant habitat",
+      "description": "Fill color shows the `LOCALLYSIG` column. See the column description for the meaning of each code.",
       "file:size": 1231,
       "file:checksum": "122085fa6dfd087fb4b9a6f88195c92d1a55db14c9e96b4722f419f96e02f1ba4b37",
       "roles": [
@@ -201,11 +220,24 @@
     "thumbnail": {
       "href": "./significant-coastal-habitats.thumb.jpg",
       "type": "image/jpeg",
-      "file:size": 41001,
-      "file:checksum": "1220c53c886b8d126669b20b7be5eb6688bb3909ff2a0f04adfe12933856b5e87f1a",
+      "title": "Significant Coastal Fish and Wildlife Habitats thumbnail",
+      "description": "Preview of the default style over the Esri World Light Gray Canvas basemap, rendered with chiitiler.",
+      "file:size": 45700,
+      "file:checksum": "12203537d850b7b925fbef05396ee18699019850e2a09c7429cde27f1068e6df4010",
       "roles": [
         "thumbnail"
       ]
+    },
+    "documentation": {
+      "href": "./README.md",
+      "type": "text/markdown",
+      "roles": [
+        "documentation"
+      ],
+      "title": "Significant Coastal Fish and Wildlife Habitats README",
+      "description": "Description, schema, quick start, and provenance of this collection.",
+      "file:size": 4429,
+      "file:checksum": "1220e6894981fa69a330fb7a687ff422d25a083f27bd09eb2c881de35f70fe81508f"
     }
   }
 }
