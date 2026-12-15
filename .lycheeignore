@@ -1,0 +1,17 @@
+# URL patterns the link check skips. One regular expression per line.
+# The org rules live in portolan-ops lychee/org.toml.
+
+# fema.gov sits behind Akamai, which answers "Access Denied" (403) to curl
+# and to lychee, even with a browser User-Agent. The Wayback Machine has 200
+# captures of both pages from November and December 2026.
+^https://www\.fema\.gov/flood-maps/national-flood-hazard-layer$
+^https://www\.fema\.gov/about/glossary/flood-zones$
+
+# ehamptonny.gov serves a Cloudflare challenge (403) to automated clients.
+# The Wayback Machine has a 200 capture from July 2026.
+^https://www\.ehamptonny\.gov/532/Trail-Maps$
+
+# law.justia.com serves a Cloudflare challenge (403) to automated clients.
+# The official copy on nysenate.gov serves the same challenge, so switching
+# sources gains nothing. The latest Wayback 200 capture is from October 2022.
+^https://law\.justia\.com/codes/new-york/2013/env/article-55/55-0113$
